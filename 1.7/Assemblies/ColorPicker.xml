@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ColorPicker</name>
+    </assembly>
+    <members>
+        <member name="T:ColorPicker.ColorEditTextFieldGroup">
+            <summary>Coordinates linked RGB, HSV, and hex text fields for color editing.</summary>
+        </member>
+        <member name="T:ColorPicker.ColorPickerTool">
+            <summary>Reusable color-picker tool state and rendering helpers.</summary>
+        </member>
+        <member name="T:ColorPicker.DynamicColorSelection">
+            <summary>Tracks dynamic hue, saturation, and alpha selection state.</summary>
+        </member>
+        <member name="T:ColorPicker.ColorPickerWidget">
+            <summary>Renders the visual color picker widget and dispatches selected-color changes.</summary>
+        </member>
+        <member name="T:ColorPicker.ColorUtils">
+            <summary>Provides color conversion and Unity/Hex color utility methods.</summary>
+        </member>
+        <member name="T:ColorPicker.Dialog_ColorPicker">
+            <summary>Dialog window that lets the player select a color interactively.</summary>
+        </member>
+        <member name="T:ColorPicker.RecentColors">
+            <summary>Maintains an ordered in-memory collection of recently selected colors.</summary>
+        </member>
+        <member name="T:ColorPicker.TextField`1">
+            <summary>Draws a typed text field and forwards parsed value changes.</summary>
+        </member>
+    </members>
+</doc>
