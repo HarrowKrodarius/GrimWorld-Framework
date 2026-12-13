@@ -11,579 +11,221 @@
 
 ## About
 
-GrimWorld Framework provides the core shared functionality used by the GrimWorld 40,000 collection of mods for RimWorld.
+GrimWorld Framework provides the shared technical foundation for the GrimWorld 40,000 collection of RimWorld mods. It contains reusable gameplay systems, equipment functionality, rendering utilities and other components used by the individual content modules.
 
-This repository is an independently maintained, unofficial continuation of the original GrimWorld Framework, maintained by **Harrow Krodarius**.
+This is an independently maintained, unofficial continuation by **Harrow Krodarius**, based on the original publicly available GrimWorld Framework source code. What began as an effort to restore armor rendering in RimWorld 1.7 has grown into a broader project to restore and maintain the GrimWorld collection.
 
-The project was initially established to restore compatibility with RimWorld 1.7, but its purpose extends beyond a single game version. The long-term goal is to maintain, improve and expand the framework as RimWorld continues to evolve.
+The continuation focuses on preserving existing functionality, resolving compatibility issues, improving maintainability and supporting future RimWorld versions where feasible. New features are introduced without unnecessarily replacing working original systems or forcing additional dependencies on players.
 
-### Project Goals
+## Supported Versions
 
-- Maintain compatibility with current and future RimWorld versions.
-- Preserve the functionality and identity of the original framework.
-- Resolve compatibility issues introduced by game updates.
-- Improve existing systems and introduce additional features.
-- Maintain publicly available and documented source code.
-- Provide continued maintenance and bug fixes.
-- Support the GrimWorld modding community.
-- Preserve compatibility with existing GrimWorld modules wherever reasonably possible.
-
-This continuation is based on the original publicly available GrimWorld Framework source code.
-
----
-
-## Supported RimWorld Versions
-
-| RimWorld Version | Status |
+| RimWorld version | Status |
 | --- | --- |
-| 1.7 | Currently targeted and maintained |
-| Future versions | Planned, subject to technical feasibility and available development time |
+| 1.7 | Current development target; regression testing in progress |
 | 1.6 and earlier | Legacy files retained; not actively maintained by this continuation |
+| Future versions | Planned on a best-effort basis |
 
-Future RimWorld versions will be supported where reasonably possible.
+## Framework Systems
 
-Support for future versions is not guaranteed immediately upon release, as game updates may require significant changes to the framework.
+The Framework includes the original shared systems used by GrimWorld content modules, including:
 
----
-
-## RimWorld 1.7 Migration
-
-The initial migration includes the following changes:
-
-- Updated source projects for RimWorld 1.7.
-- Migration to .NET 10.
-- Updated project files and assembly references.
-- Migration from legacy Unity asset bundle shaders to native Waylith shaders.
-- Native three-color apparel mask shader implementation.
-- Restoration of apparel textures and color customization.
-- Updated Harmony integration.
-- Removal of the bundled Harmony assembly from the RimWorld 1.7 distribution in favor of the official Harmony dependency.
-- Framework compatibility fixes and improvements.
-- Improved source code documentation and maintainability.
-
-The original version directories are retained in the repository for historical reference.
-
-The migration serves as the foundation for continued framework development and future RimWorld compatibility updates.
-
----
-
-## New Feature: Multi-Apparel Painter
-
-The original apparel painting system has been expanded with a new interface that allows players to customize multiple equipped apparel items simultaneously.
-
-Instead of opening a separate painting window for every piece of armor, players can customize their pawn's equipped paintable apparel through a single interface.
-
-### Full Pawn Preview
-
-- Live preview of the selected pawn.
-- Displays equipped apparel together.
-- Four-direction pawn rotation.
-- Immediate visual feedback when changing colors or patterns.
-- Preview changes without immediately modifying actual apparel.
-- Dedicated preview rendering.
-- Non-destructive customization before saving.
-
-### General Customization
-
-The General tab allows players to customize multiple paintable apparel items simultaneously.
-
-- Edit all three color channels.
-- Apply individual color channels across all paintable apparel.
-- Apply a uniform three-color scheme.
-- Apply predefined chapter palettes.
-- Preserve individual apparel patterns.
-- Support mixed colors across different apparel pieces.
-
-### Individual Apparel Customization
-
-Each equipped paintable apparel item receives its own dynamically generated tab.
-
-Individual apparel tabs allow players to:
-
-- Customize an item's three color channels independently.
-- Select available armor patterns.
-- Preview patterns using currently selected colors.
-- Apply individual chapter palettes.
-- Preserve customization settings when switching between tabs.
-- View pending changes through unsaved change indicators.
-
-Non-paintable apparel is not modified by the customization system.
-
-### Chapter Palette Support
-
-Chapter presets are resolved individually for each apparel piece.
-
-When selecting a chapter palette from the General tab, the painter attempts to find the corresponding preset for every equipped paintable apparel item.
-
-This allows different armor pieces to retain their intended chapter-specific colors rather than forcing identical colors onto every item.
-
-Apparel without a matching chapter preset remains unchanged.
-
-### Custom Palettes
-
-- Create and save custom three-color palettes.
-- Overwrite existing custom palettes.
-- Apply custom palettes to individual apparel items.
-- Apply custom palettes across all equipped paintable apparel.
-- Share custom palettes with the original individual item painter.
-
-Custom palettes are stored within the current RimWorld game using the existing GrimWorld palette storage system.
-
-Additional palette management features, including palette thumbnails and deletion controls, are part of continued development.
-
-### Saving and Reverting
-
-The multi-apparel painter maintains independent pending customization states for every paintable apparel item.
-
-- **Save All:** Applies all pending apparel colors and patterns.
-- **Revert All:** Restores apparel to its last saved customization.
-- **Close:** Discards unsaved apparel customization changes.
-
-Saving a custom palette is independent of saving apparel customization.
-
----
-
-## How to Use the Apparel Painter
-
-Select a player-controlled pawn wearing paintable GrimWorld apparel.
-
-When the Color Apparel gizmo is available:
-
-| Action | Function |
+| System | Purpose |
 | --- | --- |
-| Left-click Color Apparel | Open the multi-apparel painter |
-| Right-click Color Apparel | Open the original individual item selection menu |
-| Select General | Customize equipped paintable apparel |
-| Select an apparel tab | Customize an individual apparel item |
-| Select a color channel | Edit one of the three available colors |
-| Select a pattern | Change the selected item's pending pattern |
-| Select a chapter palette | Apply the corresponding chapter colors |
-| Select a custom palette | Apply a saved three-color scheme |
-| Save Palette | Create or overwrite a custom palette |
-| Save All | Commit pending apparel customization |
-| Revert All | Restore the last saved apparel customization |
-| Close the window | Discard unsaved apparel customization |
+| Equipment and apparel | Shared equipment mechanics, set bonuses, weapon stances and customization |
+| Combat | Projectile chaining, shield parrying, explosive jumps and psychic damage utilities |
+| Health and abilities | Hediff auras and supporting gameplay components |
+| Production | Auto-fabrication benches, chamber mechanics and crafting/item limits |
+| Quests and other utilities | Shared quest, ruler and miscellaneous framework functionality |
+| Rendering | Three-color apparel masking, pattern selection and material management |
 
-The original individual item painter remains available, including painting supported apparel that is not currently equipped.
+These systems are retained as part of the migration. Inclusion in this table does not mean that every system has completed RimWorld 1.7 runtime testing.
 
----
+## Changes in This Continuation
 
-## Requirements
+### RimWorld 1.7 and .NET 10 Migration
 
-- A supported version of RimWorld.
-- Harmony.
+- Migrated all 11 original available C# projects to SDK-style projects targeting .NET 10.
+- Updated game, rendering and Harmony assembly references for RimWorld 1.7.
+- Standardized build output to `1.7/Assemblies/` and prevented referenced game libraries from being copied into the distribution.
+- Removed the bundled Harmony assembly from the 1.7 distribution in favor of the official Harmony dependency.
+- Retained legacy version directories and preserved the original package ID to minimize disruption to dependent modules.
 
-### Required Dependency
+### Rendering and Compatibility
 
-- [Harmony - Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
-- [Harmony - GitHub](https://github.com/pardeike/HarmonyRimWorld)
+- Replaced the apparel painter's legacy Unity AssetBundle shader path with a native Waylith implementation.
+- Ported the original three-channel color masking behavior to GLSL.
+- Registered the shader through native `ShaderDef` and `ShaderTypeDef` XML definitions rather than embedding shader source in compiled code.
+- Restored apparel rendering and color customization in RimWorld 1.7.
+- Corrected pattern thumbnail texture selection to use the reference body type used by mask discovery, avoiding missing body-specific mask textures.
 
-Combat Extended and Vanilla Expanded Framework are not mandatory dependencies of GrimWorld Framework itself.
+The native shader implementation is stored under `1.7/Shaders/Map/`, with its definitions under `1.7/Defs/`. Shader source can be inspected and maintained independently of the C# assemblies.
 
-Existing load-order declarations for these mods have been retained.
+### Legacy Components and Source Transparency
 
-Individual GrimWorld modules may have additional dependencies.
+The migration includes 12 locally compiled assemblies (11 original source projects and one reconstructed component), alongside 13 retained original legacy assemblies. No modified binaries from another unofficial continuation were incorporated into this migration.
 
----
+`ExplosiveJump` was reconstructed as a maintainable C# project because its original source project was not available in the upstream repository. The reconstruction preserves the intended explosive landing functionality and introduces defensive handling of landing context. Compilation has succeeded; runtime behavior, including saving and loading during a jump, remains to be verified.
 
-## Installation
+The remaining original legacy assemblies are retained rather than rewritten unnecessarily. Their runtime compatibility and component-specific redistribution rights are still subject to review. Source availability is not claimed for every historical assembly.
 
-### Steam Workshop
+### Apparel Painter Improvements
 
-Once this unofficial continuation is available on Steam Workshop:
+The original individual item painter has been retained, with an additional multi-apparel interface for equipped paintable apparel.
 
-1. Subscribe to Harmony.
-2. Subscribe to this unofficial continuation of GrimWorld Framework.
-3. Disable the original GrimWorld Framework.
-4. Enable this continuation in RimWorld's mod manager.
-5. Ensure Harmony is loaded before GrimWorld Framework.
-6. Enable the compatible GrimWorld modules you wish to use.
+- Live full-pawn preview with four-direction rotation.
+- General and individual apparel tabs for three-channel color editing and pattern selection.
+- Item-specific chapter presets, custom palettes shared with the original painter, palette thumbnails and confirmed custom palette deletion.
+- Independent pending customization with **Save All**, **Revert All** and discard-on-close behavior.
+- Reusable thumbnail materials and dedicated preview resource cleanup.
+
+Left-click the **Color Apparel** gizmo to open the multi-apparel painter, or right-click it to access the original individual item menu. Supported unequipped apparel can still be painted through the original interface. General chapter presets preserve item-specific color schemes; weapons and non-paintable apparel are not modified.
+
+The latest painter changes compile successfully and are undergoing final in-game acceptance testing.
+
+### Documentation and Repository Maintenance
+
+- Added XML documentation and explanatory comments throughout the migrated source projects.
+- Improved code organization and documented compatibility-related implementation decisions.
+- Updated mod metadata, supported version declarations, dependencies and preview artwork.
+- Established an independent continuation repository, retaining original development history.
+- Added licensing and attribution documentation, with detailed component-level review still pending.
+- Prepared a collection-wide [development roadmap](ROADMAP.md).
+
+## Requirements and Installation
+
+### Required
+
+- RimWorld 1.7.
+- [Harmony (Steam Workshop)](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) — [source repository](https://github.com/pardeike/HarmonyRimWorld).
+
+Combat Extended and Vanilla Expanded Framework are not mandatory Framework dependencies. Individual content modules may have their own requirements.
 
 ### Manual Installation
 
-1. Download the appropriate release or compatible repository revision.
-2. Extract the mod into your RimWorld `Mods` directory.
-3. Ensure the extracted folder contains the `About` directory and the files required for your RimWorld version.
-4. Install Harmony separately.
-5. Disable the original GrimWorld Framework.
-6. Enable this continuation in RimWorld's mod manager.
+1. Obtain a compatible repository revision or release containing the required compiled assemblies and resources.
+2. Place the Framework folder inside the RimWorld `Mods` directory.
+3. Install Harmony separately and load it before the Framework.
+4. Disable the original GrimWorld Framework and any other replacement using the same package ID.
+5. Enable this continuation and the compatible content modules you wish to use.
 
-The directory structure for the RimWorld 1.7 version should resemble:
+### Steam Workshop
 
-    RimWorld/
-    └── Mods/
-        └── GrimWorld-Framework/
-            ├── About/
-            │   ├── About.xml
-            │   └── Preview.png
-            ├── 1.7/
-            │   ├── Assemblies/
-            │   ├── Defs/
-            │   └── Shaders/
-            ├── Languages/
-            ├── Source/
-            └── Textures/
-
-Always use a release or repository revision containing the compiled assemblies and resources required by your RimWorld version.
-
-Future releases may introduce additional version-specific directories.
-
----
+A public Workshop release is planned after the Framework and existing content modules have been restored, tested and reviewed for redistribution permissions. This README does not announce an available Workshop release of the continuation.
 
 ## Compatibility
 
-| Component | Support |
+The original package ID is retained: `Grimworld.Framework`.
+
+**Do not enable multiple Framework distributions with the same package ID simultaneously.** Maintaining this ID allows dependent modules to recognize the continuation without requiring unnecessary dependency changes.
+
+| Component | Current status |
 | --- | --- |
-| RimWorld 1.7 | Current target version |
-| Future RimWorld versions | Planned |
-| Harmony | Required |
-| Native Waylith shaders | Implemented |
-| Original apparel painter | Retained |
-| Multi-apparel painter | Implemented |
-| Existing GrimWorld modules | Individual compatibility may vary |
-| Combat Extended | Compatibility requires testing |
-| Vanilla Expanded Framework | Compatibility requires testing |
+| Harmony | Required; external dependency |
+| Core Framework projects | Migrated and compiled |
+| Native apparel rendering | Demonstrated working in-game |
+| Original and multi-apparel painters | Implemented; final regression testing pending |
+| Legacy gameplay assemblies | Retained or reconstructed; runtime verification pending |
+| Existing GrimWorld content modules | Individual migration and testing required |
+| Combat Extended | Optional; compatibility audit and testing required |
+| Vanilla Expanded Framework | Optional; compatibility testing required |
 
-### Package ID
+Existing saves and mod combinations cannot be guaranteed to work. Back up saves before replacing the Framework or updating game versions. Updating the Framework alone does not automatically migrate all dependent modules.
 
-The original package ID has been retained:
+## Development Status and Roadmap
 
-    Grimworld.Framework
+The initial source migration and build are complete, and apparel rendering and live customization have been demonstrated in-game. The latest painter build succeeded with zero errors and six pre-existing ColorPicker warnings relating to unused fields and an event.
 
-This allows existing GrimWorld modules to continue recognizing the framework as their dependency.
+Current priorities are to complete painter acceptance testing, conduct Framework-wide regression testing, establish the stable development workflow and restore the existing released content modules before publishing the collection on Steam Workshop.
 
-**Do not enable the original GrimWorld Framework and this unofficial continuation simultaneously.**
+After the initial release, planned projects include a separate Genetics Framework, restoration of Undying Legions (subject to permission), a separate Psychic Framework and further module-specific biological and gameplay expansions. Additional color palettes, compatibility improvements, bug fixes and future game version support are ongoing objectives rather than initial release blockers, except where fixes are required for existing functionality.
 
-Both versions use the same package ID and are intended to provide the same core framework functionality.
+See [ROADMAP.md](ROADMAP.md) for the full collection-wide plan. Features and priorities may change; there are no guaranteed release dates.
 
-Updating the framework does not automatically make every individual GrimWorld module compatible with newer RimWorld versions.
+## Development and Building
 
-### Existing Saves
-
-The continuation aims to preserve compatibility with existing GrimWorld data and functionality wherever possible.
-
-However, compatibility with every existing save, mod combination, game version and GrimWorld module cannot be guaranteed.
-
-Backing up your save before replacing or updating the framework is strongly recommended.
-
----
-
-## Development
-
-The source code is publicly available in the `Source` directory.
-
-The RimWorld 1.7 continuation uses updated SDK-style C# project files targeting .NET 10.
-
-Development requirements and target frameworks may change with future RimWorld versions.
-
-### Current Development Requirements
+### Requirements
 
 - .NET 10 SDK.
-- RimWorld 1.7 installation.
-- Harmony assembly.
-- Git.
-- A suitable C# development environment, such as Visual Studio or JetBrains Rider.
+- Local RimWorld 1.7 installation and compatible Harmony assembly.
+- Git and a C# development environment, such as Visual Studio Code, Visual Studio or JetBrains Rider.
 
-Project files reference the required RimWorld and Harmony assemblies.
+The project files reference local RimWorld and Harmony assemblies. Adjust the reference paths for your installation if necessary. Game assemblies are not intended to be redistributed with the mod.
 
-Depending on your installation directory, you may need to adjust the assembly reference paths before compiling.
+From the repository root, an example build command is:
 
-### Building the Apparel Painter
+```bash
+dotnet build ./Source/ItemPainter/GW4KArmor/GW4KArmor.csproj -c Release
+```
 
-From the repository root:
+This builds the apparel painter and its ColorPicker project dependency into `1.7/Assemblies/`. Other source projects can be built through their respective project files.
 
-    dotnet build ./Source/ItemPainter/GW4KArmor/GW4KArmor.csproj -c Release
+### Repository Structure
 
-The currently configured output directory is:
-
-    1.7/Assemblies/
-
-### Source Code Organization
-
-| Directory | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `Source/` | Framework C# source code |
-| `Source/ItemPainter/` | Apparel painting and color picker systems |
-| `1.7/Assemblies/` | Compiled RimWorld 1.7 assemblies |
-| `1.7/Defs/` | Version-specific definitions |
-| `1.7/Shaders/` | Native Waylith shader files |
-| `About/` | Mod metadata and preview artwork |
-| `Textures/` | Shared framework textures |
-| `Languages/` | Localization files |
+| `Source/` | Available C# projects and historical shader source |
+| `1.7/Assemblies/` | Compiled assemblies for RimWorld 1.7 |
+| `1.7/Defs/` | Version-specific XML definitions |
+| `1.7/Shaders/` | Native Waylith shader source |
+| `1.4/`, `1.5/`, `1.6/` | Historical version directories |
+| `About/` | Metadata and preview artwork |
+| `Textures/` | Shared textures |
+| `Languages/` | Localization resources |
+| `LICENSE`, `NOTICE.md` | Licensing and attribution information |
+| `ROADMAP.md` | Collection-wide development plan |
 
-Additional version-specific directories may be introduced as support for future RimWorld releases is developed.
+### Development Workflow
 
-### Development Principles
+The planned permanent branching convention is:
 
-Development of this continuation follows several core principles:
+```text
+feature/* or fix/* -> staging -> main -> release
+```
 
-- Preserve existing framework functionality wherever possible.
-- Avoid unnecessary breaking changes.
-- Maintain compatibility with existing GrimWorld modules.
-- Prefer publicly available and reviewable source code.
-- Keep modifications understandable and maintainable.
-- Test changes before considering them ready for release.
-- Clearly document known limitations and compatibility issues.
-- Respect the original developers and their contributions.
+`main` is intended for stable, tested versions. `staging` will be used to integrate and test upcoming changes before release. Feature and fix branches isolate individual changes. Urgent fixes can be developed from `main` and merged back into staging after release.
 
-### Code Documentation
+The current migration and painter feature branches will be integrated before establishing this permanent workflow.
 
-New and modified source code aims to follow consistent documentation conventions:
+New or modified C# code should use American English naming, XML documentation for classes and members, meaningful inline comments, and organized regions where appropriate. Preserve compatibility, avoid unnecessary changes to existing definitions and review resource lifetimes when modifying rendering code.
 
-- XML documentation for classes, methods and properties.
-- Parameter and return-value documentation where applicable.
-- Inline comments explaining important implementation decisions.
-- Organized regions for larger classes.
-- Clear separation between saved state and temporary preview state.
-- Appropriate cleanup of rendering resources.
-- Documentation of compatibility-related changes.
+## Bug Reports and Contributions
 
-The goal is to keep the framework understandable and maintainable for current and future contributors.
+Bug reports, suggestions, compatibility testing, documentation, localization and code contributions are welcome. Artists interested in helping with textures, graphics or other visual assets are also welcome to reach out.
 
----
+Please include the RimWorld version, Framework revision, active modules, relevant mod list, reproduction steps, expected and actual behavior, and relevant `Player.log` output. Screenshots are useful for rendering and interface issues.
 
-## Artificial Intelligence Usage Disclaimer
+Use the [continuation issue tracker](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues) when enabled, rather than reporting continuation-specific problems to the original team. Contributions must respect the applicable licenses and retain attribution notices.
 
-For transparency, AI-assisted tools, including ChatGPT, are used during the development and maintenance of this unofficial continuation.
+This is a personal passion project maintained alongside work, streaming and other commitments. The maintainer is a developer, not an artist; features requiring original textures, models or other artwork may take significantly longer to develop.
 
-These tools are primarily used for:
+## AI-Assisted Development
 
-- Debugging and troubleshooting.
-- Analyzing error messages, stack traces and game logs.
-- Investigating compatibility issues.
-- Understanding changes to game APIs and rendering systems.
-- Reviewing and improving existing source code.
-- Assisting with the implementation and refactoring of code.
-- Writing and improving XML documentation and source code comments.
-- Preparing README files, changelogs and other project documentation.
-- Assisting with development planning and testing procedures.
+AI tools, including ChatGPT, are used for debugging, log analysis, API investigation, code analysis, implementation and refactoring assistance, documentation, development planning, testing procedures and project preview artwork.
 
-AI is used as a development assistance tool rather than an autonomous developer or maintainer.
+AI assistance is not a substitute for developer review. Changes are compiled, inspected and tested as applicable, and the maintainer remains responsible for development decisions and published releases. Source availability allows users to independently review the changes. AI assistance does not alter attribution or ownership of original contributions.
 
-AI-generated suggestions and code are not assumed to be correct simply because they were generated by an AI tool. Changes are subject to developer review, compilation, runtime testing and further correction where necessary.
+## Credits and Source Links
 
-The project maintainer remains responsible for development decisions, implementation, testing and published releases.
+**Original GrimWorld Team and contributors:** credit for the original architecture, gameplay systems, code, assets, textures and artwork remains with their respective creators. This continuation exists because of their work and does not claim ownership of it. Existing individual and third-party credits remain applicable; detailed attribution review is ongoing.
 
-The use of AI does not change the attribution or ownership of the original GrimWorld Framework or its contributors' work.
+**Harrow Krodarius:** unofficial continuation developer and maintainer, responsible for the 1.7 migration, technical modernization, new functionality and ongoing maintenance.
 
-The original framework and its systems remain credited to their respective developers.
+- [Original GrimWorld Framework repository](https://github.com/GrimWorld-40-000/GrimWorld-Framework)
+- [Unofficial continuation repository](https://github.com/HarrowKrodarius/GrimWorld-Framework)
+- [Maintainer profile](https://github.com/HarrowKrodarius)
+- [Development roadmap](ROADMAP.md)
 
-The source code is publicly available so that users and contributors can independently inspect, review and evaluate the changes made in this continuation.
+## Licensing
 
-As with any software project, bugs and unintended behavior may still occur. Users are encouraged to report reproducible issues through the project's issue tracker.
+The original Framework's published license is [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
----
+Adaptations of material covered by that license are intended to follow its attribution, non-commercial and ShareAlike requirements. Modifications are licensed on the same terms to the extent that the maintainer holds the necessary rights. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
-## Development Status
-
-This continuation is under active development.
-
-### Implemented
-
-- [x] Initial RimWorld 1.7 source migration.
-- [x] .NET 10 project migration.
-- [x] Native Waylith three-color mask shader.
-- [x] Restoration of apparel texture rendering.
-- [x] Full pawn preview.
-- [x] Four-direction pawn rotation.
-- [x] General apparel color customization.
-- [x] Individual apparel color customization.
-- [x] Individual apparel pattern selection.
-- [x] Chapter-specific palette handling.
-- [x] Shared custom palette storage.
-- [x] Custom palette saving and overwriting.
-- [x] Save All and Revert All functionality.
-- [x] Dynamic apparel tabs.
-- [x] Unsaved change indicators.
-- [x] Scout Armor pattern thumbnail correction.
-- [x] Updated mod metadata and preview artwork.
-- [x] Improved source code documentation.
-
-### Ongoing Development
-
-- [ ] Final palette thumbnail improvements.
-- [ ] Custom palette deletion and confirmation.
-- [ ] Additional interface improvements.
-- [ ] Comprehensive framework regression testing.
-- [ ] Testing additional GrimWorld modules.
-- [ ] Testing compatibility with other frameworks and mods.
-- [ ] Verification of third-party component redistribution permissions.
-- [ ] Public Steam Workshop release preparation.
-
-### Long-Term Development
-
-- Continued support for future RimWorld versions.
-- Ongoing compatibility maintenance.
-- Bug fixes and performance improvements.
-- Further improvements to existing framework systems.
-- Additional features where appropriate.
-- Community feedback and contributions.
-- Improved technical documentation.
-
-Implemented features may still require additional testing.
-
-Development priorities may change depending on game updates, community feedback, technical feasibility and available development time.
-
----
-
-## Bug Reports and Feature Requests
-
-Bug reports, suggestions and contributions are welcome.
-
-When reporting a bug, please include as much relevant information as possible:
-
-- RimWorld version.
-- GrimWorld Framework revision or release.
-- Active GrimWorld modules.
-- Relevant third-party mods.
-- Steps to reproduce the issue.
-- Expected behavior.
-- Actual behavior.
-- Screenshots, when applicable.
-- Relevant sections of `Player.log`.
-
-Please report issues through this continuation's repository once its issue tracker is enabled.
-
-[GitHub Issues](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues)
-
-Please avoid reporting issues specific to this unofficial continuation to the original GrimWorld development team.
-
----
-
-## Contributing
-
-Contributions to this continuation are welcome.
-
-Potential areas of contribution include:
-
-- RimWorld compatibility fixes.
-- Future game version migrations.
-- Bug fixes.
-- Code improvements.
-- Performance improvements.
-- User interface improvements.
-- Localization.
-- Documentation.
-- Compatibility testing.
-- Additional framework functionality.
-
-Contributions should preserve compatibility with existing GrimWorld systems wherever reasonably possible.
-
-New source code should be appropriately documented and follow the existing project structure.
-
-Contributors should respect the applicable project licenses and retain existing attribution notices.
-
----
-
-## Development and Credits
-
-### Harrow Krodarius
-
-**Unofficial Continuation Developer and Maintainer**
-
-Responsible for:
-
-- RimWorld 1.7 migration.
-- .NET 10 migration.
-- Native Waylith shader implementation.
-- Apparel texture compatibility fixes.
-- Multi-apparel painter development.
-- Live pawn preview implementation.
-- General and individual apparel customization.
-- Framework compatibility improvements.
-- Source code documentation.
-- Continued development and maintenance.
-- Future RimWorld compatibility work.
-
-GitHub:
-
-https://github.com/HarrowKrodarius
-
-### GrimWorld Team
-
-**Original Framework Developers**
-
-Full credit goes to the original GrimWorld Team and its respective contributors for:
-
-- Original GrimWorld Framework development.
-- Original apparel painting system.
-- Original framework architecture.
-- Original gameplay systems.
-- Original source code.
-- Original assets, textures and artwork.
-- Original functionality and supporting systems.
-
-This continuation would not exist without the work of the original GrimWorld development team.
-
-Existing individual contributor credits and third-party attribution notices remain applicable.
-
-The intention of this project is to preserve and build upon their work, not to replace or claim ownership of their original contributions.
-
----
-
-## Source Code and Development Links
-
-### Unofficial Continuation
-
-Maintained by Harrow Krodarius:
-
-https://github.com/HarrowKrodarius/GrimWorld-Framework
-
-### Original Framework
-
-Developed by the GrimWorld Team:
-
-https://github.com/GrimWorld-40-000/GrimWorld-Framework
-
-### Bug Reports and Feature Requests
-
-https://github.com/HarrowKrodarius/GrimWorld-Framework/issues
-
----
-
-## License
-
-The original GrimWorld Framework's published license is:
-
-**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**
-
-https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-This continuation is intended to comply with the applicable original licensing conditions, including:
-
-- Attribution to the original creators.
-- Non-commercial distribution.
-- Distribution of adaptations under the same applicable license.
-- Clear identification of modifications.
-- Preservation of applicable attribution and licensing notices.
-
-Where applicable, modifications made as part of this continuation are distributed under the same CC BY-NC-SA 4.0 license.
-
-Third-party components remain subject to their respective licenses and redistribution requirements.
-
-The original assets and source code remain credited to their respective creators.
-
-The licensing of individual bundled third-party components must be verified before public redistribution.
-
----
+Third-party components, code and assets may be subject to separate terms. The applicable redistribution permissions, including those for reconstructed and retained legacy components, must be verified before public release. The project's license does not grant rights to material beyond those held by its respective rights holders.
 
 ## Disclaimer
 
-This project is an unofficial, independently maintained continuation of GrimWorld Framework.
-
-It is not affiliated with, sponsored by or endorsed by:
-
-- The original GrimWorld development team.
-- Ludeon Studios.
-- Games Workshop.
-
-Warhammer 40,000 and its associated intellectual property belong to their respective rights holders.
-
-This project is intended as a non-commercial community modification for RimWorld.
-
-No ownership of the original GrimWorld Framework, Warhammer 40,000 intellectual property or third-party assets is claimed.
-
-Future development and compatibility updates are provided on a best-effort basis.
+This non-commercial community continuation is unofficial and is not affiliated with, sponsored by or endorsed by the original GrimWorld development team, Ludeon Studios or Games Workshop. Warhammer 40,000 and associated intellectual property belong to their respective rights holders. Future development and game version support are provided on a best-effort basis.
 
 ---
 
