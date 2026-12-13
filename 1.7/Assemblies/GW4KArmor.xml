@@ -237,6 +237,15 @@
             </summary>
             <param name="rect">The available central preview rectangle.</param>
         </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawRotationArrow(UnityEngine.Rect,System.String,System.Action)">
+            <summary>
+            Draws a rotation arrow using the visual style of the
+            original individual apparel painter.
+            </summary>
+            <param name="rect">The available arrow rectangle.</param>
+            <param name="symbol">The displayed directional arrow.</param>
+            <param name="onClick">The rotation action to execute.</param>
+        </member>
         <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.SelectColor(System.Int32)">
             <summary>
             Selects one of the three editable color channels.

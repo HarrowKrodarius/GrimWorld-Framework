@@ -49,6 +49,12 @@ namespace GW4KArmor.UI
             patternMaterials =
                 new Dictionary<(ApparelPaintState, int), Material>();
 
+        // Maintain independent materials for apparel palette thumbnails.
+        // Palette previews must not overwrite pattern thumbnail materials.
+        private readonly Dictionary<(ApparelPaintState, Palette), Material>
+            paletteMaterials =
+                new Dictionary<(ApparelPaintState, Palette), Material>();
+
         private const float SidebarWidth = 448f;
         private const float PatternWidth = 256f;
         private const float ButtonsHeight = 70f;
@@ -463,6 +469,33 @@ namespace GW4KArmor.UI
 
             DrawMainButtons(buttonsRect);
         }
+
+
+        /// <summary>
+        /// Draws a rotation arrow using the visual style of the
+        /// original individual apparel painter.
+        /// </summary>
+        /// <param name="rect">The available arrow rectangle.</param>
+        /// <param name="symbol">The displayed directional arrow.</param>
+        /// <param name="onClick">The rotation action to execute.</param>
+        private void DrawRotationArrow(
+            Rect rect,
+            string symbol,
+            Action onClick)
+        {
+            Widgets.DrawHighlightIfMouseover(rect);
+
+            using (new TempAnchor(TextAnchor.MiddleCenter))
+            {
+                Widgets.Label(
+                    rect,
+                    $"<size=42><b>{symbol}</b></size>");
+            }
+
+            if (Widgets.ButtonInvisible(rect))
+                onClick?.Invoke();
+        }
+
 
         #endregion
 
@@ -1286,13 +1319,13 @@ namespace GW4KArmor.UI
 
         #region Resource cleanup
 
+
         /// <inheritdoc/>
         public override void PostClose()
         {
             try
             {
-                // Return thumbnail materials to the existing framework
-                // material pool instead of destroying reusable resources.
+                // Return pattern thumbnail materials to the shared material pool.
                 foreach (var material in patternMaterials.Values)
                 {
                     if (material != null)
@@ -1300,6 +1333,15 @@ namespace GW4KArmor.UI
                 }
 
                 patternMaterials.Clear();
+
+                // Return palette thumbnail materials independently.
+                foreach (var material in paletteMaterials.Values)
+                {
+                    if (material != null)
+                        MaterialPool.Return(material);
+                }
+
+                paletteMaterials.Clear();
             }
             finally
             {
