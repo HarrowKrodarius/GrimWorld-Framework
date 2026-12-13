@@ -7,6 +7,9 @@ using Verse.Sound;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>
+	/// Defines the radii, timing, damage, spawning, and wick behavior for a multi-stage explosion.
+	/// </summary>
 	public class CompProperties_MultiExplosive : CompProperties
 	{
 		public List<float> explosiveRadii;

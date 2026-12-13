@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>Defines recurring room damage behavior for a powered or fuel-scaled thing.</summary>
 	public class CompProperties_DamageInRoom : CompProperties
 	{
 		public DamageDef damageType;
@@ -20,6 +21,9 @@ namespace GW_Frame.Comps.ThingComps
 		}
 	}
 	
+	/// <summary>
+	/// Applies configured damage to matching things in the parent room at each damage interval.
+	/// </summary>
 	public class CompDamageInRoom: ThingComp
 	{
 		private float Scaling => Props.scaleByFuelPercentage ? FuelComp.FuelPercentOfMax : 1;

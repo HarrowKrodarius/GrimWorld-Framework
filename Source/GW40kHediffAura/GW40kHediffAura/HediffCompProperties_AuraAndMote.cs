@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Defines hediff aura targets, severity, and visual mote behavior.</summary>
 public class HediffCompProperties_AuraAndMote : HediffCompProperties
 {
 	public HediffDef allyOrNeutralHediff;

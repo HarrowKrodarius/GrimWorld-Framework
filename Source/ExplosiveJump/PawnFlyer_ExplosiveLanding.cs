@@ -6,6 +6,7 @@ using Verse;
 
 namespace ExplosiveJump;
 
+/// <summary>Pawn flyer that spawns configured explosive landing effects when its flight completes.</summary>
 public class PawnFlyer_ExplosiveLanding : PawnFlyer
 {
     public IntVec3 destinationCell = IntVec3.Invalid;

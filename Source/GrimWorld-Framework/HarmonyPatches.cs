@@ -11,6 +11,7 @@ using GW_Frame.Settings;
 
 namespace GW_Frame
 {
+    /// <summary>Registers GrimWorld framework Harmony patches on mod startup.</summary>
     [StaticConstructorOnStartup]
     public static class HarmonyPatches
     {

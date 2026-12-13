@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Draws directional apparel graphics using three configurable mask colors.</summary>
     public class Graphic_TriColorMask : Graphic_Multi
     {
         public override void DrawWorker(Vector3 loc, Rot4 rot, ThingDef thingDef, Thing thing, float extraRotation)

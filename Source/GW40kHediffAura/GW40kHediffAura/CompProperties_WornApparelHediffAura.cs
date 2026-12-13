@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Defines an aura that applies a hediff from worn apparel to nearby pawns.</summary>
 public class CompProperties_WornApparelHediffAura : CompProperties
 {
 	public HediffDef wearerHediff;

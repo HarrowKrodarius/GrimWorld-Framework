@@ -23,9 +23,32 @@ namespace GW4KArmor.Data
             }
 
             var drawSize = graphicData.drawSize;
-            var maskPath = text + string.Format("_mask{0}", comp.MaskIndex + 1);
-            return GetGraphic<T>(text, drawSize, comp.ColorOne, comp.ColorTwo,
-                comp.ColorThree, graphicData, maskPath);
+
+            var colorOne = comp.ColorOne;
+            var colorTwo = comp.ColorTwo;
+            var colorThree = comp.ColorThree;
+            var maskIndex = comp.MaskIndex;
+
+            // Use temporary customization values during pawn preview rendering.
+            if (ApparelPaintPreviewContext.TryGetState(comp, out var preview))
+            {
+                colorOne = preview.PreviewColors[0];
+                colorTwo = preview.PreviewColors[1];
+                colorThree = preview.PreviewColors[2];
+                maskIndex = preview.PreviewMaskIndex;
+            }
+
+            var maskPath = text + string.Format("_mask{0}", maskIndex + 1);
+
+            return GetGraphic<T>(
+                text,
+                drawSize,
+                colorOne,
+                colorTwo,
+                colorThree,
+                graphicData,
+                maskPath
+            );
         }
 
         private static bool NeedsBodyType(Thing target)

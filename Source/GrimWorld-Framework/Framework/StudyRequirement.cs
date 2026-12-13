@@ -2,6 +2,7 @@
 
 namespace GW_Frame
 {
+    /// <summary>Describes one extra study object required to complete a research project.</summary>
     public class StudyRequirement : IExposable
     {
         public ThingDef StudyObject;

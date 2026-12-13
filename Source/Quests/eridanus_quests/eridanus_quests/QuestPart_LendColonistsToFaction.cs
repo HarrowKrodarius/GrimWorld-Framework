@@ -9,6 +9,7 @@ using Verse;
 
 namespace eridanus_quests
 {
+	/// <summary>Quest part that activates and tracks the temporary lending of colonists.</summary>
 	public class QuestPart_LendAstartesToFaction : QuestPartActivable
 	{
 		public Thing shuttle;

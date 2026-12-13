@@ -2,6 +2,7 @@
 
 namespace ColorPicker
 {
+    /// <summary>Provides color conversion and Unity/Hex color utility methods.</summary>
     public static class ColorUtils
     {
         public static Texture2D CreateColourPickerBG(int height, int width, float pixelUnits, float Hue, float Alpha)

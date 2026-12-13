@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Command that combines an action with tri-color paint options for a pawn or apparel item.</summary>
     public class Command_ActionWithPaintOptions : Command_Action
     {
         public Command_ActionWithPaintOptions()

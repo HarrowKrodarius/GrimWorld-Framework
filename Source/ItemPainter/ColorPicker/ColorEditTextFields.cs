@@ -5,6 +5,7 @@ using Verse;
 
 namespace ColorPicker
 {
+    /// <summary>Coordinates linked RGB, HSV, and hex text fields for color editing.</summary>
     public class ColorEditTextFieldGroup
     {
         //Buffers

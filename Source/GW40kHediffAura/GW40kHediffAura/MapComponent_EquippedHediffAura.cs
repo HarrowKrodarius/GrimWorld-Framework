@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Processes equipped-item hediff aura applications for an entire map.</summary>
 public class MapComponent_EquippedHediffAura : MapComponent
 {
 	private const int ScanIntervalTicks = 60;

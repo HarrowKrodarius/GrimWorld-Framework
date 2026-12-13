@@ -8,6 +8,8 @@
         <RootNamespace>AutoFabricationBench</RootNamespace>
 
         <LangVersion>latest</LangVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
         <Deterministic>true</Deterministic>
 

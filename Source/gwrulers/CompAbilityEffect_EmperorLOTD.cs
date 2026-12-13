@@ -11,6 +11,7 @@ using Verse.AI;
 
 namespace gwrulers
 {
+    /// <summary>Executes the Emperor Last of the Dynasty ability effect.</summary>
     public class CompAbilityEffect_EmperorLOTD : CompAbilityEffect
     {
         private new CompProperties_AbilityEmperorLOTD Props => (CompProperties_AbilityEmperorLOTD)props;

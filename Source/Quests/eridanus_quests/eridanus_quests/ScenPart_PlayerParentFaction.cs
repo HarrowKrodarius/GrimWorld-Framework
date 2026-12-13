@@ -9,6 +9,7 @@ using Verse;
 
 namespace eridanus_quests
 {
+	/// <summary>Scenario part that establishes the player's parent faction at scenario setup.</summary>
 	public class ScenPart_PlayerParentFaction : ScenPart
 	{
 		internal FactionDef factionDef;

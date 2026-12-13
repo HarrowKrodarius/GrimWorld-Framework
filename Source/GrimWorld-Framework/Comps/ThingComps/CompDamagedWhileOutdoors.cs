@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>Defines outdoor-damage behavior for a thing that must remain indoors.</summary>
 	public class CompProperties_DamagedWhileOutdoors : CompProperties_MustBeIndoors
 	{
 		public float damagePerTick;
@@ -13,6 +14,7 @@ namespace GW_Frame.Comps.ThingComps
 		}
 	}
 	
+	/// <summary>Damages the parent thing while it remains outdoors.</summary>
 	public class CompDamagedWhileOutdoors: CompMustBeIndoors
 	{
 		protected new CompProperties_DamagedWhileOutdoors Props => (CompProperties_DamagedWhileOutdoors) props;

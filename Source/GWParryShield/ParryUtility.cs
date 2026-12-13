@@ -6,6 +6,7 @@ using Verse.Sound;
 
 namespace GWParryShield;
 
+/// <summary>Provides hediff creation and extra parry-effect helpers.</summary>
 public static class ParryUtility
 {
     public static Hediff GetParryHediff(Pawn p)

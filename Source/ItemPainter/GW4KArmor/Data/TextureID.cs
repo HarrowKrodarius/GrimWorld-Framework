@@ -3,6 +3,7 @@ using RimWorld;
 
 namespace GW4KArmor.Data
 {
+    /// <summary>Identifies one body-type, mask-index, and rotation combination for a tri-mask texture.</summary>
     public struct TextureID : IEquatable<TextureID>
     {
         public BodyTypeDef BodyType { get; set; }

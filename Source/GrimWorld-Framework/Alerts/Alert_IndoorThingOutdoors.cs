@@ -6,6 +6,7 @@ using Verse;
 
 namespace GW_Frame.Alerts
 {
+	/// <summary>Warns the player when a thing that must remain indoors is exposed outdoors.</summary>
 	public class Alert_IndoorThingOutdoors : Alert
 	{
 		private List<Thing> indoorsOutdoorsResult = new List<Thing>();

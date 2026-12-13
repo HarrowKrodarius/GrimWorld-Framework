@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Runs aura and mote updates for a pawn hediff.</summary>
 public class HediffComp_AuraAndMote : HediffComp
 {
 	public bool isToggleOn = true;

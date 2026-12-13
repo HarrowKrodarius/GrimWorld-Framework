@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Provides pawn, distance, severity, and hediff helpers used by the GrimWorld aura components.</summary>
 public class GW40kUtility
 {
 	public static List<Pawn> GetNearbyPawnFriendAndFoe(IntVec3 center, Map map, float radius)

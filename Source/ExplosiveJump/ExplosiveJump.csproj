@@ -6,6 +6,8 @@
         <AssemblyName>ExplosiveJump</AssemblyName>
         <RootNamespace>ExplosiveJump</RootNamespace>
         <LangVersion>latest</LangVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
         <Deterministic>true</Deterministic>
 
         <AssemblyVersion>1.0.0.0</AssemblyVersion>

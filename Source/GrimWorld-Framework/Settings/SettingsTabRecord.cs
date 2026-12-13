@@ -9,6 +9,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Base record for a GrimWorld settings tab and its associated settings records.</summary>
     public class SettingsTabRecord : TabRecord
     {
         public readonly SettingsTabDef def;

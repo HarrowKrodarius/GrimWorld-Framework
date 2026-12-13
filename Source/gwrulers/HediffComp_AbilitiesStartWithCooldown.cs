@@ -8,6 +8,7 @@ using Verse;
 
 namespace gwrulers
 {
+    /// <summary>Starts the owner's abilities with cooldowns when the hediff is created.</summary>
     public class HediffComp_AbilitiesStartWithCooldown : HediffComp
     {
         public HediffCompProperties_AbilitiesStartWithCooldown Props => (HediffCompProperties_AbilitiesStartWithCooldown)props;

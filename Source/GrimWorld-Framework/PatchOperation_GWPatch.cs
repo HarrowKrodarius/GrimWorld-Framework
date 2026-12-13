@@ -5,6 +5,7 @@ using GW_Frame.Settings;
 
 namespace GW_Frame
 {
+    /// <summary>XML patch operation that conditionally applies GrimWorld framework patches.</summary>
     public class PatchOperation_GWPatch : PatchOperation
     {
         public string patchName;

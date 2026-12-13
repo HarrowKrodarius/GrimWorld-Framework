@@ -7,6 +7,7 @@ using Verse.AI;
 
 namespace Chamber
 {
+    /// <summary>Registers chamber Harmony patches and mod startup behavior.</summary>
     public class IndoctrinatingChamber_HarmonyPatches : Mod
     {
         public IndoctrinatingChamber_HarmonyPatches(ModContentPack content) : base(content)

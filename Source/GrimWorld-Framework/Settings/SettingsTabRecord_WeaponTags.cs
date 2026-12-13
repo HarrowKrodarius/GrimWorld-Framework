@@ -10,6 +10,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Provides settings controls for weapon-tag restrictions and lists.</summary>
     public class SettingsTabRecord_WeaponTags : SettingsTabRecord
     {
         private static SettingsRecord_WeaponTags settingsRecord;

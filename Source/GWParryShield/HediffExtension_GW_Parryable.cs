@@ -4,6 +4,7 @@ using Verse;
 
 namespace GWParryShield;
 
+/// <summary>Defines parry chance and damage behavior for a hediff.</summary>
 public class HediffExtension_GW_Parryable : DefModExtension
 {
     public int parryCooldown = 60;

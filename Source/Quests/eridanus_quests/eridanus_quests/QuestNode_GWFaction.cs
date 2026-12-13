@@ -10,6 +10,7 @@ using Verse;
 namespace eridanus_quests
 {
 	// Checks if player is or isn't a membner/sub-member of a faction
+	/// <summary>Quest-script node that checks whether the player belongs to a configured faction list.</summary>
 	public class QuestNode_GWFaction : QuestNode
 	{
 

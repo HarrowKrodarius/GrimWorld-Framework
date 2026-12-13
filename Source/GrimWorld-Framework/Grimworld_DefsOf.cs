@@ -3,6 +3,7 @@ using Verse;
 
 namespace GW_Frame
 {
+    /// <summary>Provides cached references to GrimWorld definitions used by framework code.</summary>
     [DefOf]
     public static class Grimworld_DefsOf
     {

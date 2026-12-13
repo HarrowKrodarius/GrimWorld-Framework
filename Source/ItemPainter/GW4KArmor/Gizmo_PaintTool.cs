@@ -6,6 +6,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Gizmo that opens the multi-apparel painting workflow for a pawn.</summary>
     public class Gizmo_PaintableMulti : Command
     {
         public Pawn pawn;
@@ -14,6 +15,16 @@ namespace GW4KArmor
         {
             //icon = PaintContent.PaintIcon;
             icon = PaintContent.PaintIconMulti;
+        }
+
+        public override void ProcessInput(Event ev)
+        {
+            base.ProcessInput(ev);
+
+            if (disabled || pawn == null)
+                return;
+
+            Window_MultiApparelPainter.OpenWindowFor(pawn);
         }
 
         private static List<ThingWithComps> tempList = new List<ThingWithComps>();
@@ -43,6 +54,7 @@ namespace GW4KArmor
         }
     }
 
+    /// <summary>Gizmo that opens paint controls for one paintable apparel item.</summary>
     public class Gizmo_Paintable : Command_Action
     {
         private static ThingDef ClipBoardDef;

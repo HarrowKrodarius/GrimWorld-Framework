@@ -9,6 +9,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Stores top-level GrimWorld mod settings and exposes the settings UI records.</summary>
     public class Settings : ModSettings
     {
         public static bool HaveTagsEverLoaded;

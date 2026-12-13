@@ -10,21 +10,31 @@ using Verse.AI;
 
 namespace ChainProjectiles
 {
+    /// <summary>
+    /// A projectile that can retarget and launch additional projectile instances after impact.
+    /// </summary>
     public class ChainProjectile : Bullet
     {
+        /// <summary>Gets the exact world position used by RimWorld's projectile rendering.</summary>
         public override Vector3 ExactPosition => destination + Vector3.up * def.Altitude;
 
+        /// <summary>Things already hit in the current chain, preventing repeated hits.</summary>
         public List<Thing> hitThings = new List<Thing>();
+        /// <summary>Gets or sets the remaining chain count for this projectile instance.</summary>
         public int? chainLeft;
+        /// <summary>Gets or sets the weapon verb that originated this projectile.</summary>
         public Verb_LaunchProjectile verb;
 
+        /// <summary>Gets the configured chain range, converted to the game-world scale.</summary>
         public float? ChainRange => def.GetModExtension<ChainProjectileModExtension>()?.chainRange * 2;
+        /// <summary>Gets and initializes the remaining chain count from the thing definition.</summary>
         public int ChainLeft => chainLeft ?? (chainLeft = (def.GetModExtension<ChainProjectileModExtension>()?.chainMaxCount).Value) ?? 0;
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             base.Impact(hitThing, blockedByShield);
 
+            // A chain ends immediately if this instance has no remaining hops or origin verb.
             if (chainLeft <= 0)
             {
                 return;

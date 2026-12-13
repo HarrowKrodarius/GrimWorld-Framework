@@ -7,6 +7,7 @@ using Verse;
 
 namespace gwrulers
 {
+    /// <summary>Despawns the owning pawn immediately after this hediff is removed.</summary>
     class HediffComp_DespawnAfterHediffRemoved : HediffComp
     {
         private HediffCompProperties_DespawnAfterHediffRemoved Props => (HediffCompProperties_DespawnAfterHediffRemoved)props;

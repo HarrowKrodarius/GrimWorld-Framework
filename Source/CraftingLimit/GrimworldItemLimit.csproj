@@ -6,6 +6,8 @@
         <AssemblyName>GrimworldItemLimit</AssemblyName>
         <RootNamespace>GW_Frame</RootNamespace>
         <LangVersion>latest</LangVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
 
         <OutputPath>../../1.7/Assemblies/</OutputPath>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

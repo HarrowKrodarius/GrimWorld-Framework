@@ -3,6 +3,7 @@ using Verse;
 
 namespace GrimworldItemLimit
 {
+    /// <summary>Tracks the number of limited items crafted by the current game and provides saveable lookup helpers.</summary>
     public class ItemsCraftedLibrary: GameComponent
     {
         

@@ -7,6 +7,7 @@ using Object = UnityEngine.Object;
 namespace ColorPicker
 {
 
+    /// <summary>Renders the visual color picker widget and dispatches selected-color changes.</summary>
     public class ColorPickerWidget
     {
         private enum Controls

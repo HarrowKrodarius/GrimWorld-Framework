@@ -7,6 +7,7 @@ using Verse;
 
 namespace gwrulers
 {
+    /// <summary>Associates a pawn-kind definition with a selection percentage.</summary>
     public class PawnKindDef_Percentage
     {
         public PawnKindDef pawnKindDef;

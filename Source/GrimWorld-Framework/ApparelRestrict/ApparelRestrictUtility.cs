@@ -6,8 +6,12 @@ using Verse;
 
 namespace GW_Frame
 {
+    /// <summary>
+    /// Centralizes classification and wear-eligibility rules for GrimWorld power armor, helmets, backpacks, and attachments.
+    /// </summary>
     public static class ApparelRestrictUtility
     {
+        /// <summary>Settings key used by the apparel restriction patch.</summary>
         public const string PatchKey = "GWPowerArmorRestrict";
 
         private static readonly HashSet<string> BroadGwSetTags = new HashSet<string>
@@ -81,6 +85,7 @@ namespace GW_Frame
         private static ThingCategoryDef GwBackpacksCategory =>
             gwBackpacksCategory ??= DefDatabase<ThingCategoryDef>.GetNamedSilentFail("GW_Backpacks");
 
+        /// <summary>Gets whether power armor restrictions are enabled in the current settings.</summary>
         public static bool IsRestrictionEnabled
         {
             get
@@ -92,6 +97,9 @@ namespace GW_Frame
             }
         }
 
+        /// <summary>Determines whether a thing definition is exempt from power armor restrictions.</summary>
+        /// <param name="def">The apparel or item definition to inspect.</param>
+        /// <returns><see langword="true"/> when the item is excluded; otherwise, <see langword="false"/>.</returns>
         public static bool IsExcludedFromPowerArmorRestriction(ThingDef def)
         {
             if (def == null)
@@ -133,6 +141,9 @@ namespace GW_Frame
             return false;
         }
 
+        /// <summary>Determines whether apparel properties identify a shoulder attachment.</summary>
+        /// <param name="ap">The apparel properties to inspect.</param>
+        /// <returns><see langword="true"/> when a recognized shoulder layer is present.</returns>
         public static bool IsShoulderAttachment(ApparelProperties ap)
         {
             if (ap?.layers == null || ShoulderLayer == null)
@@ -140,9 +151,11 @@ namespace GW_Frame
             return ap.layers.Contains(ShoulderLayer);
         }
 
+        /// <summary>Determines whether a definition and apparel properties identify a shoulder attachment.</summary>
         public static bool IsShoulderAttachment(ThingDef def, ApparelProperties ap) =>
             !IsExcludedFromPowerArmorRestriction(def) && IsShoulderAttachment(ap);
 
+        /// <summary>Determines whether the definition is a recognized power backpack.</summary>
         public static bool IsPowerBackpack(ThingDef def, ApparelProperties ap)
         {
             if (IsExcludedFromPowerArmorRestriction(def))
@@ -156,6 +169,7 @@ namespace GW_Frame
             return def.tradeTags != null && def.tradeTags.Contains("GWBackpacks");
         }
 
+        /// <summary>Determines whether the definition is a recognized power helmet.</summary>
         public static bool IsPowerHelmet(ThingDef def, ApparelProperties ap)
         {
             if (IsExcludedFromPowerArmorRestriction(def))
@@ -173,6 +187,9 @@ namespace GW_Frame
             return HasApparelTags(def, "Spacer", "EVA");
         }
 
+        /// <summary>Determines whether a thing definition is any shoulder, backpack, or helmet attachment.</summary>
+        /// <param name="def">The apparel definition to inspect.</param>
+        /// <returns><see langword="true"/> when the definition is a power armor attachment.</returns>
         public static bool IsPowerArmorAttachment(ThingDef def)
         {
             if (def?.apparel == null)
@@ -183,9 +200,11 @@ namespace GW_Frame
                 || IsPowerHelmet(def, ap);
         }
 
+        /// <summary>Determines whether a definition is a compatible power armor torso piece.</summary>
         public static bool IsPowerArmorTorso(ThingDef def, ApparelProperties ap) =>
             def != null && IsPowerArmorTorso(ap) && !IsExcludedFromPowerArmorRestriction(def);
 
+        /// <summary>Determines from apparel properties whether an item is a power armor torso piece.</summary>
         public static bool IsPowerArmorTorso(ApparelProperties ap)
         {
             if (ap?.layers == null || ap.bodyPartGroups == null || TorsoGroup == null)
@@ -195,9 +214,13 @@ namespace GW_Frame
             return ap.layers.Contains(ShellLayer) && ap.layers.Contains(MiddleLayer);
         }
 
+        /// <summary>Determines whether a pawn currently wears at least one power armor torso piece.</summary>
         public static bool PawnHasPowerArmorTorso(Pawn pawn) =>
             GetWornPowerArmorTorsoPieces(pawn).Any();
 
+        /// <summary>Enumerates currently worn power armor torso pieces for a pawn.</summary>
+        /// <param name="pawn">The pawn whose worn apparel will be inspected.</param>
+        /// <returns>The worn torso pieces that satisfy the power armor torso rules.</returns>
         public static IEnumerable<Apparel> GetWornPowerArmorTorsoPieces(Pawn pawn)
         {
             if (pawn?.apparel?.WornApparel == null)
@@ -209,9 +232,11 @@ namespace GW_Frame
             }
         }
 
+        /// <summary>Gets the configured armor tier used by attachment restrictions.</summary>
         public static int GetArmorTier(ThingDef def) =>
             def?.GetModExtension<ApparelRestrictExtension>()?.armorTier ?? 0;
 
+        /// <summary>Determines whether a thing definition is the Fibrovest torso item.</summary>
         public static bool IsFibrovest(ThingDef def)
         {
             if (def == null)
@@ -221,6 +246,7 @@ namespace GW_Frame
             return HasApparelTag(def, "GW_SM_FibroVest");
         }
 
+        /// <summary>Determines whether a pawn is wearing the Fibrovest.</summary>
         public static bool PawnWearingFibrovest(Pawn pawn)
         {
             if (pawn?.apparel?.WornApparel == null)
@@ -233,6 +259,7 @@ namespace GW_Frame
             return false;
         }
 
+        /// <summary>Determines whether the pawn satisfies the torso Fibrovest or bypass-gene requirement.</summary>
         public static bool PawnMeetsFibrovestOrGeneRequirement(Pawn pawn, ApparelRestrictExtension ext)
         {
             if (PawnWearingFibrovest(pawn))
@@ -240,6 +267,7 @@ namespace GW_Frame
             return PawnHasBypassGeneForPowerArmor(pawn, ext);
         }
 
+        /// <summary>Determines whether a pawn has an active gene that bypasses the Fibrovest requirement.</summary>
         public static bool PawnHasBypassGeneForPowerArmor(Pawn pawn, ApparelRestrictExtension ext)
         {
             if (pawn?.genes == null)
@@ -252,6 +280,7 @@ namespace GW_Frame
             return false;
         }
 
+        /// <summary>Enumerates gene definitions accepted by the restriction extension or defaults.</summary>
         public static IEnumerable<GeneDef> GetBypassGenes(ApparelRestrictExtension ext)
         {
             if (ext?.bypassGenesForFibrovestRequirement != null && ext.bypassGenesForFibrovestRequirement.Count > 0)
@@ -283,6 +312,8 @@ namespace GW_Frame
             return cachedDefaultBypassGenes;
         }
 
+        /// <summary>Drops all currently worn power armor attachments from the tracker.</summary>
+        /// <param name="tracker">The pawn apparel tracker to inspect and modify.</param>
         public static void DropPowerArmorAttachments(Pawn_ApparelTracker tracker)
         {
             if (tracker?.pawn == null)
@@ -306,6 +337,8 @@ namespace GW_Frame
                 TryDropIfWorn(tracker, piece);
         }
 
+        /// <summary>Drops all worn power armor torso and attachment pieces from the tracker.</summary>
+        /// <param name="tracker">The pawn apparel tracker to inspect and modify.</param>
         public static void DropFullPowerArmorKit(Pawn_ApparelTracker tracker)
         {
             if (tracker?.pawn == null)
@@ -347,6 +380,13 @@ namespace GW_Frame
             tracker.TryDrop(piece);
         }
 
+        /// <summary>
+        /// Evaluates whether a pawn may wear an apparel definition and supplies a localized reason when rejected.
+        /// </summary>
+        /// <param name="pawn">The pawn attempting to wear the item.</param>
+        /// <param name="def">The apparel definition being evaluated.</param>
+        /// <param name="reason">The localized rejection reason, or <see langword="null"/> when allowed.</param>
+        /// <returns><see langword="true"/> when the apparel can be worn; otherwise, <see langword="false"/>.</returns>
         public static bool CanWearApparel(Pawn pawn, ThingDef def, out string reason)
         {
             reason = null;
@@ -426,6 +466,7 @@ namespace GW_Frame
             return true;
         }
 
+        /// <summary>Determines whether an attachment and torso have at least one matching GrimWorld set tag.</summary>
         public static bool HasMatchingSetTag(ThingDef attachment, ThingDef torso)
         {
             List<string> attachmentTags = GetSpecificGwSetTags(attachment);

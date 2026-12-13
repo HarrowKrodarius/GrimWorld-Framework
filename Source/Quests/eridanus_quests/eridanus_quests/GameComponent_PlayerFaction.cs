@@ -7,6 +7,7 @@ using Verse;
 
 namespace eridanus_quests
 {
+	/// <summary>Tracks and persists the player's faction and parent-faction quest state.</summary>
 	public class GameComponent_PlayerFaction : GameComponent
 	{
 		public FactionDef playerFactionIs = null;

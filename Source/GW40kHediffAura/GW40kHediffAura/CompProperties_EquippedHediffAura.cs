@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Defines an aura that applies a hediff to equipped-thing targets.</summary>
 public class CompProperties_EquippedHediffAura : CompProperties
 {
 	public HediffDef wearerHediff;

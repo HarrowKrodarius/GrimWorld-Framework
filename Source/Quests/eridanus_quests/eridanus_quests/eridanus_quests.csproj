@@ -6,6 +6,8 @@
         <AssemblyName>eridanus_quests</AssemblyName>
         <RootNamespace>eridanus_quests</RootNamespace>
         <LangVersion>latest</LangVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
         <Deterministic>true</Deterministic>
 
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>

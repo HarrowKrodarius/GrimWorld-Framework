@@ -9,6 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace ColorPicker
 {
+    /// <summary>Reusable color-picker tool state and rendering helpers.</summary>
     public class ColorPickerTool
     {
         private Color _color;
@@ -136,6 +137,7 @@ namespace ColorPicker
         }
     }
 
+    /// <summary>Tracks dynamic hue, saturation, and alpha selection state.</summary>
     public class DynamicColorSelection
     {
         private Texture2D _pickAreaBG;

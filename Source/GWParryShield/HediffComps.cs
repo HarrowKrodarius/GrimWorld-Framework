@@ -3,6 +3,7 @@ using Verse;
 
 namespace GWParryShield;
 
+/// <summary>Applies pose-break effects after the owning pawn takes damage.</summary>
 public class HediffComp_GW_Posebreak : HediffComp
 {
     public bool isTakenDamage;
@@ -17,6 +18,7 @@ public class HediffComp_GW_Posebreak : HediffComp
     }
 }
 
+/// <summary>Tracks and applies GrimWorld parry hediff behavior.</summary>
 public class HediffComp_GW_Parry : HediffComp
 {
     public bool isTriggered = false;

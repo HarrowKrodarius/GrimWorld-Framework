@@ -11,6 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace GW4KArmor.UI
 {
+    /// <summary>Window for painting colors on one selected paintable apparel item.</summary>
     public class Window_ItemPainter : Window
     {
         [TweakValue("_GW", 0f, 700f)]
