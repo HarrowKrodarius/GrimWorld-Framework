@@ -1,4 +1,5 @@
 using System;
+using ColorPicker;
 using System.Collections.Generic;
 using System.Linq;
 using GW4KArmor.Data;
@@ -11,16 +12,34 @@ namespace GW4KArmor.UI
     /// <summary>Window for painting colors across multiple equipped apparel items.</summary>
     public sealed class Window_MultiApparelPainter : Window
     {
+        // The pawn and its paintable apparel define the complete editing session.
         private readonly Pawn pawn;
         private readonly List<ApparelPaintState> states;
         private readonly PawnPaintPreview preview;
 
+        // Index 0 represents General; each remaining index represents one apparel state.
         private int selectedTab;
+
+        // The General tab stores shared values until an individual apparel tab is selected.
+        private readonly Color[] generalColors = new Color[3];
+
+        private readonly ColorPickerWidget colorPicker;
+        private readonly List<TabRecord> colorTabs;
+
+        private int selectedColorIndex;
+        private bool updatingColorPicker;
+        private string paletteName = "My Palette";
+
+        private Color[] ActiveColors =>
+            SelectedState?.PreviewColors ?? generalColors;
 
         private const float SidebarWidth = 448f;
         private const float PatternWidth = 256f;
         private const float ButtonsHeight = 70f;
 
+        /// <summary>
+        /// Gets the initial window size used when RimWorld creates this dialog.
+        /// </summary>
         public override Vector2 InitialSize =>
             new Vector2(1500f, 800f);
 
@@ -29,8 +48,13 @@ namespace GW4KArmor.UI
                 ? states[selectedTab - 1]
                 : null;
 
+        /// <summary>
+        /// Opens the multi-apparel painter for a living player-owned pawn that has paintable worn apparel.
+        /// </summary>
+        /// <param name="pawn">The pawn whose paintable apparel will be edited.</param>
         public static void OpenWindowFor(Pawn pawn)
         {
+            // Reject unusable pawns before constructing or opening a preview state.
             if (pawn == null ||
                 pawn.Destroyed ||
                 pawn.Dead ||
@@ -60,6 +84,22 @@ namespace GW4KArmor.UI
 
             preview = new PawnPaintPreview(pawn, states);
 
+            // General starts with the first apparel item's preview so the picker has an initial value.
+            Array.Copy(states[0].PreviewColors, generalColors, 3);
+
+            colorTabs = new List<TabRecord> {
+                new TabRecord("Color 1", () => SelectColor(0), true),
+                new TabRecord("Color 2", () => SelectColor(1), false),
+                new TabRecord("Color 3", () => SelectColor(2), false)
+            };
+
+            colorPicker = new ColorPickerWidget(
+                generalColors[0],
+                OnColorChanged
+            );
+
+            SelectColor(0);
+
             closeOnClickedOutside = false;
             preventCameraMotion = false;
             forcePause = true;
@@ -68,8 +108,70 @@ namespace GW4KArmor.UI
             doCloseX = true;
         }
 
+        private void SelectColor(int index)
+        {
+            selectedColorIndex = index;
+
+            // Prevent the color-picker callback from treating synchronous value assignment as a user edit.
+            updatingColorPicker = true;
+
+            try
+            {
+                var color = ActiveColors[index];
+
+                colorPicker.R = color.r;
+                colorPicker.G = color.g;
+                colorPicker.B = color.b;
+                colorPicker.A = color.a;
+            }
+            finally
+            {
+                updatingColorPicker = false;
+            }
+
+            RefreshColorTabs();
+        }
+
+        private void RefreshColorTabs()
+        {
+            for (int i = 0; i < colorTabs.Count; i++)
+            {
+                colorTabs[i].selected = i == selectedColorIndex;
+
+                colorTabs[i].label =
+                    $"<color=#{ColorUtility.ToHtmlStringRGB(ActiveColors[i])}>" +
+                    $"██</color> Color {i + 1}";
+            }
+        }
+
+        private void OnColorChanged(Color color)
+        {
+            // Ignore assignments performed while the picker is being synchronized.
+            if (updatingColorPicker)
+                return;
+
+            if (ActiveColors[selectedColorIndex].Equals(color))
+                return;
+
+            ActiveColors[selectedColorIndex] = color;
+
+            if (SelectedState == null)
+            {
+                // General edits fan out immediately to every apparel preview.
+                foreach (var state in states)
+                {
+                    state.PreviewColors[selectedColorIndex] = color;
+                }
+            }
+
+            RefreshColorTabs();
+            preview.Invalidate();
+        }
+
+        /// <inheritdoc/>
         public override void DoWindowContents(Rect inRect)
         {
+            // Close the window if equipment or pawn ownership changes during editing.
             if (!ValidatePawn())
             {
                 Close();
@@ -102,6 +204,7 @@ namespace GW4KArmor.UI
                 var leftPart = center
                     .LeftPartPixels(PatternWidth);
 
+                // Pattern controls reserve the left side only when a specific apparel item is selected.
                 DrawPatternPanel(leftPart);
 
                 center.xMin = leftPart.xMax + 10f;
@@ -113,6 +216,7 @@ namespace GW4KArmor.UI
 
         private bool ValidatePawn()
         {
+            // Invalidate the editing session if ownership, life state, or worn apparel state changes.
             return pawn != null &&
                    !pawn.Destroyed &&
                    !pawn.Dead &&
@@ -124,6 +228,7 @@ namespace GW4KArmor.UI
 
         private void DrawTabs(Rect rect)
         {
+            // General applies a color to all apparel; item tabs limit edits to one preview state.
             var tabs = new List<TabRecord>
             {
                 new TabRecord(
@@ -150,6 +255,7 @@ namespace GW4KArmor.UI
         private void SelectTab(int index)
         {
             selectedTab = index;
+            SelectColor(selectedColorIndex);
         }
 
         private void DrawPawnPreview(Rect rect)
@@ -231,15 +337,39 @@ namespace GW4KArmor.UI
 
         private void DrawColorPanel(Rect rect)
         {
-            Widgets.DrawMenuSection(rect);
+            float pickerHeight = TabDrawer.TabHeight + 250f;
 
-            var title = SelectedState == null
-                ? "General Paint Scheme"
-                : SelectedState.Label;
+            var pickerSection = rect.TopPartPixels(pickerHeight);
+            var paletteSection = rect.BottomPartPixels(
+                rect.height - pickerHeight - 10f
+            );
+
+            var tabRect = pickerSection.TopPartPixels(
+                TabDrawer.TabHeight
+            );
+
+            var pickerRect = pickerSection.BottomPartPixels(
+                pickerSection.height - TabDrawer.TabHeight
+            );
+
+            tabRect.y = tabRect.yMax;
+
+            Widgets.DrawMenuSection(pickerRect);
+            TabDrawer.DrawTabs(tabRect, colorTabs);
+
+            var innerRect = pickerRect.ContractedBy(5f);
+            var colorRect = innerRect.TopPartPixels(210f);
+
+            colorPicker.Draw(colorRect);
+
+            OnColorChanged(colorPicker.curColour);
+
+            Widgets.DrawMenuSection(paletteSection);
 
             Widgets.Label(
-                rect.ContractedBy(10f),
-                title);
+                paletteSection.ContractedBy(10f),
+                "Palette Selection"
+            );
         }
 
         private void DrawMainButtons(Rect rect)
@@ -248,6 +378,7 @@ namespace GW4KArmor.UI
                 rect.LeftHalf().ContractedBy(5f),
                 "Save All"))
             {
+                // Save commits the preview values and refreshes RimWorld's rendered graphics.
                 foreach (var state in states)
                     state.Save();
 
@@ -264,6 +395,7 @@ namespace GW4KArmor.UI
                 rect.RightHalf().ContractedBy(5f),
                 "Revert All"))
             {
+                // Revert restores each item to the values captured when its editing state was created.
                 foreach (var state in states)
                     state.Revert();
 
@@ -271,6 +403,7 @@ namespace GW4KArmor.UI
             }
         }
 
+        /// <inheritdoc/>
         public override void PostClose()
         {
             try
