@@ -90,8 +90,6 @@ The active RimWorld 1.7 distribution currently contains 24 assemblies.
 | **Total active assemblies** | **24** |
 | Inactive migrated source projects | 1 |
 
-No modified binaries from another unofficial continuation were incorporated into this migration.
-
 The remaining original legacy assemblies are retained rather than rewritten unnecessarily. Their runtime compatibility and component-specific redistribution rights remain subject to review.
 
 Source availability is not claimed for every historical assembly.
