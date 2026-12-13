@@ -125,7 +125,7 @@ namespace GW4KArmor.UI
 
             // Leave additional room around the pawn for oversized armor
             // accessories, helmets and other apparel graphics.
-            preview.SetZoom(0.8f);
+            preview.SetZoom(0.9f);
 
             // General starts with the first apparel item's preview
             // so the picker has an initial value.
@@ -729,7 +729,7 @@ namespace GW4KArmor.UI
             var customPalettes = PaletteStorage.Current
                 .Palettes.ToList();
 
-            const float rowHeight = 64f;
+            const float rowHeight = 76f;
             const float headingHeight = 24f;
 
             float height =
@@ -818,7 +818,7 @@ namespace GW4KArmor.UI
                 palette.name ?? "---");
 
             var colorsRect = rect
-                .BottomPartPixels(34f)
+                .BottomPartPixels(44f)
                 .ContractedBy(4f);
 
             float width = colorsRect.width / 3f;
@@ -991,11 +991,9 @@ namespace GW4KArmor.UI
         {
             var apparel = state.Apparel;
 
-            // Use the actual pawn's body type instead of always
-            // displaying the Male apparel texture.
-            var bodyType =
-                pawn.story?.bodyType ??
-                BodyTypeDefOf.Male;
+            // Use the reference body type employed by mask discovery
+            // to keep the main thumbnail texture and mask aligned.
+            var bodyType = BodyTypeDefOf.Male;
 
             if (ApparelGraphicRecordGetter.TryGetGraphicApparel(
                     apparel,
@@ -1124,12 +1122,12 @@ namespace GW4KArmor.UI
                     cellSize,
                     cellSize);
 
-                // Resolve the mask for the actual pawn body type
-                // and the south-facing thumbnail.
+                // Use the same reference body type as mask discovery
+                // to keep the thumbnail and mask textures aligned.
                 var textureID = new TextureID
                 {
                     BodyType = needsBodyType
-                        ? pawn.story?.bodyType ?? BodyTypeDefOf.Male
+                        ? BodyTypeDefOf.Male
                         : null,
 
                     Index = index,

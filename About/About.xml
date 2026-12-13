@@ -1,42 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>GrimWorld 40,000 - Framework</name>
+  <name>GrimWorld 40,000 - Framework [Unofficial Continuation]</name>
   <author>Harrow Krodarius &amp; GrimWorld Team</author>
   <packageId>Grimworld.Framework</packageId>
+  <url>https://github.com/HarrowKrodarius/GrimWorld-Framework</url>
   <modIconPath IgnoreIfNoMatchingField="True">UI/GrimWorldFrameworkModIcon</modIconPath>
+
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-	<loadAfter>
-		<li>brrainz.harmony</li>
-		<li>CETeam.CombatExtended</li>
-		<li>oskarpotocki.vanillafactionsexpanded.core</li>
-		<!-- Might be cleaner here despite Core Imp handling <li>smashphil.vehicleframework</li> -->
-	</loadAfter>
-	<modDependencies>
-		<li>
-			<packageId>brrainz.harmony</packageId>
-			<displayName>Harmony</displayName>
-			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-		</li>
-	</modDependencies>
+
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>CETeam.CombatExtended</li>
+    <li>oskarpotocki.vanillafactionsexpanded.core</li>
+    <!-- Might be cleaner here despite Core Imp handling <li>smashphil.vehicleframework</li> -->
+  </loadAfter>
+
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+
   <description>
+&lt;b&gt;GrimWorld 40,000 - Framework&lt;/b&gt;
+&lt;i&gt;Unofficial RimWorld 1.7 Continuation&lt;/i&gt;
+
+An independently maintained continuation of the original GrimWorld Framework, intended to preserve its existing functionality, maintain compatibility with newer RimWorld versions and introduce additional features and improvements.
+
+&lt;b&gt;RimWorld 1.7 Migration&lt;/b&gt;
+
+- Migration to RimWorld 1.7 and .NET 10.
+- Native Waylith three-color mask shader implementation.
+- Restoration of apparel textures and color customization.
+- Updated assembly references and build configuration.
+- Framework compatibility fixes and improvements.
+
+&lt;b&gt;New Multi-Apparel Painter&lt;/b&gt;
+
+Customize multiple equipped paintable apparel items through a single interface.
+
+- Live full-pawn preview.
+- Four-direction pawn rotation.
+- General color customization across equipped paintable apparel.
+- Individual apparel color customization.
+- Individual apparel pattern selection.
+- Live pattern thumbnails using selected colors.
+- Item-specific chapter palette support.
+- Shared custom palettes with the original item painter.
+- Save and overwrite custom color palettes.
+- Save or revert all pending apparel changes.
+- Dynamic apparel tabs with unsaved change indicators.
+- Non-destructive previews before applying customization.
+
+Left-click the Color Apparel gizmo to open the multi-apparel painter.
+Right-click the gizmo to access the original individual item painter.
+
 &lt;b&gt;Development &amp; Credits&lt;/b&gt;
 
-Harrow Krodarius
-- RimWorld 1.7 migration
-- Native Waylith shader implementation
-- Compatibility fixes
-- Continued development and maintenance
+&lt;b&gt;Harrow Krodarius&lt;/b&gt;
+Continuation Developer &amp; Maintainer
 
-GrimWorld Team
-- Original framework development
-- Original systems, assets and functionality
+- RimWorld 1.7 migration.
+- Native Waylith shader implementation.
+- Multi-apparel painter development.
+- Compatibility fixes and improvements.
+- Continued development and maintenance.
 
-Full credit for the original GrimWorld Framework goes to the GrimWorld Team. This is an independently maintained continuation based on the original publicly available source code.
+&lt;b&gt;GrimWorld Team&lt;/b&gt;
+Original Developers
 
-&lt;b&gt;Original source code&lt;/b&gt;
+- Original framework development.
+- Original apparel painting system.
+- Original systems, code, assets and functionality.
+
+Full credit for the original GrimWorld Framework goes to the GrimWorld Team and its respective contributors.
+
+This continuation aims to preserve their work while maintaining and expanding the framework for newer versions of RimWorld.
+
+&lt;b&gt;Compatibility &amp; Installation&lt;/b&gt;
+
+This continuation is intended to replace the original GrimWorld Framework for RimWorld 1.7.
+
+The original package ID has been retained to maintain dependency compatibility with existing GrimWorld modules.
+
+Do not enable the original framework and this continuation simultaneously.
+
+Harmony is required.
+
+Individual GrimWorld modules may still require their own compatibility updates for RimWorld 1.7.
+
+&lt;b&gt;Disclaimer&lt;/b&gt;
+
+This is an unofficial continuation based on the original publicly available source code. It is not affiliated with or endorsed by the original GrimWorld development team.
+
+&lt;b&gt;Source Code &amp; Development&lt;/b&gt;
+
+Unofficial RimWorld 1.7 Continuation:
+https://github.com/HarrowKrodarius/GrimWorld-Framework
+
+Original GrimWorld Framework:
 https://github.com/GrimWorld-40-000/GrimWorld-Framework
+
+Bug reports, feature requests and contributions are welcome.
+
+GitHub Issues:
+https://github.com/HarrowKrodarius/GrimWorld-Framework/issues
+
+&lt;b&gt;License&lt;/b&gt;
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0), where applicable to the original framework and its modifications.
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Third-party components remain subject to their respective licenses and attribution requirements.
   </description>
 </ModMetaData>
