@@ -11,7 +11,7 @@ namespace Chamber
     {
         public IndoctrinatingChamber_HarmonyPatches(ModContentPack content) : base(content)
         {
-            new Harmony("Chamber").PatchAll();
+            new Harmony("Chamber").PatchAll(typeof(IndoctrinatingChamber_HarmonyPatches).Assembly);
         }
     }
 

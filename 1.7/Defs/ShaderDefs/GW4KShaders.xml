@@ -1,0 +1,15 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <ShaderDef>
+        <defName>GW4KTriColorMask</defName>
+        <shaderProgram>
+            <fragmentShaderFileName>GW4KTriColorMask.frag.glsl</fragmentShaderFileName>
+            <transparent>true</transparent>
+            <depthWrite>true</depthWrite>
+            <renderQueue>2900</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+
+</Defs>

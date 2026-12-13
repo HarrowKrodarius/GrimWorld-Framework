@@ -10,7 +10,12 @@ namespace GWParryShield;
 [DefOf]
 internal static class ParryGalore_DefOf
 {
-    public static HediffDef GW_ParryCooldown;
+    public static HediffDef GW_ParryCooldown = null;
+
+    static ParryGalore_DefOf()
+    {
+        DefOfHelper.EnsureInitializedInCtor(typeof(ParryGalore_DefOf));
+    }
 }
 
 [StaticConstructorOnStartup]
@@ -18,7 +23,8 @@ public class StarPatch
 {
     static StarPatch()
     {
-        new Harmony("FarmerJoe.GWVersionParryGalore").PatchAll();
+        new Harmony("FarmerJoe.GWVersionParryGalore")
+            .PatchAll(typeof(StarPatch).Assembly);
     }
 }
 

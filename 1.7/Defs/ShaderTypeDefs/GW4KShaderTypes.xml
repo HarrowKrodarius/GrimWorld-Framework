@@ -1,0 +1,10 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <ShaderTypeDef>
+        <defName>GW4KTriColorMask</defName>
+        <shaderPath>Map/GW4KTriColorMask</shaderPath>
+    </ShaderTypeDef>
+
+</Defs>

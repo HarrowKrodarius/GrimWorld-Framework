@@ -10,58 +10,77 @@ namespace GW4KArmor.Patches
 {
     internal static class HarmonyPatches
     {
+
         [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
         public static class ApparelGraphicRecordGetter_TryGetGraphicApparel
         {
             public static void Postfix(Apparel apparel, bool __result, ref ApparelGraphicRecord rec)
             {
-                var flag = !__result;
-                if (!flag)
-                {
-                    var triColorMaskComp = apparel?.GetComp<Comp_TriColorMask>();
-                    var flag2 = triColorMaskComp == null;
-                    if (!flag2)
-                    {
-                        rec.graphic = TriMaskGraphicPool.GraphicFromComp<Graphic_TriColorMask>(triColorMaskComp);
-                    }
-                }
+                if (!__result || Core.MaskShader == null)
+                    return;
+
+                var comp = apparel?.GetComp<Comp_TriColorMask>();
+
+                if (comp == null)
+                    return;
+
+                var graphic = TriMaskGraphicPool
+                    .GraphicFromComp<Graphic_TriColorMask>(comp);
+
+                if (graphic != null)
+                    rec.graphic = graphic;
             }
         }
+
+
 
         [HarmonyPatch(typeof(GraphicData), nameof(GraphicData.GraphicColoredFor))]
         public static class GraphicData_GraphicColoredFor
         {
-            // Token: 0x06000069 RID: 105 RVA: 0x00004454 File Offset: 0x00002654
             public static bool Prefix(Thing t, ref Graphic __result)
             {
+                if (Core.MaskShader == null)
+                    return true;
+
                 if (!(t is ThingWithComps thingWithComps))
                     return true;
 
                 var comp = thingWithComps.GetComp<Comp_TriColorMask>();
+
                 if (comp == null)
                     return true;
 
                 Graphic graphic;
+
                 if (t is Apparel)
-                    graphic = TriMaskGraphicPool.GraphicFromComp<Graphic_TriColorMask>(comp);
+                    graphic = TriMaskGraphicPool
+                        .GraphicFromComp<Graphic_TriColorMask>(comp);
                 else
-                    graphic = TriMaskGraphicPool.GraphicFromComp<Graphic_TriColorMask_Single>(comp);
+                    graphic = TriMaskGraphicPool
+                        .GraphicFromComp<Graphic_TriColorMask_Single>(comp);
+
+                if (graphic == null)
+                    return true;
+
                 __result = graphic;
                 return false;
             }
         }
+
+
 
         [HarmonyPatch(typeof(ShaderUtility), nameof(ShaderUtility.SupportsMaskTex))]
         public static class ShaderUtility_SupportsMaskTex
         {
             public static void Postfix(Shader shader, ref bool __result)
             {
-                if (shader == Core.MaskShader)
+                if (Core.MaskShader != null && shader == Core.MaskShader)
                 {
                     __result = true;
                 }
             }
         }
+
 
         [HarmonyPatch(typeof(ThingIDMaker), nameof(ThingIDMaker.GiveIDTo))]
         public static class ThingIDPatch

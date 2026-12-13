@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "GW40kHediffAura/1.0.0": {
+        "runtime": {
+          "GW40kHediffAura.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "GW40kHediffAura/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
