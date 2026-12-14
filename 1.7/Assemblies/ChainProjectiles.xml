@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ChainProjectiles</name>
+    </assembly>
+    <members>
+        <member name="T:ChainProjectiles.ChainProjectile">
+            <summary>
+            A projectile that can retarget and launch additional projectile instances after impact.
+            </summary>
+        </member>
+        <member name="P:ChainProjectiles.ChainProjectile.ExactPosition">
+            <summary>Gets the exact world position used by RimWorld's projectile rendering.</summary>
+        </member>
+        <member name="F:ChainProjectiles.ChainProjectile.hitThings">
+            <summary>Things already hit in the current chain, preventing repeated hits.</summary>
+        </member>
+        <member name="F:ChainProjectiles.ChainProjectile.chainLeft">
+            <summary>Gets or sets the remaining chain count for this projectile instance.</summary>
+        </member>
+        <member name="F:ChainProjectiles.ChainProjectile.verb">
+            <summary>Gets or sets the weapon verb that originated this projectile.</summary>
+        </member>
+        <member name="P:ChainProjectiles.ChainProjectile.ChainRange">
+            <summary>Gets the configured chain range, converted to the game-world scale.</summary>
+        </member>
+        <member name="P:ChainProjectiles.ChainProjectile.ChainLeft">
+            <summary>Gets and initializes the remaining chain count from the thing definition.</summary>
+        </member>
+        <member name="T:ChainProjectiles.ChainProjectileModExtension">
+            <summary>Defines maximum chain count and chaining range for a chain projectile definition.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ExplosiveJump</name>
+    </assembly>
+    <members>
+        <member name="T:ExplosiveJump.PawnFlyerExtension">
+            <summary>Defines the explosive damage and landing behavior for a pawn flyer definition.</summary>
+        </member>
+        <member name="T:ExplosiveJump.PawnFlyer_ExplosiveLanding">
+            <summary>Pawn flyer that spawns configured explosive landing effects when its flight completes.</summary>
+        </member>
+        <member name="T:ExplosiveJump.Verb_JumpExplosive">
+            <summary>Jump verb that targets a landing location and triggers explosive landing effects.</summary>
+        </member>
+    </members>
+</doc>

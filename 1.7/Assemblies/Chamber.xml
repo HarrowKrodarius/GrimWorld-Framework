@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Chamber</name>
+    </assembly>
+    <members>
+        <member name="T:Chamber.Building_Chamber">
+            <summary>Cryptosleep-chamber building that manages indoctrination occupants and travel jobs.</summary>
+        </member>
+        <member name="T:Chamber.ChamberModExtension">
+            <summary>Defines chamber-specific job, pawn, and indoctrination settings.</summary>
+        </member>
+        <member name="T:Chamber.ChamberStartup">
+            <summary>Performs chamber mod startup initialization.</summary>
+        </member>
+        <member name="T:Chamber.IndoctrinatingChamber_HarmonyPatches">
+            <summary>Registers chamber Harmony patches and mod startup behavior.</summary>
+        </member>
+        <member name="T:Chamber.JobDriver_CarryToChamber">
+            <summary>Carries an occupant to a chamber and initiates the chamber hold job.</summary>
+        </member>
+        <member name="T:Chamber.Settings.SettingsRecord_Chamber">
+            <summary>Stores and applies chamber-specific mod settings.</summary>
+        </member>
+    </members>
+</doc>

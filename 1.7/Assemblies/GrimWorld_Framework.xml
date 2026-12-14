@@ -1,0 +1,288 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GrimWorld_Framework</name>
+    </assembly>
+    <members>
+        <member name="T:GW_Frame.Alerts.Alert_IndoorThingOutdoors">
+            <summary>Warns the player when a thing that must remain indoors is exposed outdoors.</summary>
+        </member>
+        <member name="T:GW_Frame.ApparelRestrictExtension">
+            <summary>Defines custom power-armor, torso, tier, set, and bypass requirements for apparel.</summary>
+        </member>
+        <member name="F:GW_Frame.ApparelRestrictExtension.bypassGenesForFibrovestRequirement">
+            <summary>Genes that satisfy fibrovest requirement for this def when non-empty; otherwise framework defaults apply.</summary>
+        </member>
+        <member name="T:GW_Frame.ApparelRestrictUtility">
+            <summary>
+            Centralizes classification and wear-eligibility rules for GrimWorld power armor, helmets, backpacks, and attachments.
+            </summary>
+        </member>
+        <member name="F:GW_Frame.ApparelRestrictUtility.PatchKey">
+            <summary>Settings key used by the apparel restriction patch.</summary>
+        </member>
+        <member name="P:GW_Frame.ApparelRestrictUtility.IsRestrictionEnabled">
+            <summary>Gets whether power armor restrictions are enabled in the current settings.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsExcludedFromPowerArmorRestriction(Verse.ThingDef)">
+            <summary>Determines whether a thing definition is exempt from power armor restrictions.</summary>
+            <param name="def">The apparel or item definition to inspect.</param>
+            <returns><see langword="true"/> when the item is excluded; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsShoulderAttachment(RimWorld.ApparelProperties)">
+            <summary>Determines whether apparel properties identify a shoulder attachment.</summary>
+            <param name="ap">The apparel properties to inspect.</param>
+            <returns><see langword="true"/> when a recognized shoulder layer is present.</returns>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsShoulderAttachment(Verse.ThingDef,RimWorld.ApparelProperties)">
+            <summary>Determines whether a definition and apparel properties identify a shoulder attachment.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsPowerBackpack(Verse.ThingDef,RimWorld.ApparelProperties)">
+            <summary>Determines whether the definition is a recognized power backpack.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsPowerHelmet(Verse.ThingDef,RimWorld.ApparelProperties)">
+            <summary>Determines whether the definition is a recognized power helmet.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsPowerArmorAttachment(Verse.ThingDef)">
+            <summary>Determines whether a thing definition is any shoulder, backpack, or helmet attachment.</summary>
+            <param name="def">The apparel definition to inspect.</param>
+            <returns><see langword="true"/> when the definition is a power armor attachment.</returns>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsPowerArmorTorso(Verse.ThingDef,RimWorld.ApparelProperties)">
+            <summary>Determines whether a definition is a compatible power armor torso piece.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsPowerArmorTorso(RimWorld.ApparelProperties)">
+            <summary>Determines from apparel properties whether an item is a power armor torso piece.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.PawnHasPowerArmorTorso(Verse.Pawn)">
+            <summary>Determines whether a pawn currently wears at least one power armor torso piece.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.GetWornPowerArmorTorsoPieces(Verse.Pawn)">
+            <summary>Enumerates currently worn power armor torso pieces for a pawn.</summary>
+            <param name="pawn">The pawn whose worn apparel will be inspected.</param>
+            <returns>The worn torso pieces that satisfy the power armor torso rules.</returns>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.GetArmorTier(Verse.ThingDef)">
+            <summary>Gets the configured armor tier used by attachment restrictions.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.IsFibrovest(Verse.ThingDef)">
+            <summary>Determines whether a thing definition is the Fibrovest torso item.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.PawnWearingFibrovest(Verse.Pawn)">
+            <summary>Determines whether a pawn is wearing the Fibrovest.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.PawnMeetsFibrovestOrGeneRequirement(Verse.Pawn,GW_Frame.ApparelRestrictExtension)">
+            <summary>Determines whether the pawn satisfies the torso Fibrovest or bypass-gene requirement.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.PawnHasBypassGeneForPowerArmor(Verse.Pawn,GW_Frame.ApparelRestrictExtension)">
+            <summary>Determines whether a pawn has an active gene that bypasses the Fibrovest requirement.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.GetBypassGenes(GW_Frame.ApparelRestrictExtension)">
+            <summary>Enumerates gene definitions accepted by the restriction extension or defaults.</summary>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.DropPowerArmorAttachments(RimWorld.Pawn_ApparelTracker)">
+            <summary>Drops all currently worn power armor attachments from the tracker.</summary>
+            <param name="tracker">The pawn apparel tracker to inspect and modify.</param>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.DropFullPowerArmorKit(RimWorld.Pawn_ApparelTracker)">
+            <summary>Drops all worn power armor torso and attachment pieces from the tracker.</summary>
+            <param name="tracker">The pawn apparel tracker to inspect and modify.</param>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.CanWearApparel(Verse.Pawn,Verse.ThingDef,System.String@)">
+            <summary>
+            Evaluates whether a pawn may wear an apparel definition and supplies a localized reason when rejected.
+            </summary>
+            <param name="pawn">The pawn attempting to wear the item.</param>
+            <param name="def">The apparel definition being evaluated.</param>
+            <param name="reason">The localized rejection reason, or <see langword="null"/> when allowed.</param>
+            <returns><see langword="true"/> when the apparel can be worn; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:GW_Frame.ApparelRestrictUtility.HasMatchingSetTag(Verse.ThingDef,Verse.ThingDef)">
+            <summary>Determines whether an attachment and torso have at least one matching GrimWorld set tag.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompProperties_DamagedByTemperature">
+            <summary>Defines temperature thresholds and damage behavior for a thing.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompDamagedByTemperature">
+            <summary>Damages the parent thing when environmental temperature exceeds configured limits.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompProperties_DamagedWhileOutdoors">
+            <summary>Defines outdoor-damage behavior for a thing that must remain indoors.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompDamagedWhileOutdoors">
+            <summary>Damages the parent thing while it remains outdoors.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompProperties_DamageInRoom">
+            <summary>Defines recurring room damage behavior for a powered or fuel-scaled thing.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompDamageInRoom">
+            <summary>
+            Applies configured damage to matching things in the parent room at each damage interval.
+            </summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompHeatPusherPoweredScaleByFuel">
+            <summary>Pushes heat with output scaled by the parent refuelable's remaining fuel.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompProperties_MultiExplosive">
+            <summary>
+            Defines the radii, timing, damage, spawning, and wick behavior for a multi-stage explosion.
+            </summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompProperties_MustBeIndoors">
+            <summary>Defines whether a thing is required to remain indoors and the associated alert.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompMustBeIndoors">
+            <summary>Provides indoor-location enforcement and alert support for dependent thing comps.</summary>
+        </member>
+        <member name="T:GW_Frame.Comps.ThingComps.CompPowerPlantScaleByFuel">
+            <summary>Scales power production for a power plant according to available refuelable fuel.</summary>
+        </member>
+        <member name="T:GW_Frame.WorldComponent_StudyManager">
+            <summary>
+            Tracks completed extra study requirements for research projects across the world save.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.#ctor(RimWorld.Planet.World)">
+            <summary>Creates a study manager and caches research projects that define extra prerequisites.</summary>
+            <param name="world">The world instance that owns this component.</param>
+        </member>
+        <member name="P:GW_Frame.WorldComponent_StudyManager.ResearchProjects">
+            <summary>Gets research projects that have an extra study requirement definition.</summary>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.AddCompletedRequirement(Verse.ResearchProjectDef,Verse.ThingDef)">
+            <summary>Marks one extra prerequisite object as completed for a research project.</summary>
+            <param name="project">The research project being tracked.</param>
+            <param name="itemCompleted">The study object that was completed.</param>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.CompleteAllRequirements(Verse.ResearchProjectDef)">
+            <summary>Marks every extra prerequisite of a project as completed.</summary>
+            <param name="project">The research project to complete.</param>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.CompletedAllRequirements(Verse.ResearchProjectDef)">
+            <summary>Determines whether every extra prerequisite has been completed.</summary>
+            <param name="project">The research project to inspect.</param>
+            <returns><see langword="true"/> when all extra prerequisites are complete; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.CompletedRequirement(Verse.ResearchProjectDef,Verse.ThingDef)">
+            <summary>Determines whether one extra prerequisite has been completed.</summary>
+            <param name="project">The research project to inspect.</param>
+            <param name="itemCompleted">The completed study object.</param>
+            <returns><see langword="true"/> if the study object is tracked as complete; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="F:GW_Frame.WorldComponent_StudyManager._extraRequisitesTracker">
+            <summary>Stores completed-state dictionaries keyed by research project.</summary>
+        </member>
+        <member name="M:GW_Frame.WorldComponent_StudyManager.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="T:GW_Frame.EquipRestrictExtension">
+            <summary>Defines equipment restrictions and allowed equipment categories for a pawn.</summary>
+        </member>
+        <member name="T:GW_Frame.ScribeDictionary`2">
+            <summary>
+            Provides a saveable dictionary implementation that exposes RimWorld collection and key/value look modes.
+            </summary>
+            <typeparam name="T">The dictionary key type.</typeparam>
+            <typeparam name="D">The dictionary value type.</typeparam>
+        </member>
+        <member name="F:GW_Frame.ScribeDictionary`2.keyLookMode">
+            <summary>Defines how RimWorld writes dictionary keys.</summary>
+        </member>
+        <member name="F:GW_Frame.ScribeDictionary`2.savedDict">
+            <summary>Stores the dictionary entries used by this wrapper.</summary>
+        </member>
+        <member name="F:GW_Frame.ScribeDictionary`2.valueLookMode">
+            <summary>Defines how RimWorld writes dictionary values.</summary>
+        </member>
+        <member name="M:GW_Frame.ScribeDictionary`2.#ctor">
+            <summary>Creates an empty dictionary using value look modes for keys and values.</summary>
+        </member>
+        <member name="M:GW_Frame.ScribeDictionary`2.#ctor(Verse.LookMode,Verse.LookMode)">
+            <summary>Creates an empty dictionary with the specified key and value look modes.</summary>
+            <param name="keyLookMode">The look mode used to serialize keys.</param>
+            <param name="valueLookMode">The look mode used to serialize values.</param>
+        </member>
+        <member name="M:GW_Frame.ScribeDictionary`2.#ctor(System.Collections.Generic.Dictionary{`0,`1},Verse.LookMode,Verse.LookMode)">
+            <summary>Creates a wrapper around an existing dictionary and serialization modes.</summary>
+            <param name="savedDict">The dictionary entries to expose.</param>
+            <param name="keyLookMode">The look mode used to serialize keys.</param>
+            <param name="valueLookMode">The look mode used to serialize values.</param>
+        </member>
+        <member name="P:GW_Frame.ScribeDictionary`2.Count">
+            <summary>Gets the number of entries in the dictionary.</summary>
+        </member>
+        <member name="P:GW_Frame.ScribeDictionary`2.IsReadOnly">
+            <summary>Gets a value indicating that the dictionary is not read-only.</summary>
+        </member>
+        <member name="M:GW_Frame.ScribeDictionary`2.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="T:GW_Frame.StudyRequirement">
+            <summary>Describes one extra study object required to complete a research project.</summary>
+        </member>
+        <member name="T:GW_Frame.Grimworld_DefsOf">
+            <summary>Provides cached references to GrimWorld definitions used by framework code.</summary>
+        </member>
+        <member name="T:GW_Frame.HarmonyPatches">
+            <summary>Registers GrimWorld framework Harmony patches on mod startup.</summary>
+        </member>
+        <member name="T:GW_Frame.DefModExtension_ExtraPrerequisiteActions">
+            <summary>Defines extra research study prerequisites and their associated completion actions.</summary>
+        </member>
+        <member name="T:GW_Frame.PatchOperation_GWPatch">
+            <summary>XML patch operation that conditionally applies GrimWorld framework patches.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.GrimWorldMod">
+            <summary>Root mod entry point that initializes GrimWorld settings and settings tabs.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.Settings">
+            <summary>Stores top-level GrimWorld mod settings and exposes the settings UI records.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsRecord">
+            <summary>
+            Base type for modular settings records that support change application, reset, and saving.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.Settings.SettingsRecord.CastChanges">
+            <summary>Applies any pending setting changes to live game state.</summary>
+        </member>
+        <member name="M:GW_Frame.Settings.SettingsRecord.Reset">
+            <summary>Restores this settings record to its defaults.</summary>
+        </member>
+        <member name="M:GW_Frame.Settings.SettingsRecord.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsRecord_Main">
+            <summary>Stores main-category GrimWorld settings values.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsRecord_Patches">
+            <summary>Stores enabled or disabled state for GrimWorld patch groups.</summary>
+        </member>
+        <member name="M:GW_Frame.Settings.SettingsRecord_Patches.DefaultEnabledForKey(System.String)">
+            <summary>Default for new installs, missing keys after mod update, and Reset in mod settings.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsRecord_WeaponTags">
+            <summary>Stores configured weapon tags and associated settings.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsTabDef">
+            <summary>Defines a tab displayed by the GrimWorld mod settings window.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsTabRecord">
+            <summary>Base record for a GrimWorld settings tab and its associated settings records.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsTabRecord_Main">
+            <summary>Provides the main GrimWorld settings tab.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsTabRecord_Patches">
+            <summary>Provides settings controls for individual GrimWorld Harmony patches.</summary>
+        </member>
+        <member name="T:GW_Frame.Settings.SettingsTabRecord_WeaponTags">
+            <summary>Provides settings controls for weapon-tag restrictions and lists.</summary>
+        </member>
+        <member name="F:GW_Frame.Settings.ListTabInfo.ValueGetter">
+            <summary>
+            The list tabs use a function that may or may not be called later, so it's not getting the list every time.
+            </summary>
+        </member>
+    </members>
+</doc>

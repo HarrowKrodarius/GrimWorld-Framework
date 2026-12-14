@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GW40kHediffAura</name>
+    </assembly>
+    <members>
+        <member name="T:GW40kHediffAura.CompProperties_ApparelGiveHediff">
+            <summary>Defines the hediff granted to a pawn while configured apparel is equipped.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.CompProperties_EquippedHediffAura">
+            <summary>Defines an aura that applies a hediff to equipped-thing targets.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.CompProperties_WornApparelHediffAura">
+            <summary>Defines an aura that applies a hediff from worn apparel to nearby pawns.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.Comp_ApparelGiveHediff">
+            <summary>
+            Applies a configured hediff when the owning pawn equips the apparel and removes it when unequipped.
+            </summary>
+        </member>
+        <member name="P:GW40kHediffAura.Comp_ApparelGiveHediff.Props">
+            <summary>Gets the thing-comp configuration for the hediff granted by this apparel.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.GameComponent_EquipHediffApplicationQueue">
+            <summary>Processes delayed hediff applications caused by pawn equipment changes once every sixty ticks.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.Comp_EquippedHediffAura">
+            <summary>Applies a configured equipped-item aura to valid targets.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.Comp_WornApparelHediffAura">
+            <summary>Maintains aura effects supplied by worn apparel.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.GW40kUtility">
+            <summary>Provides pawn, distance, severity, and hediff helpers used by the GrimWorld aura components.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.HediffCompProperties_AuraAndMote">
+            <summary>Defines hediff aura targets, severity, and visual mote behavior.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.HediffComp_AuraAndMote">
+            <summary>Runs aura and mote updates for a pawn hediff.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.MapComponent_EquippedHediffAura">
+            <summary>Processes equipped-item hediff aura applications for an entire map.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.MapComponent_HediffAura">
+            <summary>Runs general GrimWorld hediff aura processing for a map.</summary>
+        </member>
+        <member name="T:GW40kHediffAura.MapComponent_WornApparelHediffAura">
+            <summary>Updates hediff aura effects supplied by worn apparel on a map.</summary>
+        </member>
+    </members>
+</doc>

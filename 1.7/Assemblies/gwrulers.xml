@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>gwrulers</name>
+    </assembly>
+    <members>
+        <member name="T:gwrulers.CompAbilityEffect_EmperorLOTD">
+            <summary>Executes the Emperor Last of the Dynasty ability effect.</summary>
+        </member>
+        <member name="T:gwrulers.CompProperties_AbilityEmperorLOTD">
+            <summary>Defines parameters for the Emperor Last of the Dynasty ability.</summary>
+        </member>
+        <member name="T:gwrulers.HediffCompProperties_AbilitiesStartWithCooldown">
+            <summary>Defines a hediff that starts all pawn abilities with random configured cooldowns.</summary>
+        </member>
+        <member name="T:gwrulers.HediffCompProperties_DespawnAfterHediffRemoved">
+            <summary>Defines a hediff that despawns its pawn when the hediff is removed.</summary>
+        </member>
+        <member name="T:gwrulers.HediffComp_AbilitiesStartWithCooldown">
+            <summary>Starts the owner's abilities with cooldowns when the hediff is created.</summary>
+        </member>
+        <member name="T:gwrulers.HediffComp_DespawnAfterHediffRemoved">
+            <summary>Despawns the owning pawn immediately after this hediff is removed.</summary>
+        </member>
+        <member name="T:gwrulers.PawnKindDef_Percentage">
+            <summary>Associates a pawn-kind definition with a selection percentage.</summary>
+        </member>
+    </members>
+</doc>

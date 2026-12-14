@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GWParryShield</name>
+    </assembly>
+    <members>
+        <member name="T:GWParryShield.GW_CompParryable">
+            <summary>Marks an equipped weapon or apparel thing as capable of triggering parry effects.</summary>
+        </member>
+        <member name="T:GWParryShield.CompProperties_GW_Parryable">
+            <summary>Defines whether a thing is eligible for GrimWorld parry behavior.</summary>
+        </member>
+        <member name="T:GWParryShield.HediffComp_GW_Posebreak">
+            <summary>Applies pose-break effects after the owning pawn takes damage.</summary>
+        </member>
+        <member name="T:GWParryShield.HediffComp_GW_Parry">
+            <summary>Tracks and applies GrimWorld parry hediff behavior.</summary>
+        </member>
+        <member name="T:GWParryShield.HediffExtension_GW_Parryable">
+            <summary>Defines parry chance and damage behavior for a hediff.</summary>
+        </member>
+        <member name="T:GWParryShield.ParryUtility">
+            <summary>Provides hediff creation and extra parry-effect helpers.</summary>
+        </member>
+    </members>
+</doc>

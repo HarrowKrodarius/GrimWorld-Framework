@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoFabricationBench</name>
+    </assembly>
+    <members>
+        <member name="T:AutoFabricationBench.Building_AutoWorkTable">
+            <summary>Work table that periodically fabricates configured recipes without ordinary pawn work.</summary>
+        </member>
+    </members>
+</doc>

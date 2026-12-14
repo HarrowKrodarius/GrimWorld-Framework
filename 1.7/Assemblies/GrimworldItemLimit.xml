@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GrimworldItemLimit</name>
+    </assembly>
+    <members>
+        <member name="T:GrimworldItemLimit.ApplyHarmonyPatches">
+            <summary>Applies crafting-limit Harmony patches when the mod initializes.</summary>
+        </member>
+        <member name="T:GrimworldItemLimit.CompProperties_ItemCraftingLimit">
+            <summary>
+            This comp limits an item to only be craftable a specific number of times
+            </summary>
+            <summary>Defines the maximum crafted quantity and alternate limit definitions for an item.</summary>
+        </member>
+        <member name="T:GrimworldItemLimit.Comp_ItemCraftingLimit">
+            <summary>Reports and updates the crafted-quantity limit state for an item instance.</summary>
+        </member>
+        <member name="T:GrimworldItemLimit.DebugActions">
+            <summary>Exposes development-menu actions for inspecting and resetting crafting limits.</summary>
+        </member>
+        <member name="T:GrimworldItemLimit.ItemCraftingLimitExtensions">
+            <summary>Provides recipe and finished-product helpers for crafted-item limits.</summary>
+        </member>
+        <member name="T:GrimworldItemLimit.ItemsCraftedLibrary">
+            <summary>Tracks the number of limited items crafted by the current game and provides saveable lookup helpers.</summary>
+        </member>
+    </members>
+</doc>
