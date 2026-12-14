@@ -437,3 +437,5 @@ Debug.*
 # Cursor / local agent state
 .cursor/
 agent-tools/
+# Historical Unity-generated build logs
+/Source/GW4kBundleProject/build_log.txt
