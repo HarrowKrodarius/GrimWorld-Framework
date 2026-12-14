@@ -71,6 +71,18 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Remove the migrated painter's dependency on legacy Unity shader AssetBundles.
 - [ ] Complete rendering regression testing.
 
+### Apparel Mask Resolution and Maintenance
+
+- [x] Identify inherited mask discovery caching defects.
+- [x] Centralize body-type and rotation resolution.
+- [x] Correct parameter-specific mask discovery caching.
+- [x] Correct clipboard mask selection.
+- [x] Protect against empty mask discovery results.
+- [x] Preserve shared texture asset ownership.
+- [x] Compile updated apparel painter.
+- [x] Perform basic armor painting regression testing.
+- [ ] Merge completed mask resolution fixes into temporary staging.
+
 ### Legacy Component Review
 
 - [x] Identify legacy assemblies without available source projects.
@@ -268,6 +280,12 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 - [ ] Complete regression testing.
 
 ### Talons of the Emperor
+
+- [x] Establish module staging branch.
+- [x] Identify missing body-independent Shield Host armor masks.
+- [x] Restore missing Custodian Shield Host armor masks.
+- [x] Verify restored Shield Host armor masks in-game.
+- [x] Integrate the isolated texture fix into module staging.
 
 - [ ] Investigate why Custodian Shield Host armor is not paintable while other apparel pieces are supported.
 
@@ -570,6 +588,12 @@ Potential development objectives:
 - [ ] Verify Combat Extended compatibility.
 
 ### Talons of the Emperor
+
+- [x] Establish module staging branch.
+- [x] Identify missing body-independent Shield Host armor masks.
+- [x] Restore missing Custodian Shield Host armor masks.
+- [x] Verify restored Shield Host armor masks in-game.
+- [x] Integrate the isolated texture fix into module staging.
 
 Potential development objectives:
 

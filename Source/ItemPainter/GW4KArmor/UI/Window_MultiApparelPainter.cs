@@ -1002,17 +1002,7 @@ namespace GW4KArmor.UI
         /// </returns>
         private bool NeedsBodyType(Apparel apparel)
         {
-            // Headgear, eye covers and backpacks do not use the same
-            // body type texture selection as ordinary body apparel.
-            return apparel.def.apparel.LastLayer !=
-                       ApparelLayerDefOf.Overhead &&
-                   apparel.def.apparel.LastLayer !=
-                       ApparelLayerDefOf.EyeCover &&
-                   !apparel.RenderAsPack() &&
-                   apparel.WornGraphicPath !=
-                       BaseContent.PlaceholderImagePath &&
-                   apparel.WornGraphicPath !=
-                       BaseContent.PlaceholderGearImagePath;
+            return ApparelTextureUtility.NeedsBodyType(apparel);
         }
 
         /// <summary>

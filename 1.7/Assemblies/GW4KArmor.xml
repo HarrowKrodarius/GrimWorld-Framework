@@ -5,7 +5,45 @@
     </assembly>
     <members>
         <member name="T:GW4KArmor.Command_ActionWithPaintOptions">
-            <summary>Command that combines an action with tri-color paint options for a pawn or apparel item.</summary>
+            <summary>
+            Provides a painting command with clipboard options for copying
+            and pasting tri-color customization settings.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Command_ActionWithPaintOptions.Clipboard">
+            <summary>
+            Gets or sets the shared clipboard containing copied paint
+            colors and the selected mask index.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Command_ActionWithPaintOptions.Comp">
+            <summary>
+            Gets or sets the tri-color mask component associated
+            with this command.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Command_ActionWithPaintOptions.RightClickFloatMenuOptions">
+            <inheritdoc/>
+        </member>
+        <member name="M:GW4KArmor.Command_ActionWithPaintOptions.CopyPaintSettings">
+            <summary>
+            Copies the current colors and mask index into the shared
+            painting clipboard.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Command_ActionWithPaintOptions.PastePaintSettings">
+            <summary>
+            Applies copied paint colors and a valid mask index to
+            the target item.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Command_ActionWithPaintOptions.GenerateOptions">
+            <summary>
+            Generates the available clipboard context menu options.
+            </summary>
+            <returns>
+            The copy and paste painting menu options.
+            </returns>
         </member>
         <member name="T:GW4KArmor.CompProperties_TriColorMask">
             <summary>
@@ -113,8 +151,113 @@
         <member name="T:GW4KArmor.Data.ApparelPaintState">
             <summary>Captures original and preview paint state for one apparel item.</summary>
         </member>
+        <member name="T:GW4KArmor.Data.ApparelTextureUtility">
+            <summary>
+            Provides shared texture resolution rules for paintable apparel
+            and other items supporting tri-color masks.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Data.ApparelTextureUtility.NeedsBodyType(Verse.Thing)">
+            <summary>
+            Determines whether the target's texture path requires
+            a body type suffix.
+            </summary>
+            <param name="target">
+            The paintable thing being evaluated.
+            </param>
+            <returns>
+            True when the target uses body-type-specific apparel
+            textures; otherwise, false.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.Data.ApparelTextureUtility.NeedsRotation(Verse.Thing)">
+            <summary>
+            Determines whether the target uses directional
+            mask textures.
+            </summary>
+            <param name="target">
+            The paintable thing being evaluated.
+            </param>
+            <returns>
+            True when the target is apparel; otherwise, false.
+            </returns>
+        </member>
         <member name="T:GW4KArmor.Data.MaskTextureStorage">
-            <summary>Loads, caches, and disposes tri-mask textures for a paintable graphic path.</summary>
+            <summary>
+            Loads and caches tri-color mask textures and discovers the
+            available mask indices for a paintable graphic path.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.Data.MaskTextureStorage._cache">
+            <summary>
+            Shared mask storage instances indexed by their texture path.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.Data.MaskTextureStorage._map">
+            <summary>
+            Loaded mask textures indexed by their texture identifiers.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.Data.MaskTextureStorage._discoveredMasks">
+            <summary>
+            Discovered mask indices cached independently for each texture
+            path, body-type requirement and rotation requirement.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.Data.MaskTextureStorage.MaxMaskCount">
+            <summary>
+            Maximum number of mask variants examined during discovery.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Data.MaskTextureStorage.FormatString">
+            <summary>
+            Gets the base texture path associated with this storage.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Data.MaskTextureStorage.#ctor(System.String)">
+            <summary>
+            Initializes storage for the specified texture path.
+            </summary>
+            <param name="formatString">The base texture path.</param>
+        </member>
+        <member name="M:GW4KArmor.Data.MaskTextureStorage.GetOrCreate(System.String)">
+            <summary>
+            Gets an existing storage instance or creates a new one
+            for the specified texture path.
+            </summary>
+            <param name="formatString">The base texture path.</param>
+            <returns>The shared mask texture storage instance.</returns>
+        </member>
+        <member name="M:GW4KArmor.Data.MaskTextureStorage.GetTexture(GW4KArmor.Data.TextureID@)">
+            <summary>
+            Gets a mask texture using the supplied texture identifier.
+            Previously loaded textures are returned from the cache.
+            </summary>
+            <param name="id">
+            The body type, mask index and rotation identifier.
+            </param>
+            <returns>The requested mask texture.</returns>
+        </member>
+        <member name="M:GW4KArmor.Data.MaskTextureStorage.GetAvailableMaskIndices(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Discovers the available mask indices for the specified
+            texture path and texture resolution requirements.
+            </summary>
+            <param name="texPath">The base texture path.</param>
+            <param name="needsBodyType">
+            Whether the texture requires a body-type suffix.
+            </param>
+            <param name="needsRotation">
+            Whether the texture requires a directional suffix.
+            </param>
+            <returns>
+            A read-only collection of available zero-based mask indices.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.Data.MaskTextureStorage.Dispose">
+            <summary>
+            Clears cached texture references and mask discovery results.
+            </summary>
         </member>
         <member name="T:GW4KArmor.Data.Palette">
             <summary>Represents one saveable three-color apparel palette.</summary>

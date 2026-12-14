@@ -154,6 +154,24 @@ Supported unequipped apparel can still be painted through the original interface
 
 The multi-apparel painter has successfully passed in-game acceptance testing and has been integrated into the 1.7 migration branch.
 
+### Apparel Mask Resolution Fixes
+
+Several inherited defects in the original apparel painter were
+identified during compatibility testing.
+
+- Centralized body-type and rotation resolution.
+- Corrected mask discovery caching to respect lookup parameters.
+- Corrected clipboard mask resolution for apparel.
+- Prevented invalid mask selection when no variants are available.
+- Prevented destruction of shared game-managed texture assets.
+- Preserved the original texture resolution rules.
+
+Basic apparel painting regression testing has passed.
+The investigation also identified missing Custodian Shield Host
+armor mask textures in Talons of the Emperor.
+
+The missing textures have been restored in Talons of the Emperor and successfully verified in-game.
+
 ### Documentation and Repository Maintenance
 
 - Added XML documentation and explanatory comments across migrated source code.

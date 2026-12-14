@@ -34,7 +34,7 @@ Steam Workshop release plan.
 | Dead Men | Death Korps of Krieg equipment and faction-specific content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
 | Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
 | Scattered Sons | Additional Space Marine chapter-specific equipment and content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
-| Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
+| Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | ⚪ Pending migration; Shield Host mask fix completed | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
 | Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
 
 ## Post-Release Restoration
