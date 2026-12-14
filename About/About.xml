@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>GrimWorld 40,000 - Framework [Unofficial Continuation]</name>
-  <author>Harrow Krodarius &amp; GrimWorld Team</author>
+  <author>Harrow Krodarius &amp; Original GrimWorld Team</author>
   <packageId>Grimworld.Framework</packageId>
   <url>https://github.com/HarrowKrodarius/GrimWorld-Framework</url>
   <modIconPath IgnoreIfNoMatchingField="True">UI/GrimWorldFrameworkModIcon</modIconPath>
