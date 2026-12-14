@@ -81,7 +81,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Preserve shared texture asset ownership.
 - [x] Compile updated apparel painter.
 - [x] Perform basic armor painting regression testing.
-- [ ] Merge completed mask resolution fixes into temporary staging.
+- [x] Merge completed mask resolution fixes into temporary staging.
 
 ### Legacy Component Review
 
