@@ -26,7 +26,7 @@ The initial development priority is restoring the existing GrimWorld collection 
 
 | RimWorld Version | Status |
 | --- | --- |
-| 1.7 | Current development target; basic smoke testing passed; final rebuilt runtime check pending |
+| 1.7 | Current development target; initial migration and final smoke testing passed |
 | 1.6 and earlier | Historical files retained; not actively maintained |
 | Future versions | Planned on a best-effort basis |
 
@@ -296,7 +296,7 @@ The initial source migration and build are complete, and apparel rendering and l
 
 The unified Release build compiled all 12 source projects (11 active and one isolated quest project) with zero errors and seven warnings: six in ColorPicker and one in CraftingLimit, all relating to unused members. Two consecutive builds produced identical SHA256 hashes for all 24 active DLLs in the current development environment.
 
-Basic Framework smoke tests have passed, including original and multi-apparel painting, Shield Host mask restoration, shield parry, equipped auras, settings persistence, normal explosive jumps and midflight save/load. Autoforge placement was verified; full crafting, chamber and ability tests are deferred to their consuming modules. A final runtime check of the rebuilt distribution remains pending.
+Basic Framework smoke tests have passed, including original and multi-apparel painting, Shield Host mask restoration, shield parry, equipped auras, settings persistence, normal explosive jumps and midflight save/load. Autoforge placement was verified; full crafting, chamber and ability tests are deferred to their consuming modules. The final runtime check of the rebuilt distribution has also passed.
 
 The inactive legacy quest project has also been successfully compiled independently with zero errors and zero warnings.
 
@@ -304,8 +304,8 @@ The inactive legacy quest project has also been successfully compiled independen
 
 1. Multi-apparel painter acceptance testing (completed).
 2. Verify removal of the inactive legacy quest assembly (distribution verified; broader old-save compatibility not established).
-3. Establish the permanent development branching workflow.
-4. Complete final rebuilt-distribution smoke testing; defer detailed module-specific regression tests to module restoration.
+3. Establish the permanent development branching workflow (completed).
+4. Final rebuilt-distribution smoke testing (completed); detailed module-specific regression tests remain part of module restoration.
 5. Restore the existing released GrimWorld content modules.
 6. Finalize licensing, contributor attribution and release preparation.
 7. Publish the restored collection on Steam Workshop.
@@ -411,7 +411,7 @@ Do not copy this assembly into the active Framework distribution until the assoc
 
 ### Development Workflow
 
-The planned permanent branching convention is:
+The permanent branching convention is:
 
 ```text
 feature/* or fix/*
@@ -435,7 +435,7 @@ feature/* or fix/*
 | `hotfix/*` | Urgent stable-release fixes |
 | `experiment/*` | Experimental functionality |
 
-The current migration and painter feature branches will be integrated before establishing this permanent workflow.
+The completed migration, painter and build refactoring changes have been integrated into the permanent staging branch. Historical development branches remain preserved.
 
 Urgent fixes can be developed from `main` and merged back into `staging` after release.
 

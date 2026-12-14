@@ -20,9 +20,9 @@ The initial development priority is restoring the existing released collection b
 
 | Phase | Objective | Status |
 | --- | --- | --- |
-| 01 | Framework restoration and modernization | Basic smoke testing passed; final integration pending |
-| 02 | Multi-apparel painter | Acceptance testing passed |
-| 03 | Existing content module restoration | Planned |
+| 01 | Framework restoration and modernization | Initial restoration completed; final smoke testing passed |
+| 02 | Multi-apparel painter | Completed |
+| 03 | Existing content module restoration | Next development phase |
 | 04 | Steam Workshop release | First major milestone |
 | 05 | Base Genetics Framework and racial support | Post-release |
 | 06 | Undying Legions restoration | Post-release |
@@ -36,7 +36,7 @@ The order of post-release projects may change depending on technical requirement
 
 ## Phase 01 - Framework Restoration and Modernization
 
-**Status: Basic smoke testing passed; final rebuilt runtime verification and integration pending**
+**Status: Initial restoration completed; final smoke testing passed**
 
 The primary objective is to restore the original GrimWorld Framework and establish a maintainable technical foundation for the continuation.
 
@@ -83,7 +83,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Preserve shared texture asset ownership.
 - [x] Compile updated apparel painter.
 - [x] Perform basic armor painting regression testing.
-- [x] Merge completed mask resolution fixes into temporary staging.
+- [x] Merge completed mask resolution fixes into the migration branch and permanent staging.
 
 ### Legacy Component Review
 
@@ -122,7 +122,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Publish and verify updated previews for nine existing content modules and the Framework on their development or current branches.
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
-- [ ] Establish the permanent staging branch.
+- [x] Establish the permanent staging branch.
 - [ ] Establish release versioning conventions.
 - [ ] Prepare final release documentation.
 
@@ -156,7 +156,7 @@ The inactive legacy quest project remains available for future restoration but i
 
 ## Phase 02 - Multi-Apparel Painter
 
-**Status: Acceptance testing passed; integrated into temporary staging**
+**Status: Completed; acceptance testing passed and integrated into permanent staging**
 
 The original apparel painter has been retained, with a new interface for customizing multiple equipped apparel items simultaneously.
 
