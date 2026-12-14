@@ -22,7 +22,7 @@ The initial development priority is restoring the existing released collection b
 | Phase | Objective | Status |
 | --- | --- | --- |
 | 01 | Framework restoration and modernization | In development |
-| 02 | Multi-apparel painter | Final testing |
+| 02 | Multi-apparel painter | Acceptance testing passed |
 | 03 | Existing content module restoration | Planned |
 | 04 | Steam Workshop release | First major milestone |
 | 05 | Base Genetics Framework and racial support | Post-release |
@@ -85,7 +85,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Verify the active distribution contains 24 assemblies.
 - [ ] Verify runtime behavior after excluding the legacy quest assembly.
 - [ ] Complete historical assembly directory cleanup.
-- [ ] Test reconstructed ExplosiveJump functionality.
+- [x] Test reconstructed ExplosiveJump functionality during normal gameplay.
 - [ ] Test saving and loading during explosive jumps.
 - [ ] Audit remaining legacy assemblies.
 - [ ] Verify component-specific attribution and redistribution permissions.
@@ -102,6 +102,8 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Add LICENSE documentation.
 - [x] Add NOTICE documentation.
 - [x] Establish a collection-wide development roadmap.
+- [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
+- [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
 - [ ] Establish the permanent staging branch.
@@ -122,7 +124,7 @@ The inactive legacy quest project remains available for future restoration but i
 
 ## Phase 02 - Multi-Apparel Painter
 
-**Status: Final acceptance testing**
+**Status: Acceptance testing passed; integrated into temporary staging**
 
 The original apparel painter has been retained, with a new interface for customizing multiple equipped apparel items simultaneously.
 
@@ -148,6 +150,14 @@ The original apparel painter has been retained, with a new interface for customi
 - [x] Successfully compile the updated implementation.
 
 ### Remaining Testing
+- [x] Pass overall multi-apparel painter acceptance testing.
+- [x] Integrate the multi-apparel painter into the 1.7 migration branch.
+
+The detailed checks below remain available for future regression testing.
+- [x] Pass overall multi-apparel painter acceptance testing.
+- [x] Integrate the multi-apparel painter into the 1.7 migration branch.
+
+The detailed checks below remain available for future regression testing.
 
 - [ ] Verify all palette preview thumbnails.
 - [ ] Verify custom palette creation, overwriting and deletion.
@@ -190,6 +200,10 @@ The exact migration order will be determined by the original dependencies and te
 | Undying Legions | Separate post-release restoration project |
 
 ### Core Imperialis
+
+- [ ] Investigate resilience against third-party wall inheritance conflicts, including the known Vault-Tec research issue.
+
+- [ ] Investigate resilience against third-party wall inheritance conflicts, including the known Vault-Tec research issue.
 
 - [ ] Audit original source code and dependencies.
 - [ ] Migrate available C# source projects.
@@ -254,6 +268,10 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 - [ ] Complete regression testing.
 
 ### Talons of the Emperor
+
+- [ ] Investigate why Custodian Shield Host armor is not paintable while other apparel pieces are supported.
+
+- [ ] Investigate why Custodian Shield Host armor is not paintable while other apparel pieces are supported.
 
 - [ ] Audit original source code and dependencies.
 - [ ] Migrate available C# source projects.
@@ -818,6 +836,24 @@ Additional palettes will not unnecessarily delay module migrations or public rel
 Restoring existing CE compatibility is part of module restoration.
 
 More extensive compatibility improvements and balancing may continue after the initial release.
+
+### Third-Party Mod Compatibility
+
+- [x] Establish the centralized [compatibility list](COMPATIBILITY.md).
+- [ ] Document explicitly confirmed compatibility assessments.
+- [ ] Document known third-party conflicts.
+- [ ] Investigate practical compatibility improvements.
+
+Compatibility is assessed per module and functionality.
+
+### Third-Party Mod Compatibility
+
+- [x] Establish the centralized [compatibility list](COMPATIBILITY.md).
+- [ ] Document explicitly confirmed compatibility assessments.
+- [ ] Document known third-party conflicts.
+- [ ] Investigate practical compatibility improvements.
+
+Compatibility is assessed per module and functionality.
 
 ### Maintenance and Modernization
 

@@ -1,4 +1,3 @@
-
 # GrimWorld 40,000 - Framework [Unofficial Continuation]
 
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
@@ -102,7 +101,7 @@ The reconstruction preserves the intended explosive landing functionality and in
 
 The project has successfully compiled against RimWorld 1.7 and .NET 10.
 
-Runtime behavior, including saving and loading during an explosive jump, remains subject to verification.
+Normal explosive jump gameplay has been successfully tested. Saving and loading during an explosive jump remains subject to verification.
 
 Original component attribution and applicable redistribution permissions will be reviewed before public release.
 
@@ -153,7 +152,7 @@ Left-click the **Color Apparel** gizmo to open the multi-apparel painter, or rig
 
 Supported unequipped apparel can still be painted through the original interface.
 
-The latest implementation compiles successfully and is undergoing final in-game acceptance testing.
+The multi-apparel painter has successfully passed in-game acceptance testing and has been integrated into the 1.7 migration branch.
 
 ### Documentation and Repository Maintenance
 
@@ -165,6 +164,8 @@ The latest implementation compiles successfully and is undergoing final in-game 
 - Added licensing and attribution documentation.
 - Identified inactive and unfinished legacy functionality for potential future restoration.
 - Prepared a collection-wide [development roadmap](ROADMAP.md).
+- Established a centralized [module directory](MODULES.md) containing repository links and migration statuses.
+- Established a centralized [mod compatibility list](COMPATIBILITY.md) covering confirmed third-party compatibility and known conflicts across the GrimWorld collection.
 
 ## Requirements and Installation
 
@@ -212,8 +213,8 @@ Maintaining this package ID allows dependent modules to recognize the continuati
 | Core Framework projects | Migrated and compiled |
 | Native apparel rendering | Demonstrated working in-game |
 | Original apparel painter | Retained |
-| Multi-apparel painter | Implemented; final acceptance testing pending |
-| ExplosiveJump | Reconstructed and compiled; runtime testing pending |
+| Multi-apparel painter | Implemented; acceptance testing passed |
+| ExplosiveJump | Reconstructed; normal gameplay testing passed |
 | Legacy gameplay assemblies | Retained; runtime verification pending |
 | Legacy quest system | Migrated but intentionally inactive |
 | Existing GrimWorld content modules | Individual migration and testing required |
@@ -228,102 +229,43 @@ Back up saves before replacing the Framework, removing components or updating ga
 
 Updating the Framework alone does not automatically migrate all dependent modules.
 
+### Third-Party Mod Compatibility
+
+A centralized compatibility list is maintained for the entire GrimWorld collection:
+
+**[View the GrimWorld Mod Compatibility List](COMPATIBILITY.md)**
+
+The list documents confirmed compatibility, known conflicts, affected modules and functionality, and any additional compatibility patch requirements.
+
+Compatibility is assessed within the specified scope. A mod being compatible with one GrimWorld module does not automatically establish compatibility with the entire collection.
+
+Mods not included in the list are considered untested, not necessarily incompatible.
+
 ## GrimWorld Collection Repositories
 
-The unofficial continuation encompasses the existing GrimWorld collection, with each content module maintained in its own repository.
+The unofficial continuation encompasses the existing GrimWorld
+collection, with each module maintained in its own repository.
 
-Individual modules will retain their original identities, package IDs and existing dependency relationships wherever technically possible.
+The collection currently consists of 11 repositories, with two
+additional frameworks planned for future development.
 
-The following repositories form the current scope of the continuation project.
+**[View the complete GrimWorld Module List](MODULES.md)**
 
-### Main Framework
+The module list contains:
 
-| Repository | Original Repository | Development Status |
-| --- | --- | --- |
-| [GrimWorld Framework](https://github.com/HarrowKrodarius/GrimWorld-Framework) | [Upstream](https://github.com/GrimWorld-40-000/GrimWorld-Framework) | Migrated; regression testing in progress |
+- All existing GrimWorld modules.
+- Original and continuation repository links.
+- Individual module descriptions.
+- Current migration and development statuses.
+- Planned additional frameworks.
 
-The main Framework provides the shared technical foundation and reusable functionality required by the GrimWorld collection.
+Individual modules retain their original identities, package IDs
+and dependency relationships wherever technically possible.
 
-### Existing Content Modules
+For development priorities, see [ROADMAP.md](ROADMAP.md).
 
-The following modules are included in the initial restoration plan.
-
-| Repository | Original Repository | Development Status |
-| --- | --- | --- |
-| [Core Imperialis](https://github.com/HarrowKrodarius/Core-Imperialis) | [Upstream](https://github.com/GrimWorld-40-000/Core-Imperialis) | Pending migration |
-| [Hammer of the Imperium](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) | [Upstream](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) | Pending migration |
-| [Regiments of Renown](https://github.com/HarrowKrodarius/Regiments-of-Renown) | [Upstream](https://github.com/GrimWorld-40-000/Regiments-of-Renown) | Pending migration |
-| [Angels of Death](https://github.com/HarrowKrodarius/Angels-of-Death) | [Upstream](https://github.com/GrimWorld-40-000/Angels-of-Death) | Pending migration |
-| [Aspectus Imperialis](https://github.com/HarrowKrodarius/Aspectus-Imperialis) | [Upstream](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) | Pending migration |
-| [Masters of Mankind](https://github.com/HarrowKrodarius/Masters-of-Mankind) | [Upstream](https://github.com/GrimWorld-40-000/Masters-of-Mankind) | Pending migration |
-| [Scattered Sons](https://github.com/HarrowKrodarius/Scattered-Sons) | [Upstream](https://github.com/GrimWorld-40-000/Scattered-Sons) | Pending migration |
-| [Talons of the Emperor](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) | [Upstream](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) | Pending migration |
-| [Dead Men](https://github.com/HarrowKrodarius/Dead-Men) | [Upstream](https://github.com/GrimWorld-40-000/Dead-Men) | Pending migration |
-
-Each module will undergo an independent source and dependency audit, compatibility migration and regression testing.
-
-Existing content and gameplay functionality will be prioritized over major expansions.
-
-Existing Combat Extended compatibility will be reviewed and restored where necessary.
-
-Dead Men will remain an independent module, preserving its original identity and package ID rather than being merged into another content module.
-
-The exact migration order will be determined by technical requirements and existing dependencies.
-
-### Post-Release Restoration Projects
-
-The following repository is included in the continuation's long-term development plans but is not part of the initial Workshop release milestone.
-
-| Repository | Original Repository | Development Status |
-| --- | --- | --- |
-| [Undying Legions](https://github.com/HarrowKrodarius/Undying-Legions) | [Upstream](https://github.com/GrimWorld-40-000/Undying-Legions) | Awaiting foundational Genetics Framework and permissions review |
-
-The initial objective for Undying Legions is to restore existing functionality before introducing additional Necron content.
-
-The original repository contains evidence of substantial custom Necron gameplay systems. Their completeness, compatibility, original release history and applicable redistribution permissions require further investigation.
-
-Undying Legions is planned to require the foundational Genetics Framework because of its custom racial and physiological requirements.
-
-### Planned Additional Frameworks
-
-The following frameworks are planned as separate repositories and independently installable mods.
-
-| Framework | Purpose | Development Status |
-| --- | --- | --- |
-| GrimWorld Genetics Framework | Shared racial, genetic, anatomical and biological gameplay systems | Planned |
-| GrimWorld Psychic Framework | Shared psychic abilities, Warp mechanics, psychic suppression and null fields | Planned |
-
-Repository links will be added once these projects have been established.
-
-Neither framework will be a mandatory dependency of the main GrimWorld Framework.
-
-Individual content modules may require or optionally integrate with these frameworks depending on their gameplay requirements.
-
-Faction-specific genetic and psychic content will remain within the respective content modules and will be conditionally loaded where technically appropriate.
-
-### Repository Summary
-
-| Category | Count |
-| --- | ---: |
-| Main Framework | 1 |
-| Existing content modules | 9 |
-| Post-release restoration modules | 1 |
-| **Current collection repositories** | **11** |
-| Planned additional framework repositories | 2 |
-| **Planned total repositories** | **13** |
-
-The presence of a repository does not indicate that its RimWorld 1.7 migration is complete, that it is publicly accessible or that its content is ready for public distribution.
-
-Each repository will maintain its own development history, documentation, issue tracking and release information.
-
-Original upstream repository links will be retained for attribution, development history and source comparison.
-
-For the collection-wide development priorities and planned features, see [ROADMAP.md](ROADMAP.md).
-
-### GitHub Profiles
-
-- [Harrow Krodarius - Unofficial Continuation](https://github.com/HarrowKrodarius)
-- [GrimWorld 40,000 - Original Development Organization](https://github.com/GrimWorld-40-000)
+For confirmed third-party compatibility, see
+[COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Development Status and Roadmap
 
@@ -335,7 +277,7 @@ The inactive legacy quest project has also been successfully compiled independen
 
 ### Initial Development Priorities
 
-1. Complete multi-apparel painter acceptance testing.
+1. Multi-apparel painter acceptance testing (completed).
 2. Verify removal of the inactive legacy quest assembly.
 3. Establish the permanent development branching workflow.
 4. Perform Framework-wide regression testing.
@@ -364,6 +306,7 @@ The following objectives will be worked on throughout development:
 - Additional apparel patterns where suitable assets are available.
 - Combat Extended compatibility improvements.
 - General mod compatibility improvements.
+- Maintenance of the centralized mod compatibility list.
 - Code and documentation improvements.
 - Localization improvements.
 - Community suggestions.
@@ -430,7 +373,10 @@ Do not copy this assembly into the active Framework distribution until the assoc
 | `Languages/` | Localization resources |
 | `LICENSE` | Project licensing information |
 | `NOTICE.md` | Attribution and licensing notices |
+| `README.md` | Project overview and development information |
 | `ROADMAP.md` | Collection-wide development plan |
+| `MODULES.md` | Collection-wide module directory and development status |
+| `COMPATIBILITY.md` | Collection-wide third-party mod compatibility list |
 
 ### Development Workflow
 
@@ -512,6 +458,8 @@ Preserve existing package IDs and definition names where practical.
 
 Consider save compatibility, module dependencies and compatibility with other RimWorld mods when making architectural changes.
 
+Confirmed third-party compatibility and known conflicts are documented centrally in [COMPATIBILITY.md](COMPATIBILITY.md).
+
 ### Source Transparency
 
 Publish source code for newly developed and reconstructed components where redistribution permissions allow.
@@ -535,6 +483,8 @@ Verify applicable licensing and redistribution permissions before public distrib
 Bug reports, suggestions, compatibility testing, documentation, localization and code contributions are welcome.
 
 Artists interested in helping with textures, graphics or other visual assets are also welcome to reach out.
+
+Before reporting a third-party mod conflict, please consult the [mod compatibility list](COMPATIBILITY.md) for known issues.
 
 When reporting an issue, please include:
 
@@ -618,6 +568,8 @@ Responsible for the RimWorld 1.7 migration, technical modernization, new functio
 - [Unofficial Framework continuation repository](https://github.com/HarrowKrodarius/GrimWorld-Framework)
 - [Maintainer GitHub profile](https://github.com/HarrowKrodarius)
 - [Development roadmap](ROADMAP.md)
+- [Module list](MODULES.md)
+- [Mod compatibility list](COMPATIBILITY.md)
 - [Framework issue tracker](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues)
 
 The full list of current and planned collection repositories is available in the [GrimWorld Collection Repositories](#grimworld-collection-repositories) section of this README.

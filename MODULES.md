@@ -1,0 +1,90 @@
+# GrimWorld 40,000 — Module List
+
+This document provides an overview of the GrimWorld 40,000
+Unofficial Continuation, its modules, repositories and current
+RimWorld 1.7 migration status.
+
+Each module is maintained independently while sharing functionality
+through the appropriate GrimWorld frameworks.
+
+## Development Status
+
+- 🟢 **Complete:** Migration and required testing completed.
+- 🟡 **In Progress:** Migration or regression testing underway.
+- ⚪ **Pending:** Migration has not yet started.
+- 🔵 **Planned:** Future development or restoration project.
+
+## Main Framework
+
+| Module | Description | Status | Repositories |
+| --- | --- | --- | --- |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟡 In Progress | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+
+## Existing Content Modules
+
+These modules are included in the initial restoration and
+Steam Workshop release plan.
+
+| Module | Description | Status | Repositories |
+| --- | --- | --- | --- |
+| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
+| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
+| Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
+| Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
+| Dead Men | Death Korps of Krieg equipment and faction-specific content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
+| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
+| Scattered Sons | Additional Space Marine chapter-specific equipment and content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
+| Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
+| Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
+
+## Post-Release Restoration
+
+| Module | Description | Status | Repositories |
+| --- | --- | --- | --- |
+| Undying Legions | Necron faction content, equipment, physiology and unique gameplay systems. Restoration requires the foundational Genetics Framework and a redistribution permissions review. | 🔵 Planned | [Continuation](https://github.com/HarrowKrodarius/Undying-Legions) · [Original](https://github.com/GrimWorld-40-000/Undying-Legions) |
+
+## Planned Additional Frameworks
+
+These frameworks will be developed as separate, independently
+installable mods.
+
+| Module | Description | Status | Repository |
+| --- | --- | --- | --- |
+| GrimWorld Genetics Framework | Shared genetic, racial, anatomical and biological gameplay systems. | 🔵 Planned | Not yet established |
+| GrimWorld Psychic Framework | Shared psychic abilities, Warp mechanics, psychic suppression and null fields. | 🔵 Planned | Not yet established |
+
+Neither framework will be a mandatory dependency of the main
+GrimWorld Framework.
+
+Individual content modules may require or optionally integrate with
+these frameworks depending on their functionality.
+
+## Collection Summary
+
+| Category | Count |
+| --- | ---: |
+| Main Framework | 1 |
+| Existing content modules | 9 |
+| Post-release restoration modules | 1 |
+| Current collection repositories | 11 |
+| Planned additional frameworks | 2 |
+| **Planned total** | **13** |
+
+## Project Documentation
+
+- [Framework README](README.md)
+- [Development Roadmap](ROADMAP.md)
+- [Mod Compatibility List](COMPATIBILITY.md)
+- [Attribution and Notices](NOTICE.md)
+- [License](LICENSE)
+
+## Project Links
+
+- [Unofficial Continuation — Harrow Krodarius](https://github.com/HarrowKrodarius)
+- [Original GrimWorld Development Organization](https://github.com/GrimWorld-40-000)
+
+Migration status does not establish complete third-party compatibility
+or readiness for public distribution.
+
+All public releases remain subject to testing, attribution and
+applicable redistribution permissions.
