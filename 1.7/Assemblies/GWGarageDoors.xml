@@ -1,0 +1,556 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GarageDoors</name>
+    </assembly>
+    <members>
+        <member name="T:Vehicles_of_Grimworld.Blueprint_GarageDoor">
+            <summary>
+            Represents a garage door construction blueprint with
+            rendering dimensions matching its building footprint.
+            </summary>
+            <remarks>
+            The original class name and namespace are preserved for
+            compatibility with existing ThingDefs and saved games.
+            </remarks>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.Blueprint_GarageDoor.Graphic">
+            <inheritdoc />
+        </member>
+        <member name="T:Vehicles_of_Grimworld.DoorState">
+            <summary>
+            Represents the current operational state of a garage door.
+            </summary>
+            <remarks>
+            The original numeric values must remain unchanged to preserve
+            compatibility with existing saved games.
+            </remarks>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.DoorState.Closed">
+            <summary>
+            The garage door is fully closed.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.DoorState.Open">
+            <summary>
+            The garage door is fully open.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.DoorState.Opening">
+            <summary>
+            The garage door is transitioning from closed to open.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.DoorState.Closing">
+            <summary>
+            The garage door is transitioning from open to closed.
+            </summary>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.ExtensionMethods">
+            <summary>
+            Provides mathematical extension methods used by garage doors.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.ExtensionMethods.Map(System.Single,System.Single,System.Single,System.Single,System.Single)">
+            <summary>
+            Maps a floating-point value from one numerical range
+            to another using linear interpolation.
+            </summary>
+            <param name="value">
+            The value to map.
+            </param>
+            <param name="minSource">
+            The minimum value of the source range.
+            </param>
+            <param name="maxSource">
+            The maximum value of the source range.
+            </param>
+            <param name="minTarget">
+            The minimum value of the target range.
+            </param>
+            <param name="maxTarget">
+            The maximum value of the target range.
+            </param>
+            <returns>
+            The corresponding value in the target range.
+            </returns>
+            <remarks>
+            The original calculation is preserved, including its
+            ability to extrapolate beyond the supplied source range.
+            The source range must have a nonzero length.
+            </remarks>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.GarageAutodoor">
+            <summary>
+            Represents a powered garage door that can be operated
+            directly without requiring a pawn interaction job.
+            </summary>
+            <remarks>
+            Automatic garage doors use the same transition, rendering,
+            serialization, and building replacement systems as manually
+            operated garage doors.
+            </remarks>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.GarageAutodoor.HasPower">
+            <summary>
+            Gets whether the garage door currently has an active
+            power supply.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageAutodoor.GetGarageDoorGizmos">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageAutodoor.TryStartOpening">
+            <summary>
+            Starts opening the garage door if it is still spawned,
+            closed, and supplied with power.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageAutodoor.TryStartClosing">
+            <summary>
+            Starts closing the garage door if it is still spawned,
+            open, and supplied with power.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageAutodoor.SpawnGarage(Vehicles_of_Grimworld.GarageDoor)">
+            <inheritdoc />
+        </member>
+        <member name="T:Vehicles_of_Grimworld.GarageDoor">
+            <summary>
+            Represents a manually operated garage door that transitions
+            between open and closed building definitions.
+            </summary>
+            <remarks>
+            The original building replacement system, animation duration,
+            designation identifiers, and serialization keys are preserved
+            for compatibility with existing GrimWorld content and saved games.
+            </remarks>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.GarageDoor.OpenSpeed">
+            <summary>
+            The number of game ticks required to open or close the door.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.GarageDoor._doorState">
+            <summary>
+            The current operational state of the garage door.
+            </summary>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.GarageDoor.GarageDoors">
+            <summary>
+            Contains the currently registered garage door instances.
+            </summary>
+            <remarks>
+            Work givers use this collection to discover garage doors
+            that require manual operation.
+            </remarks>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.GarageDoor.CompPower">
+            <summary>
+            Gets or sets the cached power component, if present.
+            </summary>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.GarageDoor.DrawColor">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.SpawnSetup(Verse.Map,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.DeSpawn(Verse.DestroyMode)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.ExposeData">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.StartOpening">
+            <summary>
+            Starts the opening transition and removes the corresponding
+            manual operation designation.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.StartClosing">
+            <summary>
+            Starts the closing transition and removes the corresponding
+            manual operation designation.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.Tick">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.CalculateProgress">
+            <summary>
+            Calculates the remaining proportion of the current
+            opening or closing transition.
+            </summary>
+            <returns>
+            A value between zero and one, where one represents
+            the beginning of the transition.
+            </returns>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.DrawAt(UnityEngine.Vector3,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.ComponentsPreventDrawing">
+            <summary>
+            Determines whether any attached component prevents
+            the garage door's parent graphic from being rendered.
+            </summary>
+            <returns>
+            True if an attached component suppresses parent rendering;
+            otherwise, false.
+            </returns>
+            <remarks>
+            Reproduces the behavior of RimWorld 1.7's private
+            ThingWithComps.CompsPreventDrawing method using the
+            publicly accessible component collection.
+            </remarks>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.DrawGarageDoor(UnityEngine.Vector3,System.Boolean)">
+            <summary>
+            Draws the garage door mesh and its associated shadow
+            at the position corresponding to its current state.
+            </summary>
+            <param name="drawLoc">
+            The requested drawing position.
+            </param>
+            <param name="flip">
+            Whether the drawing mesh should be flipped.
+            </param>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.GetGizmos">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.GetGarageDoorGizmos">
+            <summary>
+            Provides the operation gizmos appropriate for the current
+            state of a manually operated garage door.
+            </summary>
+            <returns>
+            The available garage door operation commands.
+            </returns>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.SpawnGarage(Vehicles_of_Grimworld.GarageDoor)">
+            <summary>
+            Replaces the current garage door with its corresponding
+            open or closed building instance.
+            </summary>
+            <param name="replacementGarage">
+            The initialized replacement garage door.
+            </param>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.Open">
+            <summary>
+            Completes the opening transition by replacing the closed
+            garage door with its open building definition.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.Close">
+            <summary>
+            Completes the closing transition by replacing the open
+            garage door with its closed building definition.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.ReplaceGarageDoor(System.String,System.String,Vehicles_of_Grimworld.DoorState,Vehicles_of_Grimworld.DoorState)">
+            <summary>
+            Validates and creates the replacement building required
+            to complete a garage door transition.
+            </summary>
+            <param name="sourceSuffix">
+            The suffix identifying the current building definition.
+            </param>
+            <param name="targetSuffix">
+            The suffix identifying the replacement building definition.
+            </param>
+            <param name="targetState">
+            The state assigned to the replacement building.
+            </param>
+            <param name="fallbackState">
+            The stable state restored if validation fails before
+            the original building is destroyed.
+            </param>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.AbortTransition(Vehicles_of_Grimworld.DoorState,System.String)">
+            <summary>
+            Returns the original garage door to its previous stable
+            state after a failed replacement validation.
+            </summary>
+            <param name="fallbackState">
+            The state to restore.
+            </param>
+            <param name="reason">
+            The reason the replacement was rejected.
+            </param>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.Cancel">
+            <summary>
+            Cancels the pending manual garage door operation.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.RequestOpen">
+            <summary>
+            Requests that a pawn manually open the garage door.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoor.RequestClose">
+            <summary>
+            Requests that a pawn manually close the garage door.
+            </summary>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.GarageDoorGraphicUtility">
+            <summary>
+            Provides shared graphic sizing functionality for garage door
+            blueprints and placement previews.
+            </summary>
+            <remarks>
+            Sized graphics are cached by their original graphic instance
+            and required building footprint to avoid repeatedly creating
+            equivalent entries in RimWorld's graphic database.
+            </remarks>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.GarageDoorGraphicUtility.SizedGraphics">
+            <summary>
+            Stores resized graphics associated with their original
+            graphic instances.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoorGraphicUtility.GetSizedGraphic(Verse.Graphic,Verse.IntVec2)">
+            <summary>
+            Retrieves a graphic matching the supplied building
+            footprint without modifying the original graphic.
+            </summary>
+            <param name="graphic">
+            The original graphic to resize.
+            </param>
+            <param name="size">
+            The required building footprint.
+            </param>
+            <returns>
+            A correctly sized graphic, or the original graphic
+            if resizing is unnecessary or unavailable.
+            </returns>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.GarageDoorGraphicUtility.CreateSizedGraphic(Verse.Graphic,UnityEngine.Vector2)">
+            <summary>
+            Creates an independently sized version of a supported
+            graphic while retaining its rendering configuration.
+            </summary>
+            <param name="graphic">
+            The original graphic.
+            </param>
+            <param name="drawSize">
+            The required drawing dimensions.
+            </param>
+            <returns>
+            The resized graphic returned by RimWorld's graphic
+            database.
+            </returns>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.JobDriver_CloseGarage">
+            <summary>
+            Executes a pawn job that manually closes a garage door.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_CloseGarage.DoWork">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_CloseGarage.RequestCancelled">
+            <inheritdoc />
+        </member>
+        <member name="T:Vehicles_of_Grimworld.JobDriver_GarageControlBase">
+            <summary>
+            Provides the shared job behavior for manually opening
+            and closing garage doors.
+            </summary>
+            <remarks>
+            The original reservation behavior, interaction distance,
+            and interaction duration are preserved.
+            </remarks>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.JobDriver_GarageControlBase.InteractionTicks">
+            <summary>
+            The number of game ticks required for a pawn to
+            interact with a manual garage door.
+            </summary>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.JobDriver_GarageControlBase.GarageDoor">
+            <summary>
+            Gets the garage door targeted by the current job.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_GarageControlBase.TryMakePreToilReservations(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_GarageControlBase.MakeNewToils">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_GarageControlBase.DoWork">
+            <summary>
+            Performs the garage door operation associated
+            with the current job.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_GarageControlBase.RequestCancelled">
+            <summary>
+            Determines whether the requested garage door
+            operation is no longer valid.
+            </summary>
+            <returns>
+            True if the operation has been canceled or its
+            target is no longer valid; otherwise, false.
+            </returns>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.JobDriver_OpenGarage">
+            <summary>
+            Executes a pawn job that manually opens a garage door.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_OpenGarage.DoWork">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.JobDriver_OpenGarage.RequestCancelled">
+            <inheritdoc />
+        </member>
+        <member name="T:Vehicles_of_Grimworld.Patches.GhostDrawer_DrawGhostThing">
+            <summary>
+            Corrects garage door placement preview dimensions without
+            modifying the original shared ThingDef graphic.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.Patches.GhostDrawer_DrawGhostThing.Prefix(Verse.ThingDef,Verse.Graphic@)">
+            <summary>
+            Supplies a correctly sized base graphic before RimWorld
+            generates the placement ghost for a garage door.
+            </summary>
+            <param name="thingDef">
+            The building definition being previewed.
+            </param>
+            <param name="baseGraphic">
+            The graphic used by RimWorld to generate the
+            placement preview.
+            </param>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf">
+            <summary>
+            Provides strongly typed references to the definitions used
+            by manual garage door operations.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf.GW_OpenGarageDoorRequest">
+            <summary>
+            Designation requesting that a manual garage door be opened.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf.GW_CloseGarageDoorRequest">
+            <summary>
+            Designation requesting that a manual garage door be closed.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf.GW_OpenGarageDoor">
+            <summary>
+            Job responsible for opening a manual garage door.
+            </summary>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf.GW_CloseGarageDoor">
+            <summary>
+            Job responsible for closing a manual garage door.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.VehiclesOfGrimworldDefOf.#cctor">
+            <summary>
+            Ensures that RimWorld initializes the definition references
+            before they are accessed.
+            </summary>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.Vehicles_of_GrimworldMod">
+            <summary>
+            Initializes the GrimWorld garage door implementation
+            and registers its Harmony patches.
+            </summary>
+            <remarks>
+            The original initialization class, namespace, and Harmony
+            owner identifier are preserved for compatibility.
+            </remarks>
+        </member>
+        <member name="F:Vehicles_of_Grimworld.Vehicles_of_GrimworldMod.ModName">
+            <summary>
+            The original Harmony owner identifier used by
+            the GrimWorld garage door implementation.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.Vehicles_of_GrimworldMod.#ctor(Verse.ModContentPack)">
+            <summary>
+            Initializes the garage door module and registers
+            the Harmony patches contained in its assembly.
+            </summary>
+            <param name="content">
+            The RimWorld mod content pack containing the
+            garage door implementation.
+            </param>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.WorkGiver_CloseGarage">
+            <summary>
+            Discovers manual garage doors that have been designated
+            for closing and creates their associated pawn jobs.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_CloseGarage.HasJobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_CloseGarage.JobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:Vehicles_of_Grimworld.WorkGiver_ManageGarage">
+            <summary>
+            Provides shared work giver functionality for manually
+            operated garage doors.
+            </summary>
+            <remarks>
+            The original garage door registry, pathfinding behavior,
+            and reservation settings are preserved.
+            </remarks>
+        </member>
+        <member name="P:Vehicles_of_Grimworld.WorkGiver_ManageGarage.PathEndMode">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_ManageGarage.MaxPathDanger(Verse.Pawn)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_ManageGarage.PotentialWorkThingsGlobal(Verse.Pawn)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_ManageGarage.CanOperateGarage(Verse.Pawn,Verse.Thing,Verse.DesignationDef,System.Boolean)">
+            <summary>
+            Determines whether a pawn can perform a requested
+            manual garage door operation.
+            </summary>
+            <param name="pawn">
+            The pawn being evaluated for the operation.
+            </param>
+            <param name="target">
+            The potential garage door target.
+            </param>
+            <param name="designationDef">
+            The designation required for the operation.
+            </param>
+            <param name="forced">
+            Whether the player explicitly ordered the job.
+            </param>
+            <returns>
+            True if the requested operation exists and the pawn
+            can reserve and reach the garage door.
+            </returns>
+        </member>
+        <member name="T:Vehicles_of_Grimworld.WorkGiver_OpenGarage">
+            <summary>
+            Discovers manual garage doors that have been designated
+            for opening and creates their associated pawn jobs.
+            </summary>
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_OpenGarage.HasJobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:Vehicles_of_Grimworld.WorkGiver_OpenGarage.JobOnThing(Verse.Pawn,Verse.Thing,System.Boolean)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
