@@ -30,10 +30,16 @@ PROJECTS=(
     "Source/Chamber/Chamber/Chamber.csproj"
     "Source/ExplosiveJump/ExplosiveJump.csproj"
     "Source/GW40kHediffAura/GW40kHediffAura.csproj"
+    "Source/GWGarageDoors/GWGarageDoors.csproj"
     "Source/GWParryShield/GWParryShield.csproj"
     "Source/gwrulers/gwrulers.csproj"
     "Source/ItemPainter/GW4KArmor/GW4KArmor.csproj"
 )
+
+# The garage door assembly retains its original internal identity,
+# which differs from its distributed filename.
+GARAGE_DOOR_PROJECT="Source/GWGarageDoors/GWGarageDoors.csproj"
+GARAGE_DOOR_OUTPUT="Source/GWGarageDoors/bin/Release"
 
 LEGACY_QUEST_PROJECT="Source/Quests/eridanus_quests/eridanus_quests/eridanus_quests.csproj"
 
@@ -48,6 +54,7 @@ COMPILED_ASSEMBLIES=(
     "GrimworldItemLimit.dll"
     "GW40kHediffAura.dll"
     "GW4KArmor.dll"
+    "GWGarageDoors.dll"
     "GWParryShield.dll"
     "gwrulers.dll"
 )
@@ -59,12 +66,10 @@ LEGACY_ASSEMBLIES=(
     "GravDamege.dll"
     "GW_ApparelRestriction.dll"
     "GW_PsyDamage.dll"
-    "GWGarageDoors.dll"
     "HediffStageAttackProgress.dll"
     "OnAttackHediff.dll"
     "RecipeMod.dll"
     "ShieldApparelFix.dll"
-    "Vehicles_of_Grimworld.dll"
     "WeaponSwitch.dll"
     "XpDrain.dll"
 )
@@ -325,11 +330,59 @@ build_project() {
     dotnet "${arguments[@]}"
 }
 
+# Distribute the maintained garage door assembly while preserving
+# its original internal assembly identity and distributed filename.
+distribute_garage_door_assembly() {
+    print_section "DISTRIBUTING GARAGE DOOR ASSEMBLY"
+
+    local assembly="$GARAGE_DOOR_OUTPUT/GarageDoors.dll"
+    local documentation="$GARAGE_DOOR_OUTPUT/GarageDoors.xml"
+
+    local target_assembly="$ACTIVE_DIR/GWGarageDoors.dll"
+    local target_documentation="$ACTIVE_DIR/GWGarageDoors.xml"
+
+    [[ -s "$assembly" ]] ||
+        fail "Compiled garage door assembly missing or empty."
+
+    [[ -s "$documentation" ]] ||
+        fail "Garage door XML documentation missing or empty."
+
+    if [[ -n "$(find_assembly \
+        "$ACTIVE_DIR" "Vehicles_of_Grimworld.dll")" ]]; then
+
+        fail "Redundant garage door assembly is still active."
+    fi
+
+    cp -f -- "$assembly" "$target_assembly"
+    cp -f -- "$documentation" "$target_documentation"
+
+    cmp -s "$assembly" "$target_assembly" ||
+        fail "Distributed garage door assembly differs from build output."
+
+    cmp -s "$documentation" "$target_documentation" ||
+        fail "Distributed garage door documentation differs from build output."
+
+    echo "[PASS] Garage door assembly distributed."
+    echo "[PASS] Garage door XML documentation distributed."
+    echo "[PASS] Distributed files match compilation output."
+}
+
 build_framework() {
     local project
 
+    # Reject the redundant assembly before rebuilding any projects.
+    if [[ -n "$(find_assembly \
+        "$ACTIVE_DIR" "Vehicles_of_Grimworld.dll")" ]]; then
+
+        fail "Retire Vehicles_of_Grimworld.dll before building the consolidated Framework."
+    fi
+
     for project in "${PROJECTS[@]}"; do
         build_project "$project"
+
+        if [[ "$project" == "$GARAGE_DOOR_PROJECT" ]]; then
+            distribute_garage_door_assembly
+        fi
     done
 }
 

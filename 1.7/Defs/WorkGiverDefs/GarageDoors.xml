@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!--
+        Manual garage door operation work givers.
+
+        The original GrimWorld assemblies implemented these work giver
+        classes, but their corresponding definitions were not found
+        in the available original repository history.
+
+        Added by the unofficial continuation using RimWorld 1.7's
+        BasicWorker switch operation conventions.
+    -->
+
+    <!-- Manual garage door opening. -->
+    <WorkGiverDef>
+        <defName>GW_WorkGiverOpenGarage</defName>
+        <label>open garage doors</label>
+        <giverClass>Vehicles_of_Grimworld.WorkGiver_OpenGarage</giverClass>
+
+        <workType>BasicWorker</workType>
+        <priorityInType>500</priorityInType>
+
+        <verb>open garage door</verb>
+        <gerund>opening garage door</gerund>
+
+        <scanThings>true</scanThings>
+        <scanCells>false</scanCells>
+        <directOrderable>true</directOrderable>
+        <canBeDoneWhileDrafted>true</canBeDoneWhileDrafted>
+
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+    </WorkGiverDef>
+
+    <!-- Manual garage door closing. -->
+    <WorkGiverDef>
+        <defName>GW_WorkGiverCloseGarage</defName>
+        <label>close garage doors</label>
+        <giverClass>Vehicles_of_Grimworld.WorkGiver_CloseGarage</giverClass>
+
+        <workType>BasicWorker</workType>
+        <priorityInType>500</priorityInType>
+
+        <verb>close garage door</verb>
+        <gerund>closing garage door</gerund>
+
+        <scanThings>true</scanThings>
+        <scanCells>false</scanCells>
+        <directOrderable>true</directOrderable>
+        <canBeDoneWhileDrafted>true</canBeDoneWhileDrafted>
+
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+    </WorkGiverDef>
+
+</Defs>

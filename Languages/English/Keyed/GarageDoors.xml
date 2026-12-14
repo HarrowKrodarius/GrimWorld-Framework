@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!--
+        English garage door operation translations.
+
+        Added by the unofficial continuation for the translation
+        keys used by the original GrimWorld garage door code.
+    -->
+
+    <!-- Shared operation labels. -->
+    <GW_Open>Open</GW_Open>
+    <GW_Close>Close</GW_Close>
+
+    <!-- Manual garage door operation descriptions. -->
+    <GW_OpenDescription>Order a colonist to open this garage door.</GW_OpenDescription>
+    <GW_CloseDescription>Order a colonist to close this garage door.</GW_CloseDescription>
+
+    <!-- Powered garage door operation descriptions. -->
+    <GW_Autodoor_OpenDescription>Open this powered garage door.</GW_Autodoor_OpenDescription>
+    <GW_Autodoor_CloseDescription>Close this powered garage door.</GW_Autodoor_CloseDescription>
+
+</LanguageData>
