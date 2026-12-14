@@ -1,4 +1,3 @@
-
 # GrimWorld 40,000 - Unofficial Continuation Roadmap
 
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
@@ -21,7 +20,7 @@ The initial development priority is restoring the existing released collection b
 
 | Phase | Objective | Status |
 | --- | --- | --- |
-| 01 | Framework restoration and modernization | In development |
+| 01 | Framework restoration and modernization | Basic smoke testing passed; final integration pending |
 | 02 | Multi-apparel painter | Acceptance testing passed |
 | 03 | Existing content module restoration | Planned |
 | 04 | Steam Workshop release | First major milestone |
@@ -37,7 +36,7 @@ The order of post-release projects may change depending on technical requirement
 
 ## Phase 01 - Framework Restoration and Modernization
 
-**Status: In development**
+**Status: Basic smoke testing passed; final rebuilt runtime verification and integration pending**
 
 The primary objective is to restore the original GrimWorld Framework and establish a maintainable technical foundation for the continuation.
 
@@ -56,7 +55,9 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Successfully compile the migrated original projects.
 - [x] Reconstruct and compile ExplosiveJump.
 - [x] Retain unchanged original legacy assemblies.
-- [ ] Complete Framework-wide regression testing.
+- [x] Complete basic Framework smoke testing.
+- [ ] Verify the final rebuilt distribution in-game.
+- [ ] Complete detailed module-specific regression testing during Phase 03.
 
 ### Rendering Modernization
 
@@ -69,7 +70,8 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Restore apparel color customization.
 - [x] Correct reference body type selection for pattern thumbnails.
 - [x] Remove the migrated painter's dependency on legacy Unity shader AssetBundles.
-- [ ] Complete rendering regression testing.
+- [x] Complete basic rendering and apparel painting regression testing.
+- [ ] Perform detailed module-specific rendering regression testing during Phase 03.
 
 ### Apparel Mask Resolution and Maintenance
 
@@ -98,8 +100,9 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [ ] Verify runtime behavior after excluding the legacy quest assembly.
 - [ ] Complete historical assembly directory cleanup.
 - [x] Test reconstructed ExplosiveJump functionality during normal gameplay.
-- [ ] Test saving and loading during explosive jumps.
-- [ ] Audit remaining legacy assemblies.
+- [x] Test saving and loading during explosive jumps.
+- [x] Inventory remaining legacy assemblies, classes and static dependencies.
+- [ ] Verify their detailed runtime behavior during consuming module migrations.
 - [ ] Verify component-specific attribution and redistribution permissions.
 
 ### Documentation and Repository Management
@@ -115,12 +118,29 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Add NOTICE documentation.
 - [x] Establish a collection-wide development roadmap.
 - [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
-- [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
+- [x] Establish a centralized [module list](MODULES.md).
+- [x] Publish and verify updated previews for nine existing content modules and the Framework on their development or current branches.
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
 - [ ] Establish the permanent staging branch.
 - [ ] Establish release versioning conventions.
 - [ ] Prepare final release documentation.
+
+### Build Infrastructure and Smoke Testing
+
+- [x] Replace internal DLL references with project references.
+- [x] Centralize shared properties in `Source/Directory.Build.props`.
+- [x] Create and test `Source/build.sh`.
+- [x] Compile all 12 source projects with zero errors.
+- [x] Verify identical hashes for all 24 active DLLs across two consecutive builds in the current environment.
+- [x] Generate XML documentation for all 11 active source projects.
+- [x] Verify original legacy binary integrity.
+- [x] Test shield parry, equipped aura mechanics and settings persistence.
+- [x] Verify Autoforge placement.
+- [ ] Verify final rebuilt distribution in-game.
+- [ ] Review remaining licensing and attribution requirements.
+
+Seven unused-member compiler warnings remain documented in [BUILDING.md](BUILDING.md). Detailed assembly findings are in [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ### Active Assembly Inventory
 
@@ -166,10 +186,6 @@ The original apparel painter has been retained, with a new interface for customi
 - [x] Integrate the multi-apparel painter into the 1.7 migration branch.
 
 The detailed checks below remain available for future regression testing.
-- [x] Pass overall multi-apparel painter acceptance testing.
-- [x] Integrate the multi-apparel painter into the 1.7 migration branch.
-
-The detailed checks below remain available for future regression testing.
 
 - [ ] Verify all palette preview thumbnails.
 - [ ] Verify custom palette creation, overwriting and deletion.
@@ -207,15 +223,18 @@ The exact migration order will be determined by the original dependencies and te
 | Aspectus Imperialis | Pending migration |
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Pending migration |
-| Talons of the Emperor | Pending migration |
+| Talons of the Emperor | Pending migration; Shield Host mask fix completed |
 | Dead Men | Pending migration |
 | Undying Legions | Separate post-release restoration project |
 
 ### Core Imperialis
 
 - [ ] Investigate resilience against third-party wall inheritance conflicts, including the known Vault-Tec research issue.
-
-- [ ] Investigate resilience against third-party wall inheritance conflicts, including the known Vault-Tec research issue.
+- [ ] Consolidate the duplicate Framework garage door assemblies after reviewing source availability and permissions.
+- [ ] Inspect the garage door DrawColor setter IL and verify behavior.
+- [ ] Resolve duplicate garage JobDefs and DesignationDefs between Framework and Core Imperialis.
+- [ ] Test manual and automatic garage doors, pawn jobs, power, rendering and save/load.
+- [ ] Test Indoctrination Chamber insertion, processing and release.
 
 - [ ] Audit original source code and dependencies.
 - [ ] Migrate available C# source projects.
@@ -264,6 +283,8 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 
 ### Masters of Mankind
 
+- [ ] Test Vulkan's Autoforge full crafting cycle (placement already verified).
+- [ ] Test Rally the Legion activation, effects and expiration.
 - [ ] Audit original source code and dependencies.
 - [ ] Migrate available C# source projects.
 - [ ] Restore existing content and gameplay systems.
@@ -287,9 +308,7 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 - [x] Verify restored Shield Host armor masks in-game.
 - [x] Integrate the isolated texture fix into module staging.
 
-- [ ] Investigate why Custodian Shield Host armor is not paintable while other apparel pieces are supported.
-
-- [ ] Investigate why Custodian Shield Host armor is not paintable while other apparel pieces are supported.
+The Shield Host painting issue has been resolved and verified in-game.
 
 - [ ] Audit original source code and dependencies.
 - [ ] Migrate available C# source projects.
@@ -314,6 +333,9 @@ Dead Men will remain an independent module rather than being merged into Regimen
 
 ### Collection-Wide Testing
 
+- [ ] Test WeaponSwitch with and without Combat Extended in consuming modules.
+- [ ] Identify active consumers of ChainProjectiles and CraftingLimit and test where applicable.
+- [ ] Review retained legacy binaries in the context of their consumers.
 - [ ] Verify module dependency relationships.
 - [ ] Verify module load order.
 - [ ] Verify shared Framework functionality.
@@ -589,12 +611,6 @@ Potential development objectives:
 
 ### Talons of the Emperor
 
-- [x] Establish module staging branch.
-- [x] Identify missing body-independent Shield Host armor masks.
-- [x] Restore missing Custodian Shield Host armor masks.
-- [x] Verify restored Shield Host armor masks in-game.
-- [x] Integrate the isolated texture fix into module staging.
-
 Potential development objectives:
 
 - [ ] Audit existing Custodes functionality.
@@ -860,15 +876,6 @@ Additional palettes will not unnecessarily delay module migrations or public rel
 Restoring existing CE compatibility is part of module restoration.
 
 More extensive compatibility improvements and balancing may continue after the initial release.
-
-### Third-Party Mod Compatibility
-
-- [x] Establish the centralized [compatibility list](COMPATIBILITY.md).
-- [ ] Document explicitly confirmed compatibility assessments.
-- [ ] Document known third-party conflicts.
-- [ ] Investigate practical compatibility improvements.
-
-Compatibility is assessed per module and functionality.
 
 ### Third-Party Mod Compatibility
 

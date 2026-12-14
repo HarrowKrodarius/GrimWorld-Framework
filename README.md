@@ -26,7 +26,7 @@ The initial development priority is restoring the existing GrimWorld collection 
 
 | RimWorld Version | Status |
 | --- | --- |
-| 1.7 | Current development target; regression testing in progress |
+| 1.7 | Current development target; basic smoke testing passed; final rebuilt runtime check pending |
 | 1.6 and earlier | Historical files retained; not actively maintained |
 | Future versions | Planned on a best-effort basis |
 
@@ -101,7 +101,7 @@ The reconstruction preserves the intended explosive landing functionality and in
 
 The project has successfully compiled against RimWorld 1.7 and .NET 10.
 
-Normal explosive jump gameplay has been successfully tested. Saving and loading during an explosive jump remains subject to verification.
+Normal explosive jump gameplay and midflight save/load have both passed in-game testing.
 
 Original component attribution and applicable redistribution permissions will be reviewed before public release.
 
@@ -184,6 +184,9 @@ The missing textures have been restored in Talons of the Emperor and successfull
 - Prepared a collection-wide [development roadmap](ROADMAP.md).
 - Established a centralized [module directory](MODULES.md) containing repository links and migration statuses.
 - Established a centralized [mod compatibility list](COMPATIBILITY.md) covering confirmed third-party compatibility and known conflicts across the GrimWorld collection.
+- Centralized MSBuild properties and replaced internal DLL references with project references.
+- Added a unified build script and verified repeatable active DLL output.
+- Documented legacy assembly dependencies and inherited garage door duplication in [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ## Requirements and Installation
 
@@ -232,8 +235,10 @@ Maintaining this package ID allows dependent modules to recognize the continuati
 | Native apparel rendering | Demonstrated working in-game |
 | Original apparel painter | Retained |
 | Multi-apparel painter | Implemented; acceptance testing passed |
-| ExplosiveJump | Reconstructed; normal gameplay testing passed |
-| Legacy gameplay assemblies | Retained; runtime verification pending |
+| ExplosiveJump | Reconstructed; normal gameplay and midflight save/load passed |
+| Legacy gameplay assemblies | Retained unchanged; module-specific runtime verification pending |
+| Shield parry, equipped auras and settings persistence | Basic in-game tests passed |
+| Vulkan's Autoforge | Placement verified; crafting deferred to Masters of Mankind |
 | Legacy quest system | Migrated but intentionally inactive |
 | Existing GrimWorld content modules | Individual migration and testing required |
 | Combat Extended | Optional; compatibility audit required |
@@ -289,16 +294,18 @@ For confirmed third-party compatibility, see
 
 The initial source migration and build are complete, and apparel rendering and live customization have been demonstrated in-game.
 
-The latest apparel painter build succeeded with zero errors and six pre-existing ColorPicker warnings relating to unused fields and an event.
+The unified Release build compiled all 12 source projects (11 active and one isolated quest project) with zero errors and seven warnings: six in ColorPicker and one in CraftingLimit, all relating to unused members. Two consecutive builds produced identical SHA256 hashes for all 24 active DLLs in the current development environment.
+
+Basic Framework smoke tests have passed, including original and multi-apparel painting, Shield Host mask restoration, shield parry, equipped auras, settings persistence, normal explosive jumps and midflight save/load. Autoforge placement was verified; full crafting, chamber and ability tests are deferred to their consuming modules. A final runtime check of the rebuilt distribution remains pending.
 
 The inactive legacy quest project has also been successfully compiled independently with zero errors and zero warnings.
 
 ### Initial Development Priorities
 
 1. Multi-apparel painter acceptance testing (completed).
-2. Verify removal of the inactive legacy quest assembly.
+2. Verify removal of the inactive legacy quest assembly (distribution verified; broader old-save compatibility not established).
 3. Establish the permanent development branching workflow.
-4. Perform Framework-wide regression testing.
+4. Complete final rebuilt-distribution smoke testing; defer detailed module-specific regression tests to module restoration.
 5. Restore the existing released GrimWorld content modules.
 6. Finalize licensing, contributor attribution and release preparation.
 7. Publish the restored collection on Steam Workshop.
@@ -348,21 +355,21 @@ Features and priorities may change. There are no guaranteed release dates.
 
 The project files reference local RimWorld and Harmony assemblies.
 
-Adjust the reference paths for your installation if necessary.
+Override `RimWorldPath` and `HarmonyPath` for nonstandard installations; shared defaults are defined in `Source/Directory.Build.props`. See [BUILDING.md](BUILDING.md) for details.
 
 Game assemblies are not intended to be redistributed with the mod.
 
 ### Building Active Components
 
-From the repository root, an example build command is:
+From the repository root in Git Bash:
 
 ```bash
-dotnet build ./Source/ItemPainter/GW4KArmor/GW4KArmor.csproj -c Release
+bash Source/build.sh
+bash Source/build.sh --rebuild
+bash Source/build.sh --verify
 ```
 
-This builds the apparel painter and its ColorPicker project dependency into `1.7/Assemblies/`.
-
-Other active source projects can be built through their respective project files.
+The unified build compiles eleven active projects through eight top-level targets, resolves internal project dependencies, and verifies all 24 active DLLs. Original binary-only components are preserved unchanged. See [BUILDING.md](BUILDING.md) and [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ### Building the Inactive Legacy Quest Project
 
@@ -370,6 +377,8 @@ The original quest project can be compiled independently:
 
 ```bash
 dotnet build ./Source/Quests/eridanus_quests/eridanus_quests/eridanus_quests.csproj -c Release
+# Alternatively, build all active projects and the isolated quest project:
+bash Source/build.sh --include-legacy
 ```
 
 Its output is directed to its project-local `bin/Release/` directory.
@@ -381,6 +390,10 @@ Do not copy this assembly into the active Framework distribution until the assoc
 | Path | Purpose |
 | --- | --- |
 | `Source/` | Available C# projects and historical shader source |
+| `Source/Directory.Build.props` | Shared MSBuild configuration |
+| `Source/build.sh` | Unified build and assembly verification |
+| `BUILDING.md` | Developer build instructions |
+| `ASSEMBLIES.md` | Assembly inventory and technical debt |
 | `Source/Quests/` | Preserved legacy quest source and historical resources |
 | `1.7/Assemblies/` | Active compiled assemblies for RimWorld 1.7 |
 | `1.7/Defs/` | Version-specific XML definitions |
@@ -588,6 +601,8 @@ Responsible for the RimWorld 1.7 migration, technical modernization, new functio
 - [Development roadmap](ROADMAP.md)
 - [Module list](MODULES.md)
 - [Mod compatibility list](COMPATIBILITY.md)
+- [Build instructions](BUILDING.md)
+- [Assembly inventory](ASSEMBLIES.md)
 - [Framework issue tracker](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues)
 
 The full list of current and planned collection repositories is available in the [GrimWorld Collection Repositories](#grimworld-collection-repositories) section of this README.
