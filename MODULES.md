@@ -18,7 +18,7 @@ through the appropriate GrimWorld frameworks.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟡 In Progress; basic smoke tests passed, final integration pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Complete; initial migration and smoke testing passed | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
 
 ## Existing Content Modules
 
