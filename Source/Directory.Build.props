@@ -8,6 +8,9 @@
         <!-- Build consistency. -->
         <Deterministic>true</Deterministic>
 
+        <!-- Keep assembly versions independent of Git revisions. -->
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
         <!-- Generate XML documentation for public APIs. -->
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <NoWarn>$(NoWarn);1591</NoWarn>
