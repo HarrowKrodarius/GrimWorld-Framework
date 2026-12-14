@@ -229,8 +229,82 @@
         <member name="T:GW_Frame.DefModExtension_ExtraPrerequisiteActions">
             <summary>Defines extra research study prerequisites and their associated completion actions.</summary>
         </member>
+        <member name="T:GW_Frame.PatchOperation_FindModByPackageId">
+            <summary>
+            Conditionally applies XML patch operations based on the package
+            identifiers of active mods rather than their display names.
+            </summary>
+            <remarks>
+            <para>
+            Package identifiers remain independent of mod display names,
+            allowing renamed modules to retain XML patch compatibility.
+            </para>
+            <para>
+            Multiple package identifiers use OR semantics, meaning that
+            only one listed mod needs to be active.
+            </para>
+            </remarks>
+        </member>
+        <member name="F:GW_Frame.PatchOperation_FindModByPackageId.packageIds">
+            <summary>
+            Package identifiers used to determine whether any of the
+            specified mods are active.
+            </summary>
+        </member>
+        <member name="F:GW_Frame.PatchOperation_FindModByPackageId.match">
+            <summary>
+            Optional patch operation applied when at least one of the
+            specified package identifiers belongs to an active mod.
+            </summary>
+        </member>
+        <member name="F:GW_Frame.PatchOperation_FindModByPackageId.nomatch">
+            <summary>
+            Optional patch operation applied when none of the specified
+            package identifiers belong to an active mod.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.PatchOperation_FindModByPackageId.HasActiveMod">
+            <summary>
+            Determines whether any of the configured package identifiers
+            belong to an active mod.
+            </summary>
+            <returns>
+            True when at least one configured mod is active;
+            otherwise, false.
+            </returns>
+        </member>
+        <member name="M:GW_Frame.PatchOperation_FindModByPackageId.ApplyWorker(System.Xml.XmlDocument)">
+            <inheritdoc />
+        </member>
         <member name="T:GW_Frame.PatchOperation_GWPatch">
-            <summary>XML patch operation that conditionally applies GrimWorld framework patches.</summary>
+            <summary>
+            Conditionally applies GrimWorld XML patch operations according
+            to Framework settings and active GrimWorld modules.
+            </summary>
+        </member>
+        <member name="F:GW_Frame.PatchOperation_GWPatch.patchName">
+            <summary>
+            Identifies the configurable GrimWorld patch setting.
+            </summary>
+        </member>
+        <member name="F:GW_Frame.PatchOperation_GWPatch.operations">
+            <summary>
+            Patch operations executed when the configured patch
+            is enabled.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.PatchOperation_GWPatch.AnyGWActive">
+            <summary>
+            Determines whether any of the GrimWorld modules supported
+            by the existing configurable patch system are active.
+            </summary>
+            <returns>
+            True when at least one supported module is active;
+            otherwise, false.
+            </returns>
+        </member>
+        <member name="M:GW_Frame.PatchOperation_GWPatch.ApplyWorker(System.Xml.XmlDocument)">
+            <inheritdoc />
         </member>
         <member name="T:GW_Frame.Settings.GrimWorldMod">
             <summary>Root mod entry point that initializes GrimWorld settings and settings tabs.</summary>

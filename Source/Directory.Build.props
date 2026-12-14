@@ -8,6 +8,14 @@
         <!-- Build consistency. -->
         <Deterministic>true</Deterministic>
 
+        <!-- Keep assembly versions independent of Git revisions. -->
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+        <!-- Keep embedded debugging information independent of
+             Git revisions and source file tracking status. -->
+        <EnableSourceLink>false</EnableSourceLink>
+        <EmbedUntrackedSources>false</EmbedUntrackedSources>
+
         <!-- Generate XML documentation for public APIs. -->
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <NoWarn>$(NoWarn);1591</NoWarn>
