@@ -509,29 +509,12 @@ namespace GW4KArmor.UI
 
         private bool NeedsBodyType()
         {
-            var apparel = target as Apparel;
-            var flag = apparel == null;
-            bool result;
-            if (flag)
-            {
-                result = false;
-            }
-            else
-            {
-                var flag2 = apparel.def.apparel.LastLayer == ApparelLayerDefOf.Overhead ||
-                            apparel.def.apparel.LastLayer == ApparelLayerDefOf.EyeCover ||
-                            apparel.RenderAsPack() ||
-                            apparel.WornGraphicPath == BaseContent.PlaceholderImagePath ||
-                            apparel.WornGraphicPath == BaseContent.PlaceholderGearImagePath;
-                result = !flag2;
-            }
-
-            return result;
+            return ApparelTextureUtility.NeedsBodyType(target);
         }
 
         private bool NeedsRotation()
         {
-            return target is Apparel;
+            return ApparelTextureUtility.NeedsRotation(target);
         }
 
         private void DrawPreview(Rect rect)

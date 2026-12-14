@@ -53,17 +53,7 @@ namespace GW4KArmor.Data
 
         private static bool NeedsBodyType(Thing target)
         {
-            if (!(target is Apparel apparel))
-            {
-                return false;
-            }
-
-            var flag2 = apparel.def.apparel.LastLayer == ApparelLayerDefOf.Overhead ||
-                        apparel.def.apparel.LastLayer == ApparelLayerDefOf.EyeCover ||
-                        (apparel.RenderAsPack()) ||
-                        apparel.WornGraphicPath == BaseContent.PlaceholderImagePath ||
-                        apparel.WornGraphicPath == BaseContent.PlaceholderGearImagePath;
-            return !flag2;
+            return ApparelTextureUtility.NeedsBodyType(target);
         }
 
         public static T GetGraphic<T>(string texPath, Vector2 drawSize, Color? a, Color? b, Color? c, GraphicData gd,
