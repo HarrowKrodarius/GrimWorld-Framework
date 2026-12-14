@@ -5,6 +5,7 @@ using Verse;
 
 namespace GrimworldItemLimit
 {
+    /// <summary>Applies crafting-limit Harmony patches when the mod initializes.</summary>
     [StaticConstructorOnStartup]
     public static class ApplyHarmonyPatches
     {

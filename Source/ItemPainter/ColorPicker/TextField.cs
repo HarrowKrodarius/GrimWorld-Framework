@@ -5,6 +5,7 @@ using Verse;
 
 namespace ColorPicker
 {
+	/// <summary>Draws a typed text field and forwards parsed value changes.</summary>
 	public class TextField<T>
 	{
 		private T _value;

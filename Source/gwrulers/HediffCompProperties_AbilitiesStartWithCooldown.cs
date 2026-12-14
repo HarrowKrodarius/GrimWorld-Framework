@@ -7,6 +7,7 @@ using Verse;
 
 namespace gwrulers
 {
+    /// <summary>Defines a hediff that starts all pawn abilities with random configured cooldowns.</summary>
     public class HediffCompProperties_AbilitiesStartWithCooldown : HediffCompProperties
     {
         public HediffCompProperties_AbilitiesStartWithCooldown()

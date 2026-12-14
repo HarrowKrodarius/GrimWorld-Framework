@@ -3,6 +3,7 @@ using Verse;
 
 namespace GW_Frame
 {
+    /// <summary>Defines extra research study prerequisites and their associated completion actions.</summary>
     public class DefModExtension_ExtraPrerequisiteActions : DefModExtension, IExposable
     {
         public ThingDef StudyLocation;

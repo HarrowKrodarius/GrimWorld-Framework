@@ -4,6 +4,7 @@ using GWSettings = GW_Frame.Settings;
 
 namespace Chamber
 {
+    /// <summary>Performs chamber mod startup initialization.</summary>
     [StaticConstructorOnStartup]
     public static class ChamberStartup
     {

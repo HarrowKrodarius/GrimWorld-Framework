@@ -6,6 +6,7 @@ using Verse;
 
 namespace ExplosiveJump;
 
+/// <summary>Jump verb that targets a landing location and triggers explosive landing effects.</summary>
 public class Verb_JumpExplosive : Verb
 {
     private float cachedEffectiveRange = -1f;

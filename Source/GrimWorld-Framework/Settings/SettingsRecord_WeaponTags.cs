@@ -10,6 +10,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Stores configured weapon tags and associated settings.</summary>
     public class SettingsRecord_WeaponTags : SettingsRecord
     {
         private Dictionary<string, bool> shieldTagsDict;

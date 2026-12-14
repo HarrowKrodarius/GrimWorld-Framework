@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Updates hediff aura effects supplied by worn apparel on a map.</summary>
 public class MapComponent_WornApparelHediffAura : MapComponent
 {
 	private const int ScanIntervalTicks = 60;

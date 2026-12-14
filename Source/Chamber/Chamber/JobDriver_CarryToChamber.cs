@@ -9,6 +9,7 @@ using Verse.AI;
 
 namespace Chamber
 {
+	/// <summary>Carries an occupant to a chamber and initiates the chamber hold job.</summary>
 	public class JobDriver_CarryToChamber : JobDriver
 	{
 		private const TargetIndex TakeeInd = TargetIndex.A;

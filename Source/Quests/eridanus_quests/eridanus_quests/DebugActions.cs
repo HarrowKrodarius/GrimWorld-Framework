@@ -7,6 +7,7 @@ using System.Linq;
 
 namespace eridanus_quests
 {
+    /// <summary>Exposes development-menu actions for faction and lending quest debugging.</summary>
     public class DebugActions
     {
         [DebugAction("Grimworld Framework", "Set player parent faction", allowedGameStates = AllowedGameStates.PlayingOnMap, displayPriority = 5)]

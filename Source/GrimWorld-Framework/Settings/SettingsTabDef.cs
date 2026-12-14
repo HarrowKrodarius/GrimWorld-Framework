@@ -7,6 +7,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Defines a tab displayed by the GrimWorld mod settings window.</summary>
     public class SettingsTabDef : Def
     {
         public Type settingsTabClass;

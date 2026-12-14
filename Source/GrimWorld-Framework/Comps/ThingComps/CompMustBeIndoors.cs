@@ -2,6 +2,7 @@ using Verse;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>Defines whether a thing is required to remain indoors and the associated alert.</summary>
 	public class CompProperties_MustBeIndoors : CompProperties
 	{
 		public bool alertIfOutdoors = true;
@@ -12,6 +13,7 @@ namespace GW_Frame.Comps.ThingComps
 		}
 	}
 	
+	/// <summary>Provides indoor-location enforcement and alert support for dependent thing comps.</summary>
 	public class CompMustBeIndoors: ThingComp
 	{
 		protected CompProperties_MustBeIndoors Props => (CompProperties_MustBeIndoors) props;

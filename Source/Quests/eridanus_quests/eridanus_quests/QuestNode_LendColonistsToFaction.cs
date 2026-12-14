@@ -6,6 +6,7 @@ using Verse;
 
 namespace eridanus_quests
 {
+	/// <summary>Quest-script node that lends player colonists to a target faction.</summary>
 	public class QuestNode_LendAstartesToFaction : QuestNode
 	{
 		[NoTranslate]

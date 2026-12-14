@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW_Frame
 {
+    /// <summary>Defines equipment restrictions and allowed equipment categories for a pawn.</summary>
     public class EquipRestrictExtension : DefModExtension
     {
         // Any variation of these can be attached to an item

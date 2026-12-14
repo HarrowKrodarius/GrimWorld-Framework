@@ -8,6 +8,7 @@ using Verse;
 
 namespace gwrulers
 {
+    /// <summary>Defines parameters for the Emperor Last of the Dynasty ability.</summary>
     public class CompProperties_AbilityEmperorLOTD : CompProperties_AbilityEffect
     {
         public CompProperties_AbilityEmperorLOTD()

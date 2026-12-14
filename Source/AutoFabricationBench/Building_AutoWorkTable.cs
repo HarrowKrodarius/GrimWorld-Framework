@@ -11,6 +11,7 @@ using Verse.Sound;
 
 namespace AutoFabricationBench
 {
+    /// <summary>Work table that periodically fabricates configured recipes without ordinary pawn work.</summary>
     public class Building_AutoWorkTable : Building_WorkTableAutonomous
     {
         public Building_AutoWorkTable()

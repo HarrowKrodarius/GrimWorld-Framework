@@ -3,6 +3,7 @@ using Verse;
 
 namespace GWParryShield;
 
+/// <summary>Marks an equipped weapon or apparel thing as capable of triggering parry effects.</summary>
 public class GW_CompParryable : ThingComp
 {
     public float parryChance;
@@ -49,6 +50,7 @@ public class GW_CompParryable : ThingComp
     }
 }
 
+/// <summary>Defines whether a thing is eligible for GrimWorld parry behavior.</summary>
 public class CompProperties_GW_Parryable : CompProperties
 {
     public HediffDef parryHediff;

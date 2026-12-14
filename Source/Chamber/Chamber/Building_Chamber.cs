@@ -10,6 +10,7 @@ using Verse.Sound;
 
 namespace Chamber
 {
+    /// <summary>Cryptosleep-chamber building that manages indoctrination occupants and travel jobs.</summary>
     [StaticConstructorOnStartup]
     public class Building_Chamber : Building_CryptosleepCasket, IThingHolderWithDrawnPawn
     {

@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Provides settings controls for individual GrimWorld Harmony patches.</summary>
     public class SettingsTabRecord_Patches : SettingsTabRecord
     {
         private static SettingsRecord_Patches settingsRecord;

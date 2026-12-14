@@ -3,6 +3,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Draws a single-sprite apparel graphic using three configurable mask colors.</summary>
     public class Graphic_TriColorMask_Single : Graphic_Single
     {
         public override void Init(GraphicRequest req)

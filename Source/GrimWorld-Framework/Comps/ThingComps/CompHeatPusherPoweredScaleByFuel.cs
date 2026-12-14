@@ -3,6 +3,7 @@ using Verse;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>Pushes heat with output scaled by the parent refuelable's remaining fuel.</summary>
 	public class CompHeatPusherPoweredScaleByFuel: CompHeatPusherPowered
 	{
 		private float Scaling => FuelComp.FuelPercentOfMax;

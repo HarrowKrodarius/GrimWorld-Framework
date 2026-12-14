@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Definition that stores reusable apparel paint palettes.</summary>
     [UsedImplicitly(ImplicitUseKindFlags.Default, ImplicitUseTargetFlags.WithMembers)]
     public class PaletteDef : Def
     {

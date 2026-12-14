@@ -7,6 +7,7 @@ using Verse;
 
 namespace GW4KArmor;
 
+/// <summary>Root mod entry point that initializes the GrimWorld apparel painting system.</summary>
 [StaticConstructorOnStartup]
 public class Core : Mod
 {

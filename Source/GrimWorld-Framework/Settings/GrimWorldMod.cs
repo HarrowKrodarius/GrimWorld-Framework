@@ -8,6 +8,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Root mod entry point that initializes GrimWorld settings and settings tabs.</summary>
     public class GrimWorldMod : Mod
     {
         private Settings settings;

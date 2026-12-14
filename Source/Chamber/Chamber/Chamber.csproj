@@ -6,6 +6,8 @@
         <RootNamespace>Chamber</RootNamespace>
         <AssemblyName>Chamber</AssemblyName>
         <LangVersion>latest</LangVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 
         <OutputPath>../../../1.7/Assemblies/</OutputPath>

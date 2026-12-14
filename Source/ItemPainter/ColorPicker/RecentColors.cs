@@ -6,6 +6,7 @@ using Verse;
 
 namespace ColorPicker
 {
+    /// <summary>Maintains an ordered in-memory collection of recently selected colors.</summary>
     public class RecentColors
     {
         private const int Max = 20;

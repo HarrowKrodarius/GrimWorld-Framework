@@ -4,6 +4,7 @@ namespace GW_Frame.Settings
 {
     // Placeholder record required by the tab def system.
     // Module-specific settings are registered separately via SettingsTabRecord_Main.RegisterSection.
+    /// <summary>Stores main-category GrimWorld settings values.</summary>
     public class SettingsRecord_Main : SettingsRecord
     {
         public override void CastChanges() { }

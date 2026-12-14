@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW_Frame
 {
+    /// <summary>Defines custom power-armor, torso, tier, set, and bypass requirements for apparel.</summary>
     public class ApparelRestrictExtension : DefModExtension
     {
         public bool requiresPowerArmorTorso = true;

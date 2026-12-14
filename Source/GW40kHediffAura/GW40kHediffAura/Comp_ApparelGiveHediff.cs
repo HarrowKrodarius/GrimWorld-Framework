@@ -3,8 +3,12 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>
+/// Applies a configured hediff when the owning pawn equips the apparel and removes it when unequipped.
+/// </summary>
 public class Comp_ApparelGiveHediff : ThingComp
 {
+	/// <summary>Gets the thing-comp configuration for the hediff granted by this apparel.</summary>
 	public CompProperties_ApparelGiveHediff Props => (CompProperties_ApparelGiveHediff)(object)base.props;
 
 	public override void PostExposeData()
@@ -20,6 +24,7 @@ public class Comp_ApparelGiveHediff : ThingComp
 			return;
 		}
 
+		// Deferred registration avoids interacting with a pawn before its health state is ready.
 		PendingEquipHediffApplications.Register(pawn, Props.hediffDef);
 	}
 
@@ -117,6 +122,7 @@ internal readonly struct PendingApplication
 	}
 }
 
+/// <summary>Processes delayed hediff applications caused by pawn equipment changes once every sixty ticks.</summary>
 public class GameComponent_EquipHediffApplicationQueue : GameComponent
 {
 	public GameComponent_EquipHediffApplicationQueue(Game game)

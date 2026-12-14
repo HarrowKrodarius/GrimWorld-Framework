@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW4KArmor
 {
+    /// <summary>Persists and provides access to custom palettes across a RimWorld game.</summary>
     public class PaletteStorage : GameComponent
     {
         private List<Palette> _backField;

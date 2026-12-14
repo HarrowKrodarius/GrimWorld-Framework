@@ -4,6 +4,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Stores enabled or disabled state for GrimWorld patch groups.</summary>
     public class SettingsRecord_Patches : SettingsRecord
     {
         public static readonly string[] GW_KEYS =

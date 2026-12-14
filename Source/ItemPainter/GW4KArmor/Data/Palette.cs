@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW4KArmor.Data
 {
+    /// <summary>Represents one saveable three-color apparel palette.</summary>
     public class Palette : IExposable
     {
         private static Color dummy;

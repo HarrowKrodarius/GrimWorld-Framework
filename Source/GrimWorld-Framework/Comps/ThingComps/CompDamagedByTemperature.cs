@@ -3,6 +3,7 @@ using Verse;
 
 namespace GW_Frame.Comps.ThingComps
 {
+	/// <summary>Defines temperature thresholds and damage behavior for a thing.</summary>
 	public class CompProperties_DamagedByTemperature : CompProperties
 	{
 		public SimpleCurve overHeatCurve;
@@ -17,6 +18,7 @@ namespace GW_Frame.Comps.ThingComps
 	}
 	
 	
+	/// <summary>Damages the parent thing when environmental temperature exceeds configured limits.</summary>
 	public class CompDamagedByTemperature: ThingComp
 	{
 		protected CompProperties_DamagedByTemperature Props => (CompProperties_DamagedByTemperature) props;

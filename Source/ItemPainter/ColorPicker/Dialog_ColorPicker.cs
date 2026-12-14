@@ -7,6 +7,7 @@ using Object = UnityEngine.Object;
 
 namespace ColorPicker
 {
+    /// <summary>Dialog window that lets the player select a color interactively.</summary>
     [Obsolete]
     public class Dialog_ColorPicker : Window
     {

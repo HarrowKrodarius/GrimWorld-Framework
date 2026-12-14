@@ -1,0 +1,391 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GW4KArmor</name>
+    </assembly>
+    <members>
+        <member name="T:GW4KArmor.Command_ActionWithPaintOptions">
+            <summary>Command that combines an action with tri-color paint options for a pawn or apparel item.</summary>
+        </member>
+        <member name="T:GW4KArmor.CompProperties_TriColorMask">
+            <summary>
+            Defines the tri-color mask palette, textures, and default paint settings for a thing.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.CompProperties_TriColorMask.palettePresets">
+            <summary>Gets or sets the palette definition containing named preset palettes.</summary>
+        </member>
+        <member name="F:GW4KArmor.CompProperties_TriColorMask.defaultPalette">
+            <summary>Gets or sets the fallback palette used when an item is spawned.</summary>
+        </member>
+        <member name="P:GW4KArmor.CompProperties_TriColorMask.Masks">
+            <summary>
+            Gets the lazily initialized mask texture storage derived from the parent thing's texture path.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.CompProperties_TriColorMask.Def">
+            <summary>Gets or sets the parent thing definition while RimWorld resolves references.</summary>
+        </member>
+        <member name="P:GW4KArmor.CompProperties_TriColorMask.TexPath">
+            <summary>
+            Gets the apparel worn texture or graphic texture used to locate tri-color masks.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.CompProperties_TriColorMask.#ctor">
+            <summary>
+            Initializes this configuration and binds it to <see cref="T:GW4KArmor.Comp_TriColorMask"/>.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.CompProperties_TriColorMask.ConfigErrors(Verse.ThingDef)">
+            <inheritdoc/>
+        </member>
+        <member name="T:GW4KArmor.Comp_TriColorMask">
+            <summary>
+            Stores the mask selection and tri-color paint values for a paintable apparel thing.
+            </summary>
+        </member>
+        <member name="F:GW4KArmor.Comp_TriColorMask.MaskIndex">
+            <summary>Gets or sets the currently selected mask texture index.</summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.Props">
+            <summary>Gets the thing-comp configuration that defines the available masks and default palette.</summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.Masks">
+            <summary>Gets the mask texture storage associated with this thing.</summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.Def">
+            <summary>Gets the definition of the parent thing.</summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.ColorOne">
+            <summary>
+            Gets or sets the primary color. Assigning a value also updates an attached
+            <see cref="T:Verse.CompColorable"/> component when one is present.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.ColorTwo">
+            <summary>Gets or sets the secondary paint color.</summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.ColorThree">
+            <summary>Gets or sets the tertiary paint color.</summary>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.Copy">
+            <summary>
+            Copies the three paint colors into a new array.
+            </summary>
+            <returns>An array containing primary, secondary, and tertiary colors.</returns>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.Paste(UnityEngine.Color[])">
+            <summary>
+            Applies three paint colors in primary, secondary, tertiary order.
+            </summary>
+            <param name="colors">The color array to apply. It must contain at least three entries.</param>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.MarkDirty">
+            <summary>
+            Notifies the parent thing that its rendered color has changed.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.PostSpawnSetup(System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.Notify_Equipped(Verse.Pawn)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.PostExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.PaintGizmo">
+            <summary>
+            Gets the single-apparel painting gizmo, creating and caching it on first use.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.Comp_TriColorMask.PaintGizmoMulti">
+            <summary>
+            Gets the equipped-apparel painting gizmo, creating and caching it on first use.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.Comp_TriColorMask.CompGetGizmosExtra">
+            <inheritdoc/>
+        </member>
+        <member name="T:GW4KArmor.Core">
+            <summary>Root mod entry point that initializes the GrimWorld apparel painting system.</summary>
+        </member>
+        <member name="T:GW4KArmor.Data.ApparelPaintState">
+            <summary>Captures original and preview paint state for one apparel item.</summary>
+        </member>
+        <member name="T:GW4KArmor.Data.MaskTextureStorage">
+            <summary>Loads, caches, and disposes tri-mask textures for a paintable graphic path.</summary>
+        </member>
+        <member name="T:GW4KArmor.Data.Palette">
+            <summary>Represents one saveable three-color apparel palette.</summary>
+        </member>
+        <member name="T:GW4KArmor.Data.TextureID">
+            <summary>Identifies one body-type, mask-index, and rotation combination for a tri-mask texture.</summary>
+        </member>
+        <member name="T:GW4KArmor.DefaultPaletteExtension">
+            <summary>Provides a default tri-color palette for pawn kinds or apparel definitions.</summary>
+        </member>
+        <member name="T:GW4KArmor.Gizmo_PaintableMulti">
+            <summary>Gizmo that opens the multi-apparel painting workflow for a pawn.</summary>
+        </member>
+        <member name="T:GW4KArmor.Gizmo_Paintable">
+            <summary>Gizmo that opens paint controls for one paintable apparel item.</summary>
+        </member>
+        <member name="T:GW4KArmor.Graphic_TriColorMask">
+            <summary>Draws directional apparel graphics using three configurable mask colors.</summary>
+        </member>
+        <member name="T:GW4KArmor.Graphic_TriColorMask_Single">
+            <summary>Draws a single-sprite apparel graphic using three configurable mask colors.</summary>
+        </member>
+        <member name="T:GW4KArmor.PaletteDef">
+            <summary>Definition that stores reusable apparel paint palettes.</summary>
+        </member>
+        <member name="T:GW4KArmor.PaletteStorage">
+            <summary>Persists and provides access to custom palettes across a RimWorld game.</summary>
+        </member>
+        <member name="T:GW4KArmor.UI.Window_ItemPainter">
+            <summary>Window for painting colors on one selected paintable apparel item.</summary>
+        </member>
+        <member name="T:GW4KArmor.UI.Window_MultiApparelPainter">
+            <summary>
+            Window for painting colors and selecting patterns across
+            multiple equipped apparel items.
+            </summary>
+            <remarks>
+            Customization changes are stored independently for each apparel
+            item and rendered through a temporary pawn preview.
+            Actual apparel properties are only modified when Save All is used.
+            </remarks>
+        </member>
+        <member name="P:GW4KArmor.UI.Window_MultiApparelPainter.InitialSize">
+            <summary>
+            Gets the initial window size used when RimWorld creates this dialog.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.UI.Window_MultiApparelPainter.SelectedState">
+            <summary>
+            Gets the selected apparel state, or null when the General tab is active.
+            </summary>
+        </member>
+        <member name="P:GW4KArmor.UI.Window_MultiApparelPainter.ActiveColors">
+            <summary>
+            Gets the pending colors associated with the currently selected tab.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.OpenWindowFor(Verse.Pawn)">
+            <summary>
+            Opens the multi-apparel painter for a living player-owned pawn
+            that has paintable worn apparel.
+            </summary>
+            <param name="pawn">
+            The pawn whose paintable apparel will be edited.
+            </param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.#ctor(Verse.Pawn,System.Collections.Generic.List{GW4KArmor.Data.ApparelPaintState})">
+            <summary>
+            Initializes the editing session, pawn preview and color picker.
+            </summary>
+            <param name="pawn">The pawn being customized.</param>
+            <param name="states">
+            The independent customization states of its paintable apparel.
+            </param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.ValidatePawn">
+            <summary>
+            Determines whether the pawn and its tracked apparel
+            remain valid for customization.
+            </summary>
+            <returns>
+            True when the pawn is living, player-owned and still wearing
+            every apparel item included in the editing session.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DoWindowContents(UnityEngine.Rect)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawTitle(UnityEngine.Rect,System.String)">
+            <summary>
+            Draws a section heading and divider.
+            </summary>
+            <param name="rect">The available heading rectangle.</param>
+            <param name="title">The heading text.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawTabs(UnityEngine.Rect)">
+            <summary>
+            Draws the General tab and dynamically generated apparel tabs.
+            </summary>
+            <param name="rect">The available tab bar rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.SelectTab(System.Int32)">
+            <summary>
+            Selects the General tab or an individual apparel tab.
+            </summary>
+            <param name="index">The index of the requested tab.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.SyncGeneralColors">
+            <summary>
+            Synchronizes the General tab with the first apparel's pending colors.
+            </summary>
+            <remarks>
+            Individual apparel may have different colors. Synchronizing the
+            General display does not overwrite those differences.
+            </remarks>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawPawnPreview(UnityEngine.Rect)">
+            <summary>
+            Draws the complete pawn preview, rotation controls and save buttons.
+            </summary>
+            <param name="rect">The available central preview rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawRotationArrow(UnityEngine.Rect,System.String,System.Action)">
+            <summary>
+            Draws a rotation arrow using the visual style of the
+            original individual apparel painter.
+            </summary>
+            <param name="rect">The available arrow rectangle.</param>
+            <param name="symbol">The displayed directional arrow.</param>
+            <param name="onClick">The rotation action to execute.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.SelectColor(System.Int32)">
+            <summary>
+            Selects one of the three editable color channels.
+            </summary>
+            <param name="index">The zero-based color channel index.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.RefreshColorTabs">
+            <summary>
+            Updates color tab labels and their displayed color indicators.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.OnColorChanged(UnityEngine.Color)">
+            <summary>
+            Handles user-initiated changes to the selected color channel.
+            </summary>
+            <param name="color">The newly selected color.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.HasMixedColors">
+            <summary>
+            Determines whether apparel preview colors differ from
+            the currently displayed General colors.
+            </summary>
+            <returns>
+            True when at least one apparel item has different pending colors.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawColorPanel(UnityEngine.Rect)">
+            <summary>
+            Draws the three-color picker, custom palette saving controls
+            and palette selection panel.
+            </summary>
+            <param name="rect">The available right sidebar rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawGeneralControls(UnityEngine.Rect)">
+            <summary>
+            Draws controls for applying a uniform three-color scheme
+            to every paintable apparel item.
+            </summary>
+            <param name="rect">The available controls rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.PresetsFor(GW4KArmor.Data.ApparelPaintState)">
+            <summary>
+            Gets the predefined palettes available for an apparel item.
+            </summary>
+            <param name="state">The apparel customization state.</param>
+            <returns>The item's predefined palettes, if available.</returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.GetPresetPalettes">
+            <summary>
+            Gets the predefined palettes available for the selected tab.
+            </summary>
+            <returns>
+            Individual apparel presets or a combined list of unique
+            preset names when the General tab is selected.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawPaletteSelection(UnityEngine.Rect)">
+            <summary>
+            Draws the scrollable predefined and custom palette lists.
+            </summary>
+            <param name="rect">The available palette panel rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawPaletteRow(UnityEngine.Rect,GW4KArmor.Data.Palette,System.Int32,System.Boolean)">
+            <summary>
+            Draws a selectable palette row with its name and three color swatches.
+            </summary>
+            <param name="rect">The available palette row rectangle.</param>
+            <param name="palette">The palette being displayed.</param>
+            <param name="index">The row index used for alternating highlights.</param>
+            <param name="custom">Whether the palette is user-created.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.ApplyPalette(GW4KArmor.Data.Palette,System.Boolean)">
+            <summary>
+            Applies a predefined or custom palette to the pending
+            customization state of the selected tab.
+            </summary>
+            <param name="palette">The selected palette.</param>
+            <param name="custom">Whether the palette is user-created.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.TrySavePalette">
+            <summary>
+            Saves the currently displayed three-color scheme as a custom palette.
+            </summary>
+            <remarks>
+            Custom palettes share storage with the original item painter.
+            Saving a palette does not commit pending apparel changes.
+            An existing custom palette with the same name is overwritten.
+            </remarks>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.NeedsBodyType(RimWorld.Apparel)">
+            <summary>
+            Determines whether an apparel texture requires a body type suffix.
+            </summary>
+            <param name="apparel">The apparel being evaluated.</param>
+            <returns>
+            True when its worn graphic depends on the pawn's body type.
+            </returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.GetPatternMainTexture(GW4KArmor.Data.ApparelPaintState)">
+            <summary>
+            Gets the main texture used for an apparel pattern thumbnail.
+            </summary>
+            <param name="state">The apparel customization state.</param>
+            <returns>The south-facing apparel texture, if available.</returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.GetPatternMaterial(GW4KArmor.Data.ApparelPaintState,System.Int32)">
+            <summary>
+            Gets or allocates a reusable material for a pattern thumbnail.
+            </summary>
+            <param name="state">The apparel customization state.</param>
+            <param name="index">The actual mask index.</param>
+            <returns>A material used to render the pattern thumbnail.</returns>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawPatternPanel(UnityEngine.Rect)">
+            <summary>
+            Draws available mask patterns for the selected apparel item.
+            </summary>
+            <param name="rect">The available left sidebar rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.DrawMainButtons(UnityEngine.Rect)">
+            <summary>
+            Draws the controls for committing or reverting all
+            pending apparel customizations.
+            </summary>
+            <param name="rect">The available button rectangle.</param>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.SaveAll">
+            <summary>
+            Commits all pending colors and mask patterns to their
+            corresponding equipped apparel items.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.RevertAll">
+            <summary>
+            Discards all pending apparel customization changes and
+            restores each item's last-saved colors and mask pattern.
+            </summary>
+        </member>
+        <member name="M:GW4KArmor.UI.Window_MultiApparelPainter.PostClose">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

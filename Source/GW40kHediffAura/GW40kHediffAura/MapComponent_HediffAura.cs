@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW40kHediffAura;
 
+/// <summary>Runs general GrimWorld hediff aura processing for a map.</summary>
 public class MapComponent_HediffAura : MapComponent
 {
 	private const int ScanIntervalTicks = 60;

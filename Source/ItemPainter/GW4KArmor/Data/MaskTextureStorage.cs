@@ -7,6 +7,7 @@ using Object = UnityEngine.Object;
 
 namespace GW4KArmor.Data
 {
+    /// <summary>Loads, caches, and disposes tri-mask textures for a paintable graphic path.</summary>
     public class MaskTextureStorage : IDisposable
     {
         private static readonly Dictionary<string, MaskTextureStorage> _cache = new Dictionary<string, MaskTextureStorage>();

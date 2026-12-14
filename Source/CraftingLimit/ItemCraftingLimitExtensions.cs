@@ -3,6 +3,7 @@ using Verse;
 
 namespace GrimworldItemLimit
 {
+    /// <summary>Provides recipe and finished-product helpers for crafted-item limits.</summary>
     public static class ItemCraftingLimitExtensions
     {
         

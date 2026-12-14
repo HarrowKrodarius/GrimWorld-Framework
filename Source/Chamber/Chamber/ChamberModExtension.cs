@@ -7,6 +7,7 @@ using RimWorld;
 using Verse;
 namespace Chamber
 {
+    /// <summary>Defines chamber-specific job, pawn, and indoctrination settings.</summary>
     public class ChamberModExtension : DefModExtension
     {
         public GraphicData chamberTopGraphic;

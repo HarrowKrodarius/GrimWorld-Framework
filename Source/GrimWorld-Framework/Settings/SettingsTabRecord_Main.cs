@@ -5,6 +5,7 @@ using Verse;
 
 namespace GW_Frame.Settings
 {
+    /// <summary>Provides the main GrimWorld settings tab.</summary>
     public class SettingsTabRecord_Main : SettingsTabRecord
     {
         private static readonly List<(string label, Action<Listing_Standard> drawer)> sections

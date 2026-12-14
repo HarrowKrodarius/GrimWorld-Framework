@@ -3,6 +3,7 @@ using Verse;
 
 namespace Chamber.Settings
 {
+    /// <summary>Stores and applies chamber-specific mod settings.</summary>
     public class SettingsRecord_Chamber : SettingsRecord
     {
         public static float brainDamageChance;
