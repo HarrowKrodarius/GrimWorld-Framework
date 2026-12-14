@@ -2,22 +2,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
         <AssemblyName>GrimWorld_Framework</AssemblyName>
         <RootNamespace>GW_Frame</RootNamespace>
-        <LangVersion>latest</LangVersion>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <NoWarn>$(NoWarn);1591</NoWarn>
 
         <OutputPath>../../1.7/Assemblies/</OutputPath>
-        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 
-        <DebugType>embedded</DebugType>
 
-        <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildProjectDirectory)/../../../..</RimWorldPath>
 
-        <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldPath)/../../workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HarmonyPath>
     </PropertyGroup>
 
     <ItemGroup>
@@ -41,10 +32,7 @@
             <Private>false</Private>
         </Reference>
 
-        <Reference Include="GrimworldItemLimit">
-            <HintPath>../../1.7/Assemblies/GrimworldItemLimit.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
+        <ProjectReference Include="../CraftingLimit/GrimworldItemLimit.csproj" />
     </ItemGroup>
 
     <ItemGroup>

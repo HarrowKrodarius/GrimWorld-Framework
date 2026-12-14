@@ -1,0 +1,34 @@
+<Project>
+
+    <!-- Shared configuration for GrimWorld Framework source projects. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+
+        <!-- Build consistency. -->
+        <Deterministic>true</Deterministic>
+
+        <!-- Generate XML documentation for public APIs. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+
+        <!-- Preserve the explicit output directory of each project. -->
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+        <!-- Embed debugging information without distributing separate PDB files. -->
+        <DebugType>embedded</DebugType>
+
+        <!-- Resolve the RimWorld installation relative to this shared file. -->
+        <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildThisFileDirectory)../../..</RimWorldPath>
+
+        <!-- Resolve Harmony from the Steam Workshop installation. -->
+        <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldPath)/../../workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HarmonyPath>
+    </PropertyGroup>
+
+    <!-- Optimize release builds while retaining debugging information. -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+    </PropertyGroup>
+
+</Project>

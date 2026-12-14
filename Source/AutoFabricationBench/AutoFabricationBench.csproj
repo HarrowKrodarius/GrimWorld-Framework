@@ -2,24 +2,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
         <OutputType>Library</OutputType>
         <AssemblyName>AutoFabricationBench</AssemblyName>
         <RootNamespace>AutoFabricationBench</RootNamespace>
 
-        <LangVersion>latest</LangVersion>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <NoWarn>$(NoWarn);1591</NoWarn>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-        <Deterministic>true</Deterministic>
 
-        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
         <OutputPath>../../1.7/Assemblies/</OutputPath>
 
-        <DebugType>embedded</DebugType>
 
-        <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildProjectDirectory)/../../../..</RimWorldPath>
     </PropertyGroup>
 
     <ItemGroup>
