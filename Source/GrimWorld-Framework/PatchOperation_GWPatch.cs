@@ -5,12 +5,37 @@ using GW_Frame.Settings;
 
 namespace GW_Frame
 {
-    /// <summary>XML patch operation that conditionally applies GrimWorld framework patches.</summary>
+    /// <summary>
+    /// Conditionally applies GrimWorld XML patch operations according
+    /// to Framework settings and active GrimWorld modules.
+    /// </summary>
     public class PatchOperation_GWPatch : PatchOperation
     {
+        #region XML Configuration
+
+        /// <summary>
+        /// Identifies the configurable GrimWorld patch setting.
+        /// </summary>
         public string patchName;
+
+        /// <summary>
+        /// Patch operations executed when the configured patch
+        /// is enabled.
+        /// </summary>
         public List<PatchOperation> operations;
 
+        #endregion
+
+        #region Module Detection
+
+        /// <summary>
+        /// Determines whether any of the GrimWorld modules supported
+        /// by the existing configurable patch system are active.
+        /// </summary>
+        /// <returns>
+        /// True when at least one supported module is active;
+        /// otherwise, false.
+        /// </returns>
         private static bool AnyGWActive()
         {
             return ModsConfig.IsActive("Grimworld.Core") ||
@@ -19,13 +44,26 @@ namespace GW_Frame
                    ModsConfig.IsActive("grimworld.HighestRulers");
         }
 
+        #endregion
+
+        #region Patch Execution
+
+        /// <inheritdoc />
         protected override bool ApplyWorker(XmlDocument xml)
         {
-            SettingsRecord_Patches s = SettingsTabRecord_Patches.SettingsRecord;
-            if (s == null) return true;
+            SettingsRecord_Patches s =
+                SettingsTabRecord_Patches.SettingsRecord;
+
+            // Preserve the original behavior when patch settings
+            // are not available.
+            if (s == null)
+            {
+                return true;
+            }
 
             bool enabled = false;
 
+            // Preserve existing setting keys and module requirements.
             switch (patchName)
             {
                 case "GWCat":
@@ -33,7 +71,8 @@ namespace GW_Frame
                     break;
 
                 case "GWCore":
-                    enabled = s.Get("GWCore") && ModsConfig.IsActive("Grimworld.Core");
+                    enabled = s.Get("GWCore") &&
+                              ModsConfig.IsActive("Grimworld.Core");
                     break;
 
                 case "GWResearch":
@@ -57,7 +96,8 @@ namespace GW_Frame
                     break;
 
                 case "GWPowerArmorRestrict":
-                    enabled = s.Get("GWPowerArmorRestrict") && AnyGWActive();
+                    enabled = s.Get("GWPowerArmorRestrict") &&
+                              AnyGWActive();
                     break;
 
                 default:
@@ -65,30 +105,49 @@ namespace GW_Frame
                     break;
             }
 
-            if (!enabled) return true;
+            // Disabled patches are successful no-ops.
+            if (!enabled)
+            {
+                return true;
+            }
 
             if (!operations.NullOrEmpty())
             {
                 foreach (PatchOperation op in operations)
                 {
-                    if (op is PatchOperationFindMod findMod)
+                    // Preserve the original FindMod failure handling
+                    // for both supported mod-detection operations.
+                    if (op is PatchOperationFindMod ||
+                        op is PatchOperation_FindModByPackageId)
                     {
-                        if (!findMod.Apply(xml)) continue;
+                        if (!op.Apply(xml))
+                        {
+                            continue;
+                        }
                     }
+                    // Preserve the original permissive behavior
+                    // for direct XML modification operations.
                     else if (op is PatchOperationAdd ||
                              op is PatchOperationRemove ||
                              op is PatchOperationReplace)
                     {
                         op.Apply(xml);
                     }
+                    // Other operation types retain strict failure
+                    // propagation.
                     else
                     {
-                        if (!op.Apply(xml)) return false;
+                        if (!op.Apply(xml))
+                        {
+                            return false;
+                        }
                     }
                 }
             }
 
             return true;
         }
+
+        #endregion
     }
 }
