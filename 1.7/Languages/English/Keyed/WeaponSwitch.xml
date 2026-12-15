@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- Weapon switching availability. -->
+
+    <GW_WeaponSwitch_Unavailable>The weapon is unavailable for switching.</GW_WeaponSwitch_Unavailable>
+
+    <GW_WeaponSwitch_PrimaryRequired>The weapon must be equipped as a primary weapon.</GW_WeaponSwitch_PrimaryRequired>
+
+    <GW_WeaponSwitch_StackedWeapon>Stacked weapons cannot be switched.</GW_WeaponSwitch_StackedWeapon>
+
+    <GW_WeaponSwitch_ModeUnavailable>The requested weapon mode is unavailable.</GW_WeaponSwitch_ModeUnavailable>
+
+    <GW_WeaponSwitch_InvalidDestination>The destination weapon is not configured for weapon switching.</GW_WeaponSwitch_InvalidDestination>
+
+    <GW_WeaponSwitch_JobUnavailable>The weapon switching job is unavailable.</GW_WeaponSwitch_JobUnavailable>
+
+    <GW_WeaponSwitch_ComponentsUnsupported>The weapon does not support components.</GW_WeaponSwitch_ComponentsUnsupported>
+
+    <GW_WeaponSwitch_SpecialStateUnsupported>Special weapon state is not supported by weapon mode switching.</GW_WeaponSwitch_SpecialStateUnsupported>
+
+    <GW_WeaponSwitch_BiocodedToAnotherPawn>The weapon is biocoded to another pawn.</GW_WeaponSwitch_BiocodedToAnotherPawn>
+
+    <GW_WeaponSwitch_AlternateUnavailable>The alternate weapon instance is unavailable.</GW_WeaponSwitch_AlternateUnavailable>
+
+    <GW_WeaponSwitch_MissingComponents>The alternate weapon is missing required components.</GW_WeaponSwitch_MissingComponents>
+
+    <!-- Historical weapon cache validation. -->
+
+    <GW_WeaponSwitch_CacheOwnerUnavailable>The weapon cache owner is unavailable.</GW_WeaponSwitch_CacheOwnerUnavailable>
+
+    <GW_WeaponSwitch_CacheDefinitionMismatch>A cached weapon does not match its stored definition.</GW_WeaponSwitch_CacheDefinitionMismatch>
+
+    <GW_WeaponSwitch_CacheExternalOwner>A cached weapon is held by another owner or exists on the map.</GW_WeaponSwitch_CacheExternalOwner>
+
+    <GW_WeaponSwitch_CacheActiveDefinitionConflict>Different weapon instances use the active weapon definition.</GW_WeaponSwitch_CacheActiveDefinitionConflict>
+
+    <GW_WeaponSwitch_CacheDuplicateDefinition>Different cached weapons use the same weapon definition.</GW_WeaponSwitch_CacheDuplicateDefinition>
+
+    <GW_WeaponSwitch_CacheMissingComponent>A cached weapon is missing its weapon switching component.</GW_WeaponSwitch_CacheMissingComponent>
+
+</LanguageData>
