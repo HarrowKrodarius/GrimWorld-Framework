@@ -29,24 +29,79 @@ namespace GW_Frame
             {
                 Harmony harmony = new Harmony("Rimworld.Grimworld.Framework.main");
 
-                // 1. Patch EquipmentUtility.CanEquip
+                // 1. Register equipment definition restrictions.
+                // The two-argument overload delegates to this method.
                 MethodInfo canEquipMethod = AccessTools.Method(
                     typeof(EquipmentUtility),
-                    "CanEquip",
-                    new Type[] { typeof(Thing), typeof(Pawn) }
-                );
+                    nameof(EquipmentUtility.CanEquip),
+                    new Type[]
+                    {
+                        typeof(Thing),
+                        typeof(Pawn),
+                        typeof(string).MakeByRefType(),
+                        typeof(bool)
+                    });
 
                 if (canEquipMethod != null)
                 {
                     harmony.Patch(
                         canEquipMethod,
-                        postfix: new HarmonyMethod(typeof(HarmonyPatches), nameof(CanEquipPostfix))
-                    );
-                    Log.Message("<color=#ADD8E6>[GW_Frame]</color> Patched EquipmentUtility.CanEquip(Thing,Pawn)");
+                        postfix: new HarmonyMethod(
+                            typeof(EquipRestrictPatches),
+                            nameof(EquipRestrictPatches.CanEquipPostfix)));
+
+                    Log.Message("<color=#ADD8E6>[GW_Frame]</color> Patched EquipmentUtility.CanEquip(Thing,Pawn,out string,bool)");
                 }
                 else
                 {
-                    Log.Warning("<color=#ADD8E6>[GW_Frame]</color> EquipmentUtility.CanEquip(Thing,Pawn) not found, patch skipped.");
+                    Log.Warning("<color=#ADD8E6>[GW_Frame]</color> Four-argument EquipmentUtility.CanEquip not found, patch skipped.");
+                }
+
+                // Exclude restricted apparel from automatic selection.
+                MethodInfo apparelScoreMethod = AccessTools.Method(
+                    typeof(JobGiver_OptimizeApparel),
+                    nameof(JobGiver_OptimizeApparel.ApparelScoreGain),
+                    new Type[]
+                    {
+                        typeof(Pawn),
+                        typeof(Apparel),
+                        typeof(List<float>)
+                    });
+
+                if (apparelScoreMethod != null)
+                {
+                    harmony.Patch(
+                        apparelScoreMethod,
+                        prefix: new HarmonyMethod(
+                            typeof(EquipRestrictPatches),
+                            nameof(EquipRestrictPatches.ApparelScoreGainPrefix)));
+
+                    Log.Message("<color=#ADD8E6>[GW_Frame]</color> Patched JobGiver_OptimizeApparel.ApparelScoreGain");
+                }
+                else
+                {
+                    Log.Warning("<color=#ADD8E6>[GW_Frame]</color> ApparelScoreGain not found, patch skipped.");
+                }
+
+                // Reject invalid wear jobs before equipment is removed.
+                MethodInfo wearReservationMethod = AccessTools.Method(
+                    typeof(JobDriver_Wear),
+                    nameof(JobDriver_Wear.TryMakePreToilReservations),
+                    new Type[] { typeof(bool) });
+
+                if (wearReservationMethod != null)
+                {
+                    harmony.Patch(
+                        wearReservationMethod,
+                        prefix: new HarmonyMethod(
+                            typeof(EquipRestrictPatches),
+                            nameof(EquipRestrictPatches.WearReservationPrefix)));
+
+                    Log.Message("<color=#ADD8E6>[GW_Frame]</color> Patched JobDriver_Wear.TryMakePreToilReservations");
+                }
+                else
+                {
+                    Log.Warning("<color=#ADD8E6>[GW_Frame]</color> Wear job reservation method not found, patch skipped.");
                 }
 
                 // 2. Patch MainTabWindow_Research.DrawResearchPrerequisites
@@ -208,150 +263,25 @@ namespace GW_Frame
 
             Log.Message("<color=#ADD8E6>[GW_Frame]</color> Mod categories refreshed safely.");
         }
-        public static void CanEquipPostfix(ref bool __result, Thing thing, Pawn pawn)
+        /// <summary>
+        /// Preserves the original public equipment eligibility
+        /// postfix for compatibility with existing callers.
+        /// </summary>
+        /// <param name="__result">The original eligibility result.</param>
+        /// <param name="thing">The requested equipment.</param>
+        /// <param name="pawn">The pawn attempting to equip it.</param>
+        public static void CanEquipPostfix(
+            ref bool __result,
+            Thing thing,
+            Pawn pawn)
         {
-            EquipRestrictExtension extension = thing.def.GetModExtension<EquipRestrictExtension>();
-            if (extension != null && __result)
-            {       // Attempt to get the various limiting lists
-                List<GeneDef> requiredGenesToEquip = extension.requiredGenesToEquip;
-                List<GeneDef> requireOneOfGenesToEquip = extension.requireOneOfGenesToEquip;
-                List<GeneDef> forbiddenGenesToEquip = extension.forbiddenGenesToEquip;
-                List<XenotypeDef> requireOneOfXenotypeToEquip = extension.requireOneOfXenotypeToEquip;
-                List<XenotypeDef> forbiddenXenotypesToEquip = extension.forbiddenXenotypesToEquip;
-                List<HediffDef> requiredHediffsToEquip = extension.requiredHediffsToEquip;
-                List<HediffDef> requireOneOfHediffsToEquip = extension.requireOneOfHediffsToEquip;
-                List<HediffDef> forbiddenHediffsToEquip = extension.forbiddenHediffsToEquip;
-                // Gene Check
-                if (!pawn.genes.GenesListForReading.NullOrEmpty())
-                {
-                    Pawn_GeneTracker currentGenes = pawn.genes;
-                    if (!requiredGenesToEquip.NullOrEmpty() || !requireOneOfGenesToEquip.NullOrEmpty() || !forbiddenGenesToEquip.NullOrEmpty() ||
-                        !requireOneOfXenotypeToEquip.NullOrEmpty() || !forbiddenXenotypesToEquip.NullOrEmpty())
-                    {
-                        bool flag = true;  // all cantReason patches removed - paramater not supported in harmony and 1.6
-                        if (!requireOneOfXenotypeToEquip.NullOrEmpty() && !requireOneOfXenotypeToEquip.Contains(pawn.genes.Xenotype) && flag)
-                        {
-                            // if (requireOneOfXenotypeToEquip.Count > 1) cantReason = "GW_XenoRestrictedEquipment_AnyOne".Translate();
-                            // else cantReason = "GW_XenoRestrictedEquipment_One".Translate(requireOneOfXenotypeToEquip[0].label);
-                            flag = false;
-                        }
-                        if (!forbiddenXenotypesToEquip.NullOrEmpty() && forbiddenXenotypesToEquip.Contains(pawn.genes.Xenotype) && flag)
-                        {
-                            // cantReason = "GW_XenoRestrictedEquipment_None".Translate(pawn.genes.Xenotype.label);
-                            flag = false;
-                        }
-                        if (!forbiddenGenesToEquip.NullOrEmpty() && flag)
-                        {
-                            foreach (Gene gene in currentGenes.GenesListForReading)
-                            {
-                                if (forbiddenGenesToEquip.Contains(gene.def))
-                                {
-                                    // cantReason = "GW_GeneRestrictedEquipment_None".Translate(gene.def.label);
-                                    flag = false;
-                                    break;
-                                }
-                            }
-                        }
-                        
-                        if (!requiredGenesToEquip.NullOrEmpty() && flag)
-                        {
-                            var requiredGenesToEquipList = extension.requiredGenesToEquip?.ToList();
-                            foreach (Gene gene in currentGenes.GenesListForReading)
-                            {
-                                
-                                if (requiredGenesToEquipList.Contains(gene.def)) requiredGenesToEquipList.Remove(gene.def);
-                            }
-                            if (!requiredGenesToEquipList.NullOrEmpty())
-                            {
-                                // if (extension.requiredGenesToEquip.Count > 1) cantReason = "GW_GeneRestrictedEquipment_All".Translate();
-                                // else cantReason = "GW_GeneRestrictedEquipment_One".Translate(extension.requiredGenesToEquip[0].label);
-                                flag = false;
-                            }
-                        }
-                        if (!requireOneOfGenesToEquip.NullOrEmpty() && flag)
-                        {
-                            flag = false;
-                           // if (requireOneOfGenesToEquip.Count > 1) cantReason = "GW_GeneRestrictedEquipment_AnyOne".Translate();
-                           // else cantReason = "GW_GeneRestrictedEquipment_One".Translate(requireOneOfGenesToEquip[0].label);
-                            foreach (Gene gene in currentGenes.GenesListForReading)
-                            {
-                                if (requireOneOfGenesToEquip.Contains(gene.def)) // was requiredGenesToEquip
-                                {
-                                    flag = true;
-                                    // cantReason = null;
-                                    break;
-                                }
-                            }
-                        }
-                        __result = flag;
-                    }
-                }
-                else
-                {
-                    if (!requiredGenesToEquip.NullOrEmpty() || !requireOneOfGenesToEquip.NullOrEmpty() || !requireOneOfXenotypeToEquip.NullOrEmpty())
-                    {
-                        // cantReason = "GW_GenesNotFound".Translate();
-                        __result = false;
-                    }
-                }
+            if (!__result || thing?.def == null)
+                return;
 
-                // Hediff Check
-                HediffSet hediffSet = pawn.health.hediffSet;
-                if (__result && !hediffSet.hediffs.NullOrEmpty())
-                {
-                    if (!requiredHediffsToEquip.NullOrEmpty() || !requireOneOfHediffsToEquip.NullOrEmpty() || !forbiddenHediffsToEquip.NullOrEmpty())
-                    {
-                        bool flag = true;
-                        if (!forbiddenHediffsToEquip.NullOrEmpty())
-                        {
-                            foreach (HediffDef hediffDef in forbiddenHediffsToEquip)
-                            {
-                                if (hediffSet.HasHediff(hediffDef))
-                                {
-                                    // cantReason = "GW_HediffRestrictedEquipment_None".Translate(hediffDef.label);
-                                    flag = false;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (flag && !requireOneOfHediffsToEquip.NullOrEmpty())
-                        {
-                            flag = false;
-                            foreach (HediffDef hediffDef in requireOneOfHediffsToEquip)
-                            {
-                                if (hediffSet.HasHediff(hediffDef))
-                                {
-                                    flag = true;
-                                    break;
-                                }
-                            }
-                            if (!flag)
-                            {
-                              //  if (requireOneOfHediffsToEquip.Count > 1) cantReason = "GW_HediffRestrictedEquipment_AnyOne".Translate();
-                              //  else cantReason = "GW_HediffRestrictedEquipment_One".Translate(requireOneOfHediffsToEquip[0].label);
-                            }
-                        }
-
-                        if (flag && !requiredHediffsToEquip.NullOrEmpty())
-                        {
-                            var requiredHediffsToEquipList = extension.requiredHediffsToEquip?.ToList();
-                            foreach (Hediff hediff in hediffSet.hediffs)
-                            {
-                                if (requiredHediffsToEquipList.Contains(hediff.def)) requiredHediffsToEquipList.Remove(hediff.def);
-                            }
-                            if (!requiredHediffsToEquipList.NullOrEmpty())
-                            {
-                               // if (extension.requiredHediffsToEquip.Count > 1) cantReason = "GW_HediffRestrictedEquipment_All".Translate();
-                               // else cantReason = "GW_HediffRestrictedEquipment_One".Translate(extension.requiredHediffsToEquip[0].label);
-                                flag = false;
-                            }
-                        }
-
-                        __result = flag;
-                    }
-                }
-            }
+            __result = EquipRestrictUtility.CanEquip(
+                pawn,
+                thing.def,
+                out _);
         }
 
         public static bool DrawResearchPrerequisitesPrefix(MainTabWindow_Research __instance, Rect rect, ref float y, ResearchProjectDef project)
