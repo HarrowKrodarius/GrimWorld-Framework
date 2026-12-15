@@ -1,0 +1,160 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ShieldApparel</name>
+    </assembly>
+    <members>
+        <member name="T:ShieldApparel.DraftStateGraphicsPatch">
+             <summary>
+             Invalidates shield apparel graphics when a pawn's
+             draft state actually changes.
+             </summary>
+             <remarks>
+             Replaces the historical periodic Pawn.TickRare patch.
+            
+             Apparel addition and removal continue to use native
+             RimWorld apparel invalidation.
+             </remarks>
+        </member>
+        <member name="M:ShieldApparel.DraftStateGraphicsPatch.Prefix(RimWorld.Pawn_DraftController,System.Boolean@)">
+            <summary>
+            Captures the draft state before the native setter executes.
+            </summary>
+            <param name="__instance">The pawn's draft controller.</param>
+            <param name="__state">The previous draft state.</param>
+        </member>
+        <member name="M:ShieldApparel.DraftStateGraphicsPatch.Postfix(RimWorld.Pawn_DraftController,System.Boolean)">
+            <summary>
+            Refreshes graphics only when the draft state changed
+            and the pawn currently wears a GrimWorld shield.
+            </summary>
+            <param name="__instance">The pawn's draft controller.</param>
+            <param name="__state">The previous draft state.</param>
+        </member>
+        <member name="T:ShieldApparel.OnApparelTrackerTick">
+             <summary>
+             Preserves the historical public apparel tick patch type.
+             </summary>
+             <remarks>
+             The original implementation invalidated apparel graphics
+             during every rare tick for every pawn with an apparel tracker.
+            
+             Shield rendering is now refreshed through the native
+             draft-state transition instead.
+            
+             This type is intentionally not registered with Harmony.
+             </remarks>
+        </member>
+        <member name="M:ShieldApparel.OnApparelTrackerTick.Postfix(Verse.Pawn)">
+            <summary>
+            Retains the historical public postfix signature without
+            performing periodic apparel invalidation.
+            </summary>
+            <param name="__instance">The original pawn instance.</param>
+        </member>
+        <member name="T:ShieldApparel.ShieldNoRenderRules">
+            <summary>
+            Preserves the original public shield visibility API.
+            </summary>
+            <remarks>
+            The historical prefix is retained for compatibility but
+            is no longer registered as a Harmony patch.
+            </remarks>
+        </member>
+        <member name="M:ShieldApparel.ShieldNoRenderRules.Prefix(RimWorld.Apparel,RimWorld.BodyTypeDef,RimWorld.ApparelGraphicRecord@)">
+            <summary>
+            Evaluates the original shield visibility rule.
+            </summary>
+            <param name="apparel">The apparel being rendered.</param>
+            <param name="bodyType">The requested body type.</param>
+            <param name="rec">The resulting apparel graphic record.</param>
+            <returns>
+            False when the shield graphic should be suppressed;
+            otherwise, true.
+            </returns>
+        </member>
+        <member name="T:ShieldApparel.ShieldGraphicVisibilityPatch">
+            <summary>
+            Applies the GrimWorld shield visibility rule to native
+            RimWorld apparel graphic resolution.
+            </summary>
+        </member>
+        <member name="M:ShieldApparel.ShieldGraphicVisibilityPatch.Prefix(RimWorld.Apparel,RimWorld.ApparelGraphicRecord@,System.Boolean@)">
+             <summary>
+             Suppresses worn shield graphics for undrafted pawns.
+             </summary>
+             <remarks>
+             Both the return value and output record are explicitly
+             assigned when skipping native graphic resolution.
+            
+             When the graphic remains visible, neither output is
+             modified and the original method executes normally.
+             </remarks>
+             <param name="apparel">The apparel being rendered.</param>
+             <param name="rec">The native apparel graphic record.</param>
+             <param name="__result">The native method's return value.</param>
+             <returns>
+             False to suppress native graphic resolution;
+             otherwise, true.
+             </returns>
+        </member>
+        <member name="T:ShieldApparel.ShieldVisibilityUtility">
+            <summary>
+            Provides shared shield identification and visibility rules
+            for the shield apparel rendering system.
+            </summary>
+        </member>
+        <member name="M:ShieldApparel.ShieldVisibilityUtility.GetShieldCategory">
+            <summary>
+            Resolves the GrimWorld shield category without reporting
+            an error when the definition is unavailable.
+            </summary>
+            <returns>
+            The shield category, or null when it cannot be resolved.
+            </returns>
+        </member>
+        <member name="M:ShieldApparel.ShieldVisibilityUtility.IsShield(RimWorld.Apparel,Verse.ThingCategoryDef)">
+            <summary>
+            Determines whether apparel directly belongs to the
+            GrimWorld shield category.
+            </summary>
+            <param name="apparel">The apparel being evaluated.</param>
+            <param name="category">The resolved shield category.</param>
+            <returns>
+            True when the apparel directly belongs to the category.
+            </returns>
+        </member>
+        <member name="M:ShieldApparel.ShieldVisibilityUtility.HasWornShield(Verse.Pawn)">
+            <summary>
+            Determines whether the pawn currently wears at least
+            one GrimWorld shield.
+            </summary>
+            <param name="pawn">The pawn being evaluated.</param>
+            <returns>
+            True when a worn apparel item belongs to the shield category.
+            </returns>
+        </member>
+        <member name="M:ShieldApparel.ShieldVisibilityUtility.ShouldHideWornGraphic(RimWorld.Apparel)">
+            <summary>
+            Determines whether the worn graphic of an apparel item
+            should be suppressed.
+            </summary>
+            <param name="apparel">The apparel being rendered.</param>
+            <returns>
+            True when the apparel is a GrimWorld shield worn by
+            an undrafted pawn.
+            </returns>
+        </member>
+        <member name="T:ShieldApparel.Start">
+            <summary>
+            Initializes the Harmony patches used by the GrimWorld
+            shield apparel rendering system.
+            </summary>
+        </member>
+        <member name="F:ShieldApparel.Start.HarmonyId">
+            <summary>
+            Identifies the Harmony patches owned by this assembly.
+            </summary>
+        </member>
+    </members>
+</doc>
