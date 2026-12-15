@@ -17,8 +17,7 @@
       "GrimworldItemLimit/1.0.0": {
         "runtime": {
           "GrimworldItemLimit.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "0.0.0.0"
           }
         }
       },
@@ -28,8 +27,7 @@
         },
         "runtime": {
           "GrimWorld_Framework.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "0.0.0.0"
           }
         }
       }

@@ -5,22 +5,306 @@
     </assembly>
     <members>
         <member name="T:Chamber.Building_Chamber">
-            <summary>Cryptosleep-chamber building that manages indoctrination occupants and travel jobs.</summary>
+            <summary>
+            Provides a single-occupant chamber for removing unwavering
+            loyalty and prisoner resistance through indoctrination.
+            </summary>
+        </member>
+        <member name="F:Chamber.Building_Chamber.ticksToFinish">
+            <summary>
+            Remaining treatment ticks, or -1 when no treatment is active.
+            </summary>
+        </member>
+        <member name="F:Chamber.Building_Chamber.conversionReady">
+            <summary>
+            Indicates whether the current occupant's treatment completed.
+            </summary>
+        </member>
+        <member name="P:Chamber.Building_Chamber.Occupant">
+            <summary>
+            Gets the pawn currently contained within the chamber.
+            </summary>
+        </member>
+        <member name="P:Chamber.Building_Chamber.TreatmentInProgress">
+            <summary>
+            Indicates whether releasing the current occupant would
+            interrupt an unfinished treatment.
+            </summary>
+        </member>
+        <member name="P:Chamber.Building_Chamber.ChamberExtension">
+            <summary>
+            Gets the extension containing chamber-specific configuration.
+            </summary>
+        </member>
+        <member name="P:Chamber.Building_Chamber.HeldPawnDrawPos_Y">
+            <inheritdoc/>
+        </member>
+        <member name="P:Chamber.Building_Chamber.HeldPawnBodyAngle">
+            <inheritdoc/>
+        </member>
+        <member name="P:Chamber.Building_Chamber.HeldPawnPosture">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.IsEligibleForTreatment(Verse.Pawn)">
+            <summary>
+            Determines whether a pawn is eligible for indoctrination.
+            </summary>
+            <param name="pawn">The prospective occupant.</param>
+            <returns>
+            True when the pawn is a living, eligible, non-recruitable
+            prisoner of the player colony.
+            </returns>
+        </member>
+        <member name="M:Chamber.Building_Chamber.Accepts(Verse.Thing)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.TryAcceptThing(Verse.Thing,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.SpawnSetup(Verse.Map,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.BeginTreatment(Verse.Pawn)">
+            <summary>
+            Calculates and initializes treatment for an admitted pawn.
+            </summary>
+            <param name="pawn">The successfully admitted occupant.</param>
+        </member>
+        <member name="M:Chamber.Building_Chamber.Tick">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.CompleteTreatment(Verse.Pawn)">
+            <summary>
+            Completes the current treatment and applies its effects once.
+            </summary>
+            <param name="pawn">The current chamber occupant.</param>
+        </member>
+        <member name="M:Chamber.Building_Chamber.ApplyBrainDamage(Verse.Pawn)">
+            <summary>
+            Applies the configured permanent brain injury, if possible.
+            </summary>
+            <param name="pawn">The treated occupant.</param>
+        </member>
+        <member name="M:Chamber.Building_Chamber.ResetTreatment">
+            <summary>
+            Clears treatment state after the chamber becomes empty.
+            </summary>
+        </member>
+        <member name="M:Chamber.Building_Chamber.Open">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.EjectContents">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.GetInspectString">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.DrawAt(UnityEngine.Vector3,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.GetFloatMenuOptions(Verse.Pawn)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.GetGizmos">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Building_Chamber.RequestEjection">
+            <summary>
+            Requests occupant release, confirming premature ejection.
+            </summary>
+        </member>
+        <member name="M:Chamber.Building_Chamber.FindChamberFor(Verse.Pawn,Verse.Pawn,System.Boolean)">
+            <summary>
+            Finds a reachable, available indoctrination chamber.
+            </summary>
+            <param name="p">The prospective occupant.</param>
+            <param name="traveler">The pawn carrying the occupant.</param>
+            <param name="ignoreOtherReservations">
+            Whether reservations held by other pawns may be ignored.
+            </param>
+            <returns>
+            An available chamber, or null when none can be reached.
+            </returns>
         </member>
         <member name="T:Chamber.ChamberModExtension">
             <summary>Defines chamber-specific job, pawn, and indoctrination settings.</summary>
         </member>
         <member name="T:Chamber.ChamberStartup">
-            <summary>Performs chamber mod startup initialization.</summary>
+            <summary>
+            Initializes Chamber settings and registers the settings interface
+            with the GrimWorld Framework.
+            </summary>
+        </member>
+        <member name="M:Chamber.ChamberStartup.DrawSettings(Verse.Listing_Standard,Chamber.Settings.SettingsRecord_Chamber)">
+            <summary>
+            Draws the Chamber-specific settings controls.
+            </summary>
+            <param name="listing">
+            The Framework settings listing.
+            </param>
+            <param name="settings">
+            The registered Chamber settings record.
+            </param>
         </member>
         <member name="T:Chamber.IndoctrinatingChamber_HarmonyPatches">
-            <summary>Registers chamber Harmony patches and mod startup behavior.</summary>
+            <summary>
+            Registers the Harmony patches used by the indoctrination
+            chamber implementation.
+            </summary>
+        </member>
+        <member name="M:Chamber.IndoctrinatingChamber_HarmonyPatches.#ctor(Verse.ModContentPack)">
+            <summary>
+            Initializes Chamber Harmony patches.
+            </summary>
+            <param name="content">
+            The Framework mod content pack.
+            </param>
+        </member>
+        <member name="T:Chamber.DesignatorOpen_Chamber_Warning">
+            <summary>
+            Warns the player when an open designation interrupts
+            an unfinished indoctrination treatment.
+            </summary>
+        </member>
+        <member name="M:Chamber.DesignatorOpen_Chamber_Warning.Postfix(Verse.Thing)">
+            <summary>
+            Displays a warning for unfinished treatments only.
+            </summary>
+            <param name="t">The designated thing.</param>
+        </member>
+        <member name="T:Chamber.CasketPostfix">
+            <summary>
+            Prevents indoctrination chambers from being selected
+            by ordinary cryptosleep transport jobs.
+            </summary>
+            <remarks>
+            The historical class name is retained for compatibility.
+            Candidate filtering now occurs before vanilla selection
+            rather than discarding an already selected result.
+            </remarks>
+        </member>
+        <member name="M:Chamber.CasketPostfix.Prefix(System.Collections.Generic.List{Verse.ThingDef}@)">
+            <summary>
+            Initializes and filters the vanilla cryptosleep
+            candidate cache without replacing the search method.
+            </summary>
+            <param name="___cachedCaskets">
+            The vanilla cached list of cryptosleep definitions.
+            </param>
+        </member>
+        <member name="M:Chamber.CasketPostfix.IsChamberDefinition(Verse.ThingDef)">
+            <summary>
+            Determines whether a definition represents an
+            indoctrination chamber.
+            </summary>
+            <param name="def">The building definition.</param>
+            <returns>
+            True when the definition represents a Chamber.
+            </returns>
+        </member>
+        <member name="T:Chamber.ChamberFloatMenuProvider">
+            <summary>
+            Supplies the right-click interaction used to transport
+            eligible prisoners to an indoctrination chamber.
+            </summary>
+        </member>
+        <member name="M:Chamber.ChamberFloatMenuProvider.GetOptions(RimWorld.FloatMenuContext)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.ChamberFloatMenuProvider.CreateChamberOption(Verse.Pawn,RimWorld.FloatMenuContext)">
+            <summary>
+            Creates a transport option for an eligible prisoner
+            when an available chamber can be reached.
+            </summary>
+            <param name="clickedPawn">The intended occupant.</param>
+            <param name="context">The float menu context.</param>
+            <returns>
+            The available transport option, or null.
+            </returns>
+        </member>
+        <member name="M:Chamber.ChamberFloatMenuProvider.OrderTransport(Verse.Pawn,Verse.Pawn)">
+            <summary>
+            Revalidates the intended prisoner and creates
+            the transport job.
+            </summary>
+            <param name="occupant">
+            The prisoner to transport.
+            </param>
+            <param name="traveler">
+            The selected pawn performing the transport.
+            </param>
         </member>
         <member name="T:Chamber.JobDriver_CarryToChamber">
-            <summary>Carries an occupant to a chamber and initiates the chamber hold job.</summary>
+            <summary>
+            Carries an eligible prisoner to an indoctrination chamber
+            and initiates treatment after successful containment.
+            </summary>
+        </member>
+        <member name="P:Chamber.JobDriver_CarryToChamber.Takee">
+            <summary>
+            Gets the prisoner being transported.
+            </summary>
+        </member>
+        <member name="P:Chamber.JobDriver_CarryToChamber.DropPod">
+            <summary>
+            Gets the destination chamber.
+            </summary>
+        </member>
+        <member name="P:Chamber.JobDriver_CarryToChamber.Chamber">
+            <summary>
+            Gets the destination as an indoctrination chamber.
+            </summary>
+        </member>
+        <member name="M:Chamber.JobDriver_CarryToChamber.TryMakePreToilReservations(System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.JobDriver_CarryToChamber.CanContinueTreatmentJob">
+            <summary>
+            Determines whether the prisoner and chamber remain
+            valid throughout the transport job.
+            </summary>
+            <returns>
+            True when the chamber can still accept the prisoner.
+            </returns>
+        </member>
+        <member name="M:Chamber.JobDriver_CarryToChamber.MakeNewToils">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.JobDriver_CarryToChamber.TaleParameters">
+            <inheritdoc/>
         </member>
         <member name="T:Chamber.Settings.SettingsRecord_Chamber">
-            <summary>Stores and applies chamber-specific mod settings.</summary>
+            <summary>
+            Stores the authoritative settings for indoctrination treatments.
+            </summary>
+        </member>
+        <member name="F:Chamber.Settings.SettingsRecord_Chamber.brainDamageChance">
+            <summary>
+            Gets or sets the probability of permanent brain damage
+            when an indoctrination treatment completes.
+            </summary>
+        </member>
+        <member name="F:Chamber.Settings.SettingsRecord_Chamber.daysToFinish">
+            <summary>
+            Gets or sets the base treatment duration in RimWorld days.
+            </summary>
+        </member>
+        <member name="M:Chamber.Settings.SettingsRecord_Chamber.CastChanges">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Settings.SettingsRecord_Chamber.Reset">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Settings.SettingsRecord_Chamber.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="M:Chamber.Settings.SettingsRecord_Chamber.ValidateSettings">
+            <summary>
+            Restores invalid settings and enforces the supported ranges.
+            </summary>
         </member>
     </members>
 </doc>
