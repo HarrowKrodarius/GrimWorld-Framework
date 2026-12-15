@@ -1,0 +1,588 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WeaponSwitch</name>
+    </assembly>
+    <members>
+        <member name="T:WeaponSwitch.CECompat">
+            <summary>
+            Provides optional Combat Extended ammunition integration
+            without requiring a compile-time CE assembly reference.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.CECompat.TransferResult">
+            <summary>
+            Describes the outcome of an optional ammunition
+            transfer operation.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.TransferAmmo(Verse.Thing,Verse.Thing)">
+            <summary>
+            Attempts to transfer compatible ammunition between
+            two weapon modes.
+            </summary>
+            <param name="source">
+            The weapon currently holding the ammunition.
+            </param>
+            <param name="dest">
+            The destination weapon.
+            </param>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.TryTransferAmmo(Verse.Thing,Verse.Thing)">
+            <summary>
+            Transfers ammunition only when the complete source
+            magazine can be accepted without overwriting existing
+            destination ammunition.
+            </summary>
+            <param name="source">
+            The source weapon.
+            </param>
+            <param name="destination">
+            The destination weapon.
+            </param>
+            <returns>
+            The outcome of the transfer, including whether a
+            failed mutation could be restored.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.CanTransfer(Verse.ThingComp,Verse.ThingComp,WeaponSwitch.CECompat.AmmoState,WeaponSwitch.CECompat.AmmoState,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Determines whether the destination can receive the
+            complete source magazine without losing ammunition.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.SupportsAmmo(System.Object,System.Object,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Checks whether an ammunition set contains the
+            specified ammunition definition.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.FindAmmoComponent(Verse.Thing,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Locates a CE ammunition component without using a
+            generic CE-specific type reference.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.ReadState(Verse.ThingComp,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Captures the ammunition state before any mutation.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.ReadMagazineCount(Verse.ThingComp,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Reads the current magazine count through the
+            verified CE property.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.SetMagazineCount(Verse.ThingComp,System.Int32,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Assigns and verifies a magazine count.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.RestoreState(Verse.ThingComp,WeaponSwitch.CECompat.AmmoState,WeaponSwitch.CECompat.AmmoApi)">
+            <summary>
+            Attempts to restore a previously captured state.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.GetApi">
+            <summary>
+            Discovers and caches the installed CE ammunition API
+            only when Combat Extended is active.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.RequireProperty(System.Type,System.String,System.Type,System.Boolean)">
+            <summary>
+            Validates a required public instance property.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.RequireField(System.Type,System.String,System.Type)">
+            <summary>
+            Validates a required public instance field.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CECompat.WarnTransferFailure(System.String,System.Exception)">
+            <summary>
+            Reports an optional integration failure without
+            repeatedly flooding the runtime log.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.CECompat.AmmoApi">
+            <summary>
+            Stores validated reflection accessors for the
+            installed Combat Extended API.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.CECompat.AmmoState">
+            <summary>
+            Represents the ammunition state of one weapon
+            before a transfer is attempted.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.CompProperties_SwitchWeapon">
+            <summary>
+            Configures the weapon modes available to a switchable
+            weapon.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.CompProperties_SwitchWeapon.weaponsToSwitch">
+            <summary>
+            The configured destination weapon modes and their
+            associated switching behavior.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompProperties_SwitchWeapon.#ctor">
+            <summary>
+            Initializes the component properties and registers
+            the corresponding weapon switching component.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.CompSwitchWeapon">
+            <summary>
+            Allows an equipped weapon to transition between configured
+            weapon modes while preserving its inactive instances.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.CompSwitchWeapon.generatedWeapons">
+            <summary>
+            Inactive weapon instances owned by this component.
+            The currently active weapon is excluded.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.CompSwitchWeapon.curWeaponSwitchOption">
+            <summary>
+            The pending option used by a delayed switching job.
+            </summary>
+        </member>
+        <member name="P:WeaponSwitch.CompSwitchWeapon.Props">
+            <summary>
+            Gets the XML configuration for this component.
+            </summary>
+        </member>
+        <member name="P:WeaponSwitch.CompSwitchWeapon.Pawn">
+            <summary>
+            Gets the pawn currently holding this weapon in its
+            equipment tracker.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.SwitchWeaponOptions">
+            <summary>
+            Creates commands for the configured weapon modes.
+            </summary>
+            <returns>
+            Commands available to the current wielder.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.RequestSwitch(WeaponSwitch.WeaponSwitchOption)">
+            <summary>
+            Executes an immediate transition or requests a
+            delayed switching job.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.CanSwitchTo(WeaponSwitch.WeaponSwitchOption,System.String@)">
+            <summary>
+            Determines whether the current weapon can switch
+            to the requested mode.
+            </summary>
+            <param name="option">
+            The requested switching configuration.
+            </param>
+            <param name="reason">
+            The reason the transition is unavailable.
+            </param>
+            <returns>
+            True when the basic transition requirements are met.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.ValidateSpecialState(Verse.Thing,Verse.Pawn,System.String@)">
+            <summary>
+            Validates ordinary biocoding and rejects unsupported
+            special weapon state.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.IsUniqueWeaponComponent(System.Type)">
+            <summary>
+            Detects the Odyssey unique weapon component without
+            introducing an additional component-specific API dependency.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.SwitchWeapon(WeaponSwitch.WeaponSwitchOption)">
+            <summary>
+            Switches the equipped weapon to the requested mode.
+            </summary>
+            <param name="weaponSwithOption">
+            The requested weapon mode.
+            </param>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.TrySwitchWeapon(WeaponSwitch.WeaponSwitchOption)">
+            <summary>
+            Attempts to replace the equipped weapon with its
+            requested alternate instance.
+            </summary>
+            <param name="option">
+            The requested destination configuration.
+            </param>
+            <returns>
+            True when the equipment transition succeeds.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.BuildInactiveCache">
+            <summary>
+            Creates a validated copy of the inactive weapon
+            dictionary without modifying the original.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.CreateDestination(Verse.ThingDef)">
+            <summary>
+            Creates a new alternate weapon using the source
+            material when it is valid for the destination.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.ValidateDestination(Verse.ThingWithComps,Verse.Pawn,WeaponSwitch.CompSwitchWeapon@,System.String@)">
+            <summary>
+            Validates an actual destination instance before
+            equipment replacement.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.IsCached(Verse.Thing)">
+            <summary>
+            Determines whether a weapon is already retained
+            by this component.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.CopyConditionAndQuality(Verse.ThingWithComps,Verse.ThingWithComps)">
+            <summary>
+            Preserves the original weapon quality and absolute
+            hit points within the destination's valid range.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.CopyOrdinaryBiocoding(Verse.ThingWithComps,Verse.ThingWithComps,Verse.Pawn)">
+            <summary>
+            Preserves ordinary biocoding when the destination
+            supports it.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.RestoreOriginalEquipment(Verse.Pawn_EquipmentTracker,Verse.ThingWithComps)">
+            <summary>
+            Attempts to restore the original primary weapon
+            following a failed replacement.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.PreserveFailedReplacement(Verse.Pawn_EquipmentTracker,Verse.ThingWithComps,WeaponSwitch.CompSwitchWeapon,System.Collections.Generic.Dictionary{Verse.ThingDef,Verse.Thing})">
+            <summary>
+            Retains surviving instances following an incomplete
+            recovery without taking ownership of spawned or
+            externally held weapons.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.IsDetached(Verse.Thing)">
+            <summary>
+            Determines whether an existing weapon is detached
+            from all ordinary RimWorld ownership.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.FilterRecoverableCache(System.Collections.Generic.Dictionary{Verse.ThingDef,Verse.Thing},Verse.Thing)">
+            <summary>
+            Retains only surviving, detached weapon instances
+            that match their stored definition.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.RetainDetachedDestination(Verse.ThingWithComps)">
+            <summary>
+            Retains an alternate weapon only if it remains
+            detached and does not conflict with an existing
+            cached instance.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.TryRecoverDetachedWeapon(Verse.ThingWithComps,Verse.Pawn)">
+            <summary>
+            Attempts to assign a surviving logical weapon to
+            the pawn's inventory or place it on the map.
+            </summary>
+            <param name="weapon">
+            The existing weapon instance to recover.
+            </param>
+            <param name="pawn">
+            The pawn involved in the failed transition.
+            </param>
+            <returns>
+            True when the weapon has a valid owner or
+            has been placed on the map.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.AllowStackWith(Verse.Thing)">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.CompInspectStringExtra">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.TransformLabel(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.PostExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.RemoveInvalidCacheEntries">
+            <summary>
+            Removes invalid, destroyed and self-referencing
+            entries without destroying surviving weapons.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.PostDestroy(Verse.DestroyMode,Verse.Map)">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.RejectSwitch(System.String)">
+            <summary>
+            Reports why a requested transition cannot proceed.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.CompSwitchWeapon.PlaySwitchSound(WeaponSwitch.WeaponSwitchOption,Verse.Pawn)">
+            <summary>
+            Plays the configured sound following a completed
+            equipment transition.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.JobDriver_SwitchWeapon">
+            <summary>
+            Performs a configurable delayed weapon mode transition
+            while validating the pawn's equipment throughout the job.
+            </summary>
+        </member>
+        <member name="P:WeaponSwitch.JobDriver_SwitchWeapon.SwitchComponent">
+            <summary>
+            Gets the switching component belonging to the
+            original weapon targeted by this job.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.TryMakePreToilReservations(System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.ResolveRequestedOption">
+            <summary>
+            Captures the switching option independently of
+            subsequent commands issued to the component.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.CopyOption(WeaponSwitch.WeaponSwitchOption)">
+            <summary>
+            Creates an independent copy of the selected
+            switching configuration.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.CanContinueSwitching">
+            <summary>
+            Determines whether the original weapon remains
+            equipped and eligible for the requested transition.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.MakeNewToils">
+            <inheritdoc/>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.ClearPendingOption">
+            <summary>
+            Clears pending component state when the job ends,
+            provided another switching job has not taken over.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.JobDriver_SwitchWeapon.ExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="T:WeaponSwitch.Patch_GenerateImpliedDefs_PreResolve">
+            <summary>
+            Registers the historical weapon switching job
+            during RimWorld's implied definition generation.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.Patch_GenerateImpliedDefs_PreResolve.Postfix">
+            <summary>
+            Registers the switching job or reuses its
+            existing definition during definition reloads.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.Patch_GetGizmos">
+            <summary>
+            Adds weapon mode switching commands to eligible
+            player-controlled colonists.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.Patch_GetGizmos.Postfix(Verse.Pawn,System.Collections.Generic.IEnumerable{Verse.Gizmo}@)">
+            <summary>
+            Appends the configured switching commands to
+            the pawn's existing gizmos.
+            </summary>
+            <param name="__instance">
+            The pawn whose gizmos are being generated.
+            </param>
+            <param name="__result">
+            The existing gizmo collection.
+            </param>
+        </member>
+        <member name="M:WeaponSwitch.Patch_GetGizmos.AppendSwitchingCommands(System.Collections.Generic.IEnumerable{Verse.Gizmo},WeaponSwitch.CompSwitchWeapon)">
+            <summary>
+            Enumerates the original gizmos followed by the
+            available weapon switching commands.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.WeaponBiocodingUtility">
+            <summary>
+            Inspects existing biocoding restrictions across the
+            active and inactive modes of a switchable weapon.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.WeaponBiocodingUtility.GetBiocodedComponents(Verse.Thing)">
+            <summary>
+            Enumerates the biocoded components belonging to
+            a logical switchable weapon.
+            </summary>
+            <param name="weapon">
+            The currently visible weapon instance.
+            </param>
+            <returns>
+            Biocoded components belonging to the active
+            weapon and its reachable inactive modes.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.WeaponBiocodingUtility.IsCompatibleWithPawn(Verse.Thing,Verse.Pawn,System.Boolean@)">
+            <summary>
+            Determines whether all existing biocoding
+            restrictions belong to the supplied pawn.
+            </summary>
+            <param name="weapon">
+            The logical switchable weapon.
+            </param>
+            <param name="pawn">
+            The pawn being checked.
+            </param>
+            <param name="hasBiocoding">
+            Whether at least one mode is biocoded.
+            </param>
+            <returns>
+            True when no discovered biocoding restriction
+            conflicts with the supplied pawn.
+            </returns>
+        </member>
+        <member name="M:WeaponSwitch.WeaponBiocodingUtility.GetInactiveBiocodingInfo(Verse.Thing)">
+            <summary>
+            Returns biocoding inspection information when
+            only an inactive weapon mode is biocoded.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.Patch_IsBiocoded">
+            <summary>
+            Extends RimWorld's biocoding query for switchable
+            weapons without modifying ordinary weapon results.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.Patch_IsBiocoded.Postfix(Verse.Thing,System.Boolean@)">
+            <summary>
+            Preserves the original result and recognizes
+            restrictions stored by inactive weapon modes.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.Patch_IsBiocodedFor">
+            <summary>
+            Ensures a switchable weapon's biocoding is valid
+            for the queried pawn across all existing modes.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.Patch_IsBiocodedFor.Postfix(Verse.Thing,Verse.Pawn,System.Boolean@)">
+            <summary>
+            Evaluates all existing biocoding restrictions
+            belonging to a logical switchable weapon.
+            </summary>
+        </member>
+        <member name="T:WeaponSwitch.WeaponCacheNormalizer">
+            <summary>
+            Normalizes historical weapon caches without creating,
+            destroying or arbitrarily discarding weapon instances.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.WeaponCacheNormalizer.TryNormalize(WeaponSwitch.CompSwitchWeapon,System.String@)">
+            <summary>
+            Validates and flattens all reachable inactive
+            weapon caches owned by the supplied component.
+            </summary>
+            <param name="owner">
+            The component that owns the logical weapon.
+            </param>
+            <param name="reason">
+            The reason normalization could not be completed.
+            </param>
+            <returns>
+            True when the cache was already valid or was
+            successfully normalized.
+            </returns>
+        </member>
+        <member name="T:WeaponSwitch.WeaponSwitchMod">
+            <summary>
+            Initializes the shared GrimWorld weapon switching
+            implementation and detects optional CE integration.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchMod.CEActive">
+            <summary>
+            Indicates whether Combat Extended is active.
+            Preserved as a public field for compatibility
+            with the original implementation.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchMod.WS_SwitchWeapon">
+            <summary>
+            The historical implied weapon switching job.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.WeaponSwitchMod.#ctor(Verse.ModContentPack)">
+            <summary>
+            Initializes the weapon switching Harmony patches.
+            </summary>
+            <param name="content">
+            The Framework mod content pack.
+            </param>
+        </member>
+        <member name="T:WeaponSwitch.WeaponSwitchOption">
+            <summary>
+            Defines a configurable transition from one weapon mode
+            to another.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.label">
+            <summary>
+            Optional custom label for the switching command.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.description">
+            <summary>
+            Optional description of the switching command.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.texPath">
+            <summary>
+            Optional texture path for the switching command.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.weapon">
+            <summary>
+            The destination weapon definition.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.retainAmmoOnTransfer">
+            <summary>
+            Whether compatible ammunition should be transferred
+            between weapon modes when Combat Extended is active.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.ticksToSwitchWeapon">
+            <summary>
+            The number of ticks required to switch weapon modes.
+            A value of zero represents an immediate transition.
+            </summary>
+        </member>
+        <member name="F:WeaponSwitch.WeaponSwitchOption.sound">
+            <summary>
+            Optional sound played after a successful switch.
+            </summary>
+        </member>
+        <member name="M:WeaponSwitch.WeaponSwitchOption.ExposeData">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>
