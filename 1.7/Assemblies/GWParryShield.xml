@@ -5,22 +5,279 @@
     </assembly>
     <members>
         <member name="T:GWParryShield.GW_CompParryable">
-            <summary>Marks an equipped weapon or apparel thing as capable of triggering parry effects.</summary>
+            <summary>
+            Marks an equipped weapon or apparel item as capable
+            of triggering GrimWorld parry effects.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.GW_CompParryable.Props">
+            <summary>
+            Gets the configured parry component properties.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.GW_CompParryable.extension">
+            <summary>
+            Gets the configured parry effect extension.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.GW_CompParryable.parryChanceGet">
+            <summary>
+            Gets the effective parry chance, preserving the
+            historical component-level override behavior.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.GW_CompParryable.currentWearer">
+            <summary>
+            Gets the pawn currently wearing or equipping
+            the item containing this component.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.GW_CompParryable.DoParry">
+            <summary>
+            Attempts to activate a parry window for the
+            current wearer.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.GW_CompParryable.TryActivateParry(Verse.Hediff@)">
+            <summary>
+            Retrieves an existing usable parry window or
+            creates a new one when activation is permitted.
+            </summary>
+            <param name="parryHediff">
+            The active parry hediff when activation succeeds.
+            </param>
+            <returns>
+            True when a valid and unconsumed parry window
+            is available.
+            </returns>
         </member>
         <member name="T:GWParryShield.CompProperties_GW_Parryable">
-            <summary>Defines whether a thing is eligible for GrimWorld parry behavior.</summary>
+            <summary>
+            Defines the configurable properties of a
+            GrimWorld parry-capable equipment item.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.CompProperties_GW_Parryable.#ctor">
+            <summary>
+            Initializes the associated parry component type.
+            </summary>
+        </member>
+        <member name="T:GWParryShield.ParryGalore_DefOf">
+            <summary>
+            Provides the shared GrimWorld parry definition references.
+            </summary>
+        </member>
+        <member name="T:GWParryShield.StarPatch">
+            <summary>
+            Registers GrimWorld parry Harmony patches.
+            </summary>
+        </member>
+        <member name="T:GWParryShield.Bullet_ImpactPatch">
+            <summary>
+            Handles reflection of vanilla bullets after their
+            original impact has been processed.
+            </summary>
+        </member>
+        <member name="T:GWParryShield.Bullet_ImpactPatch.ReflectedProjectileMarker">
+            <summary>
+            Identifies projectiles created by GrimWorld reflection.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.Bullet_ImpactPatch.Postfix(Verse.Thing,RimWorld.Bullet)">
+            <summary>
+            Attempts to reflect an eligible projectile without
+            reversing or absorbing its original impact damage.
+            </summary>
+            <param name="hitThing">The impacted thing.</param>
+            <param name="__instance">The impacting bullet.</param>
+        </member>
+        <member name="T:GWParryShield.Pawn_PreApplyDamage_Parry">
+            <summary>
+            Handles GrimWorld melee parries while preserving
+            existing vanilla and external damage absorption.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.Pawn_PreApplyDamage_Parry.Postfix(Verse.DamageInfo@,System.Boolean@,Verse.Pawn)">
+            <summary>
+            Evaluates incoming melee damage and applies the
+            configured effects of a successful parry.
+            </summary>
+            <param name="dinfo">The incoming damage information.</param>
+            <param name="absorbed">
+            Whether an existing damage interceptor absorbed the attack.
+            </param>
+            <param name="__instance">The defending pawn.</param>
+        </member>
+        <member name="M:GWParryShield.Pawn_PreApplyDamage_Parry.FindParryComponent(Verse.Pawn,RimWorld.Apparel@)">
+            <summary>
+            Finds the first parry-capable apparel item or,
+            when none exists, the pawn's primary weapon.
+            </summary>
+            <param name="pawn">The defending pawn.</param>
+            <param name="parryApparel">
+            The selected apparel item, if applicable.
+            </param>
+            <returns>
+            The selected parry component, or null.
+            </returns>
         </member>
         <member name="T:GWParryShield.HediffComp_GW_Posebreak">
-            <summary>Applies pose-break effects after the owning pawn takes damage.</summary>
+            <summary>
+            Applies pose-break effects until the owning pawn
+            receives damage from another pawn.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.HediffComp_GW_Posebreak.CompShouldRemove">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Posebreak.CompExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Posebreak.Notify_PawnPostApplyDamage(Verse.DamageInfo,System.Single)">
+            <inheritdoc/>
         </member>
         <member name="T:GWParryShield.HediffComp_GW_Parry">
-            <summary>Tracks and applies GrimWorld parry hediff behavior.</summary>
+            <summary>
+            Tracks the active parry window, its consumed state,
+            and the cooldown applied when the window expires.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.HediffComp_GW_Parry.CompShouldRemove">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Parry.CompExposeData">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Parry.CompPostTick(System.Single@)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Parry.CompPostPostRemoved">
+            <inheritdoc/>
+        </member>
+        <member name="M:GWParryShield.HediffComp_GW_Parry.giveHediff(Verse.Pawn,Verse.HediffDef,System.Int32,System.Single)">
+            <summary>
+            Creates and applies a configured hediff to the
+            requested target pawn.
+            </summary>
+            <param name="target">The receiving pawn.</param>
+            <param name="hediffDef">The hediff to apply.</param>
+            <param name="duration">The duration in ticks.</param>
+            <param name="severity">The initial severity.</param>
         </member>
         <member name="T:GWParryShield.HediffExtension_GW_Parryable">
             <summary>Defines parry chance and damage behavior for a hediff.</summary>
         </member>
         <member name="T:GWParryShield.ParryUtility">
-            <summary>Provides hediff creation and extra parry-effect helpers.</summary>
+            <summary>
+            Provides parry state management, hediff creation,
+            secondary damage, and additional parry effects.
+            </summary>
+        </member>
+        <member name="P:GWParryShield.ParryUtility.IsProcessingSecondaryDamage">
+            <summary>
+            Gets whether damage generated by GrimWorld parry
+            effects is currently being processed.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.ExecuteSecondaryDamage(System.Action)">
+            <summary>
+            Processes secondary damage without allowing it
+            to recursively trigger another GrimWorld parry.
+            </summary>
+            <param name="action">The damage-producing operation.</param>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.ApplySecondaryDamage(Verse.Thing,Verse.DamageInfo)">
+            <summary>
+            Applies secondary damage through the normal game
+            damage pipeline while preventing recursive parries.
+            </summary>
+            <param name="target">The damage recipient.</param>
+            <param name="damage">The damage information.</param>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.GetParryHediff(Verse.Pawn)">
+            <summary>
+            Finds the first valid and unconsumed parry window
+            belonging to the supplied pawn.
+            </summary>
+            <param name="p">The pawn to inspect.</param>
+            <returns>
+            An available parry hediff, or null when none exists.
+            </returns>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.IsAvailableParryHediff(Verse.Hediff)">
+            <summary>
+            Determines whether a parry window is valid,
+            unexpired, and not already consumed.
+            </summary>
+            <param name="hediff">The parry hediff to inspect.</param>
+            <returns>True when the window can be consumed.</returns>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.TryConsumeParry(Verse.Hediff)">
+            <summary>
+            Consumes the exact supplied parry window before
+            any secondary effects are processed.
+            </summary>
+            <param name="hediff">The active parry hediff.</param>
+            <returns>True when consumption succeeds.</returns>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.CreateHediff(Verse.Pawn,Verse.HediffDef,System.Int32,System.Single)">
+            <summary>
+            Creates a configured timed hediff for a pawn.
+            </summary>
+            <param name="p">The intended recipient.</param>
+            <param name="hediffDef">The hediff definition.</param>
+            <param name="duration">The duration in ticks.</param>
+            <param name="severity">The initial severity.</param>
+            <returns>
+            The created hediff, or null when creation is invalid.
+            </returns>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.ApplyHediff(Verse.Pawn,Verse.HediffDef,System.Int32,System.Single)">
+            <summary>
+            Creates and applies a configured timed hediff.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.CheckExtraEffect(GWParryShield.HediffExtension_GW_Parryable,Verse.Pawn,Verse.Pawn)">
+            <summary>
+            Consumes an available parry window and executes its
+            configured additional effects.
+            </summary>
+            <param name="modExtension">The effect configuration.</param>
+            <param name="user">The defending pawn.</param>
+            <param name="attacker">The attacking pawn, if available.</param>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.ApplyExtraEffects(GWParryShield.HediffExtension_GW_Parryable,Verse.Pawn,Verse.Pawn)">
+            <summary>
+            Applies additional effects after the caller has
+            successfully consumed the relevant parry window.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.ApplyConfiguredDamage(GWParryShield.HediffExtension_GW_Parryable,Verse.Pawn,Verse.Pawn)">
+            <summary>
+            Applies configured additional damage exactly once,
+            respecting the historical master flag and target priority.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.TryKnockback(Verse.Pawn,Verse.Pawn,System.Int32)">
+            <summary>
+            Moves a nearby attacker away from the defending pawn,
+            respecting map boundaries and blocked destinations.
+            </summary>
+            <param name="user">The defending pawn.</param>
+            <param name="attacker">The attacking pawn.</param>
+            <param name="distance">The configured knockback distance.</param>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.IsDeepWater(Verse.IntVec3,Verse.Map)">
+            <summary>
+            Preserves the original deep-water exception
+            for knockback collision damage.
+            </summary>
+        </member>
+        <member name="M:GWParryShield.ParryUtility.PlayParryEffects(GWParryShield.HediffExtension_GW_Parryable,Verse.Pawn)">
+            <summary>
+            Plays configured parry sounds and visual effects
+            when the defending pawn has a valid map position.
+            </summary>
         </member>
     </members>
 </doc>

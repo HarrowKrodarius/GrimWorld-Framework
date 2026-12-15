@@ -178,6 +178,105 @@
         <member name="T:GW_Frame.EquipRestrictExtension">
             <summary>Defines equipment restrictions and allowed equipment categories for a pawn.</summary>
         </member>
+        <member name="T:GW_Frame.EquipRestrictPatches">
+            <summary>
+            Connects equipment definition restrictions to normal
+            equipment selection and apparel wear job entry points.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictPatches.CanEquipPostfix(System.Boolean@,Verse.Thing,Verse.Pawn,System.String@)">
+            <summary>
+            Applies equipment restrictions after vanilla eligibility
+            checks, preserving existing rejection results.
+            </summary>
+            <param name="__result">
+            The original eligibility result.
+            </param>
+            <param name="thing">The requested equipment.</param>
+            <param name="pawn">
+            The pawn attempting to equip the item.
+            </param>
+            <param name="cantReason">
+            The localized rejection reason.
+            </param>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictPatches.ApparelScoreGainPrefix(System.Single@,Verse.Pawn,RimWorld.Apparel)">
+            <summary>
+            Excludes restricted apparel from automatic outfit
+            optimization without modifying unrestricted apparel scores.
+            </summary>
+            <param name="__result">
+            The apparel score gain.
+            </param>
+            <param name="pawn">
+            The pawn evaluating the apparel.
+            </param>
+            <param name="ap">The candidate apparel.</param>
+            <returns>
+            True to continue normal scoring; otherwise false.
+            </returns>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictPatches.WearReservationPrefix(RimWorld.JobDriver_Wear,System.Boolean@)">
+            <summary>
+            Rejects restricted apparel before the wear job reserves
+            equipment or begins removing conflicting worn apparel.
+            </summary>
+            <param name="__instance">The wear job driver.</param>
+            <param name="__result">The reservation result.</param>
+            <returns>
+            True to continue normal reservations; otherwise false.
+            </returns>
+        </member>
+        <member name="T:GW_Frame.EquipRestrictUtility">
+            <summary>
+            Evaluates gene, xenotype, and hediff equipment restrictions
+            without modifying shared equipment definitions.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.CanEquip(Verse.Pawn,Verse.ThingDef,System.String@)">
+            <summary>
+            Determines whether a pawn satisfies the equipment
+            restrictions configured on a thing definition.
+            </summary>
+            <param name="pawn">The pawn attempting to equip the item.</param>
+            <param name="def">The equipment definition.</param>
+            <param name="reason">
+            A localized rejection reason when eligibility fails.
+            </param>
+            <returns>
+            True when all configured restrictions are satisfied.
+            </returns>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.CheckXenotypes(Verse.Pawn,GW_Frame.EquipRestrictExtension,System.String@)">
+            <summary>
+            Evaluates allowed and forbidden xenotypes independently
+            of the number of genes possessed by the pawn.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.CheckGenes(Verse.Pawn,GW_Frame.EquipRestrictExtension,System.String@)">
+            <summary>
+            Evaluates required and forbidden genes while preserving
+            the historical presence-based restriction behavior.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.HasGene(Verse.Pawn,Verse.GeneDef)">
+            <summary>
+            Checks whether a pawn possesses a gene, regardless of
+            whether that gene is currently active or overridden.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.CheckHediffs(Verse.Pawn,GW_Frame.EquipRestrictExtension,System.String@)">
+            <summary>
+            Evaluates health condition requirements, including pawns
+            without any existing hediffs.
+            </summary>
+        </member>
+        <member name="M:GW_Frame.EquipRestrictUtility.CheckRequirements``1(System.Collections.Generic.List{``0},System.Collections.Generic.List{``0},System.Collections.Generic.List{``0},System.Func{``0,System.Boolean},System.String,System.String@)">
+            <summary>
+            Evaluates all-of, any-of, and forbidden definition lists
+            without modifying the configured collections.
+            </summary>
+        </member>
         <member name="T:GW_Frame.ScribeDictionary`2">
             <summary>
             Provides a saveable dictionary implementation that exposes RimWorld collection and key/value look modes.
@@ -225,6 +324,15 @@
         </member>
         <member name="T:GW_Frame.HarmonyPatches">
             <summary>Registers GrimWorld framework Harmony patches on mod startup.</summary>
+        </member>
+        <member name="M:GW_Frame.HarmonyPatches.CanEquipPostfix(System.Boolean@,Verse.Thing,Verse.Pawn)">
+            <summary>
+            Preserves the original public equipment eligibility
+            postfix for compatibility with existing callers.
+            </summary>
+            <param name="__result">The original eligibility result.</param>
+            <param name="thing">The requested equipment.</param>
+            <param name="pawn">The pawn attempting to equip it.</param>
         </member>
         <member name="T:GW_Frame.DefModExtension_ExtraPrerequisiteActions">
             <summary>Defines extra research study prerequisites and their associated completion actions.</summary>
