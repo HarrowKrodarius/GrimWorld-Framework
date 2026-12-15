@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        Maintained RimWorld 1.7 migration of the original
+        GrimWorld WeaponSwitch implementation.
+
+        Shared .NET 10 and deterministic build configuration
+        is inherited from Source/Directory.Build.props.
+    -->
+
+    <PropertyGroup>
+        <AssemblyName>WeaponSwitch</AssemblyName>
+        <RootNamespace>WeaponSwitch</RootNamespace>
+
+        <!-- Preserve the original assembly identity. -->
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+        <OutputPath>../../1.7/Assemblies/</OutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorldPath)/Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorldPath)/UnityStubs.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="0Harmony">
+            <HintPath>$(HarmonyPath)</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!--
+        Combat Extended is intentionally not referenced.
+
+        Optional ammunition integration is implemented through
+        runtime discovery of the installed CE component API.
+    -->
+
+</Project>

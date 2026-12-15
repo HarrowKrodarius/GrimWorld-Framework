@@ -34,6 +34,7 @@ PROJECTS=(
     "Source/GWParryShield/GWParryShield.csproj"
     "Source/gwrulers/gwrulers.csproj"
     "Source/ItemPainter/GW4KArmor/GW4KArmor.csproj"
+    "Source/WeaponSwitch/WeaponSwitch.csproj"
 )
 
 # The garage door assembly retains its original internal identity,
@@ -57,6 +58,7 @@ COMPILED_ASSEMBLIES=(
     "GWGarageDoors.dll"
     "GWParryShield.dll"
     "gwrulers.dll"
+    "WeaponSwitch.dll"
 )
 
 # Original binary-only assemblies retained for compatibility.
@@ -70,7 +72,6 @@ LEGACY_ASSEMBLIES=(
     "OnAttackHediff.dll"
     "RecipeMod.dll"
     "ShieldApparelFix.dll"
-    "WeaponSwitch.dll"
     "XpDrain.dll"
 )
 
