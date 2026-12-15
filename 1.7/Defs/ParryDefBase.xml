@@ -102,7 +102,7 @@
 			<!-- NEEDED-->
 			<li Class="GWParryShield.CompProperties_GW_Parryable">
 				<parryHediff>GW_ExampleParry</parryHediff><!-- the parry hediff-->
-				<parryChance>0.50</parryChance> <!-- 0.50 = 50% -->>
+				<parryChance>0.50</parryChance> <!-- 0.50 = 50% -->
 				<parryWindow>30</parryWindow><!-- duration of parry hediff-->
 				<parryCooldown>60</parryCooldown>
 			</li>
