@@ -1,67 +1,213 @@
-﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using RimWorld;
 using Verse;
 using Verse.AI;
 
 namespace Chamber
 {
-	/// <summary>Carries an occupant to a chamber and initiates the chamber hold job.</summary>
-	public class JobDriver_CarryToChamber : JobDriver
-	{
-		private const TargetIndex TakeeInd = TargetIndex.A;
+    /// <summary>
+    /// Carries an eligible prisoner to an indoctrination chamber
+    /// and initiates treatment after successful containment.
+    /// </summary>
+    public class JobDriver_CarryToChamber : JobDriver
+    {
+        #region Constants
 
-		private const TargetIndex DropPodInd = TargetIndex.B;
+        private const TargetIndex TakeeInd = TargetIndex.A;
+        private const TargetIndex DropPodInd = TargetIndex.B;
 
-		protected Pawn Takee => (Pawn)job.GetTarget(TargetIndex.A).Thing;
+        private const int LoadingDuration = 500;
 
-		protected Building_CryptosleepCasket DropPod => (Building_CryptosleepCasket)job.GetTarget(TargetIndex.B).Thing;
+        #endregion
 
-		public override bool TryMakePreToilReservations(bool errorOnFailed)
-		{
-			if (pawn.Reserve(Takee, job, 1, -1, null, errorOnFailed))
-			{
-				return pawn.Reserve(DropPod, job, 1, -1, null, errorOnFailed);
-			}
-			return false;
-		}
+        #region Job targets
 
-		protected override IEnumerable<Toil> MakeNewToils()
-		{
-			this.FailOnDestroyedOrNull(TargetIndex.A);
-			this.FailOnDestroyedOrNull(TargetIndex.B);
-			this.FailOnAggroMentalState(TargetIndex.A);
-			this.FailOn(() => !DropPod.Accepts(Takee));
-			Toil goToTakee = Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell).FailOnDestroyedNullOrForbidden(TargetIndex.A).FailOnDespawnedNullOrForbidden(TargetIndex.B)
-				.FailOn(() => DropPod.GetDirectlyHeldThings().Count > 0)
-				.FailOn(() => !pawn.CanReach(Takee, PathEndMode.OnCell, Danger.Deadly))
-				.FailOnSomeonePhysicallyInteracting(TargetIndex.A);
-			Toil startCarryingTakee = Toils_Haul.StartCarryThing(TargetIndex.A);
-			Toil goToThing = Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.InteractionCell);
-			yield return Toils_Jump.JumpIf(goToThing, () => pawn.IsCarryingPawn(Takee));
-			yield return goToTakee;
-			yield return startCarryingTakee;
-			yield return goToThing;
-			Toil toil = Toils_General.Wait(500, TargetIndex.B);
-			toil.FailOnCannotTouch(TargetIndex.B, PathEndMode.InteractionCell);
-			toil.WithProgressBarToilDelay(TargetIndex.B);
-			yield return toil;
-			Toil toil2 = ToilMaker.MakeToil("MakeNewToils");
-			toil2.initAction = delegate
-			{
-				DropPod.TryAcceptThing(Takee);
-			};
-			toil2.defaultCompleteMode = ToilCompleteMode.Instant;
-			yield return toil2;
-		}
+        /// <summary>
+        /// Gets the prisoner being transported.
+        /// </summary>
+        protected Pawn Takee =>
+            job.GetTarget(TakeeInd).Thing as Pawn;
 
-		public override object[] TaleParameters()
-		{
-			return new object[2] { pawn, Takee };
-		}
-	}
+        /// <summary>
+        /// Gets the destination chamber.
+        /// </summary>
+        protected Building_CryptosleepCasket DropPod =>
+            job.GetTarget(DropPodInd).Thing
+                as Building_CryptosleepCasket;
 
+        /// <summary>
+        /// Gets the destination as an indoctrination chamber.
+        /// </summary>
+        private Building_Chamber Chamber =>
+            DropPod as Building_Chamber;
+
+        #endregion
+
+        #region Reservations
+
+        /// <inheritdoc/>
+        public override bool TryMakePreToilReservations(
+            bool errorOnFailed)
+        {
+            if (!CanContinueTreatmentJob())
+            {
+                return false;
+            }
+
+            if (!pawn.Reserve(
+                Takee,
+                job,
+                1,
+                -1,
+                null,
+                errorOnFailed))
+            {
+                return false;
+            }
+
+            // Preserve vanilla reservation behavior. The job
+            // system manages cleanup when reservation fails.
+            return pawn.Reserve(
+                Chamber,
+                job,
+                1,
+                -1,
+                null,
+                errorOnFailed);
+        }
+
+        #endregion
+
+        #region Job validation
+
+        /// <summary>
+        /// Determines whether the prisoner and chamber remain
+        /// valid throughout the transport job.
+        /// </summary>
+        /// <returns>
+        /// True when the chamber can still accept the prisoner.
+        /// </returns>
+        private bool CanContinueTreatmentJob()
+        {
+            Pawn takee = Takee;
+            Building_Chamber chamber = Chamber;
+
+            return takee != null &&
+                chamber != null &&
+                !chamber.Destroyed &&
+                chamber.Spawned &&
+                chamber.Faction == Faction.OfPlayer &&
+                chamber.MapHeld == pawn.MapHeld &&
+                takee.MapHeld == pawn.MapHeld &&
+                !chamber.IsForbidden(pawn) &&
+                Building_Chamber.IsEligibleForTreatment(takee) &&
+                chamber.Accepts(takee);
+        }
+
+        #endregion
+
+        #region Job lifecycle
+
+        /// <inheritdoc/>
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDestroyedOrNull(TakeeInd);
+            this.FailOnDestroyedOrNull(DropPodInd);
+            this.FailOnAggroMentalState(TakeeInd);
+
+            this.FailOn(
+                () => !CanContinueTreatmentJob());
+
+            // Reach and collect the intended prisoner.
+            Toil goToTakee = Toils_Goto.GotoThing(
+                    TakeeInd,
+                    PathEndMode.OnCell)
+                .FailOnDestroyedNullOrForbidden(TakeeInd)
+                .FailOnDespawnedNullOrForbidden(DropPodInd)
+                .FailOn(
+                    () => Chamber == null ||
+                          Chamber.HasAnyContents)
+                .FailOn(
+                    () => !pawn.CanReach(
+                        Takee,
+                        PathEndMode.OnCell,
+                        Danger.Deadly))
+                .FailOnSomeonePhysicallyInteracting(TakeeInd);
+
+            Toil startCarryingTakee =
+                Toils_Haul.StartCarryThing(TakeeInd);
+
+            Toil goToChamber = Toils_Goto.GotoThing(
+                DropPodInd,
+                PathEndMode.InteractionCell);
+
+            // Preserve support for jobs resumed while the
+            // prisoner is already being carried.
+            yield return Toils_Jump.JumpIf(
+                goToChamber,
+                () => pawn.IsCarryingPawn(Takee));
+
+            yield return goToTakee;
+            yield return startCarryingTakee;
+            yield return goToChamber;
+
+            // Preserve the original chamber loading duration.
+            Toil loadOccupant = Toils_General.Wait(
+                LoadingDuration,
+                DropPodInd);
+
+            loadOccupant.FailOnCannotTouch(
+                DropPodInd,
+                PathEndMode.InteractionCell);
+
+            loadOccupant.WithProgressBarToilDelay(
+                DropPodInd);
+
+            yield return loadOccupant;
+
+            // Preserve the historical final toil name.
+            Toil acceptOccupant =
+                ToilMaker.MakeToil("MakeNewToils");
+
+            acceptOccupant.initAction = delegate
+            {
+                Pawn takee = Takee;
+                Building_Chamber chamber = Chamber;
+
+                if (!CanContinueTreatmentJob() ||
+                    !pawn.IsCarryingPawn(takee))
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+
+                bool accepted = chamber.TryAcceptThing(takee);
+
+                bool contained = chamber
+                    .GetDirectlyHeldThings()
+                    .Contains(takee);
+
+                if (!accepted || !contained)
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                }
+
+                // Successful admission initializes treatment
+                // through Building_Chamber.TryAcceptThing().
+            };
+
+            acceptOccupant.defaultCompleteMode =
+                ToilCompleteMode.Instant;
+
+            yield return acceptOccupant;
+        }
+
+        /// <inheritdoc/>
+        public override object[] TaleParameters()
+        {
+            return new object[] { pawn, Takee };
+        }
+
+        #endregion
+    }
 }

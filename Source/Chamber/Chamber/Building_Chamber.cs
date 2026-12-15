@@ -6,252 +6,767 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
-using Verse.Sound;
 
 namespace Chamber
 {
-    /// <summary>Cryptosleep-chamber building that manages indoctrination occupants and travel jobs.</summary>
+    /// <summary>
+    /// Provides a single-occupant chamber for removing unwavering
+    /// loyalty and prisoner resistance through indoctrination.
+    /// </summary>
     [StaticConstructorOnStartup]
-    public class Building_Chamber : Building_CryptosleepCasket, IThingHolderWithDrawnPawn
+    public class Building_Chamber :
+        Building_CryptosleepCasket,
+        IThingHolderWithDrawnPawn
     {
+        #region Constants
+
+        private const int TicksPerDay = 60000;
+
+        private const float EarlyEjectionDissociationChance = 0.2f;
+
+        #endregion
+
+        #region Fields and properties
 
         private Graphic chamberTopGraphic;
 
-        public float HeldPawnDrawPos_Y => this.DrawPos.y + 1f;
+        /// <summary>
+        /// Remaining treatment ticks, or -1 when no treatment is active.
+        /// </summary>
+        public int ticksToFinish = -1;
 
-        public float HeldPawnBodyAngle => this.Rotation.AsAngle;
+        /// <summary>
+        /// Indicates whether the current occupant's treatment completed.
+        /// </summary>
+        public bool conversionReady;
 
+        // Historical public fields retained for binary compatibility.
+        // SettingsRecord_Chamber is the authoritative settings source.
+
+        public static int daysToFinish =
+            SettingsRecord_Chamber.DefaultDaysToFinish;
+
+        public static float brainDamageChance =
+            SettingsRecord_Chamber.DefaultBrainDamageChance;
+
+        /// <summary>
+        /// Gets the pawn currently contained within the chamber.
+        /// </summary>
+        public Pawn Occupant => ContainedThing as Pawn;
+
+        /// <summary>
+        /// Indicates whether releasing the current occupant would
+        /// interrupt an unfinished treatment.
+        /// </summary>
+        public bool TreatmentInProgress =>
+            Occupant is Pawn pawn &&
+            !pawn.Dead &&
+            !conversionReady;
+
+        /// <summary>
+        /// Gets the extension containing chamber-specific configuration.
+        /// </summary>
+        private ChamberModExtension ChamberExtension =>
+            def.GetModExtension<ChamberModExtension>();
+
+        /// <inheritdoc/>
+        public float HeldPawnDrawPos_Y => DrawPos.y + 1f;
+
+        /// <inheritdoc/>
+        public float HeldPawnBodyAngle => Rotation.AsAngle;
+
+        /// <inheritdoc/>
         public PawnPosture HeldPawnPosture => PawnPosture.Standing;
 
-        public int ticksToFinish = -1;
-        public bool conversionReady = false;
-        public static int daysToFinish = SettingsRecord_Chamber.daysToFinish;
-        public static float brainDamageChance = 0.6f;
+        #endregion
 
-        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        #region Occupant eligibility
+
+        /// <summary>
+        /// Determines whether a pawn is eligible for indoctrination.
+        /// </summary>
+        /// <param name="pawn">The prospective occupant.</param>
+        /// <returns>
+        /// True when the pawn is a living, eligible, non-recruitable
+        /// prisoner of the player colony.
+        /// </returns>
+        public static bool IsEligibleForTreatment(Pawn pawn)
         {
-            base.SpawnSetup(map, respawningAfterLoad);
+            return pawn != null &&
+                !pawn.Destroyed &&
+                !pawn.Dead &&
+                !pawn.IsColonyMech &&
+                !pawn.IsSubhuman &&
+                !pawn.IsQuestLodger() &&
+                pawn.RaceProps.IsFlesh &&
+                !pawn.RaceProps.IsMechanoid &&
+                !pawn.RaceProps.IsAnomalyEntity &&
+                pawn.guest != null &&
+                pawn.IsPrisonerOfColony &&
+                !pawn.guest.Recruitable;
         }
 
+        /// <inheritdoc/>
+        public override bool Accepts(Thing thing)
+        {
+            return !Destroyed &&
+                Spawned &&
+                !HasAnyContents &&
+                thing is Pawn pawn &&
+                IsEligibleForTreatment(pawn) &&
+                base.Accepts(thing);
+        }
+
+        /// <inheritdoc/>
+        public override bool TryAcceptThing(
+            Thing thing,
+            bool allowSpecialEffects = true)
+        {
+            if (!Accepts(thing) || thing is not Pawn pawn)
+            {
+                return false;
+            }
+
+            // Vanilla handles the transfer and acceptance sound.
+            // Verify containment separately because the vanilla method
+            // can report success after an unsuccessful transfer.
+            if (!base.TryAcceptThing(thing, allowSpecialEffects) ||
+                !innerContainer.Contains(pawn))
+            {
+                return false;
+            }
+
+            BeginTreatment(pawn);
+
+            return true;
+        }
+
+        #endregion
+
+        #region Treatment lifecycle
+
+        /// <inheritdoc/>
+        public override void SpawnSetup(
+            Map map,
+            bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+
+            if (!HasAnyContents)
+            {
+                ResetTreatment();
+            }
+            else if (conversionReady)
+            {
+                ticksToFinish = 0;
+            }
+        }
+
+        /// <summary>
+        /// Calculates and initializes treatment for an admitted pawn.
+        /// </summary>
+        /// <param name="pawn">The successfully admitted occupant.</param>
+        private void BeginTreatment(Pawn pawn)
+        {
+            SettingsRecord_Chamber.ValidateSettings();
+
+            float resistance = pawn.guest.Resistance;
+
+            float multiplier = resistance switch
+            {
+                < 5f => 1f,
+                < 10f => 1.5f,
+                < 15f => 2f,
+                _ => 2.5f
+            };
+
+            ticksToFinish = (int)(
+                SettingsRecord_Chamber.daysToFinish *
+                TicksPerDay *
+                multiplier);
+
+            conversionReady = false;
+        }
+
+        /// <inheritdoc/>
         protected override void Tick()
         {
             base.Tick();
-            if (conversionReady || innerContainer.Count < 1)
+
+            if (!HasAnyContents)
+            {
+                ResetTreatment();
+                return;
+            }
+
+            Pawn pawn = Occupant;
+
+            if (pawn == null ||
+                pawn.Destroyed ||
+                pawn.Dead ||
+                pawn.guest == null)
             {
                 return;
             }
+
+            if (conversionReady)
+            {
+                return;
+            }
+
+            // Do not complete treatment for an occupant that is no
+            // longer a valid prisoner of the player colony.
+            if (!pawn.IsPrisonerOfColony || pawn.IsSubhuman)
+            {
+                return;
+            }
+
+            // Recover invalid or uninitialized timers from older saves.
+            // Preserve all valid, non-negative saved treatment timers.
+            if (ticksToFinish < 0)
+            {
+                BeginTreatment(pawn);
+            }
+
             if (ticksToFinish > 0)
             {
                 ticksToFinish--;
             }
-            else
-            {
-                conversionReady = true;
-                Pawn p = innerContainer.First() as Pawn;
-                p.guest.Recruitable = true;
-                string s = "Pawn " + p.Name + "IndoctrinationChamber_Ready".Translate();
-                Messages.Message(s, new LookTargets(p), MessageTypeDefOf.NeutralEvent);
-                p.guest.resistance = 0;
-                if (Rand.Chance(brainDamageChance))
-                {
-                    string s2 = "Pawn " + p.Name + "IndoctrinationChamber_BrainDamage".Translate();
-                    Messages.Message(s2, new LookTargets(p), MessageTypeDefOf.NegativeEvent);
 
-                    float sev = this.def.GetModExtension<ChamberModExtension>().brainDamageSeverity;
-                    Hediff firstHediffOfDef = HediffMaker.MakeHediff(DefOfs.IndoctrinationChamber_BrainDamage, p);
-                    firstHediffOfDef.Severity = sev;
-                    firstHediffOfDef.TryGetComp<HediffComp_GetsPermanent>().IsPermanent = true;
-                    p.health.AddHediff(firstHediffOfDef, p.health.hediffSet.GetBrain());
-                }
+            if (ticksToFinish == 0)
+            {
+                CompleteTreatment(pawn);
             }
         }
 
-        public override void Open()
+        /// <summary>
+        /// Completes the current treatment and applies its effects once.
+        /// </summary>
+        /// <param name="pawn">The current chamber occupant.</param>
+        private void CompleteTreatment(Pawn pawn)
         {
-            base.Open();
+            if (conversionReady ||
+                pawn == null ||
+                pawn.Dead ||
+                pawn.Destroyed ||
+                pawn.guest == null ||
+                !innerContainer.Contains(pawn) ||
+                !pawn.IsPrisonerOfColony ||
+                pawn.IsSubhuman)
+            {
+                return;
+            }
+
+            // Record completion before applying effects to prevent
+            // duplicate completion on subsequent ticks or save reloads.
+            ticksToFinish = 0;
+            conversionReady = true;
+
+            pawn.guest.Recruitable = true;
+            pawn.guest.resistance = 0f;
+
+            Messages.Message(
+                "IndoctrinationChamber_TreatmentCompleted"
+                .Translate(pawn.LabelShortCap),
+                new LookTargets(pawn),
+                MessageTypeDefOf.NeutralEvent);
+
+            SettingsRecord_Chamber.ValidateSettings();
+
+            if (Rand.Chance(
+                SettingsRecord_Chamber.brainDamageChance))
+            {
+                ApplyBrainDamage(pawn);
+            }
+        }
+
+        /// <summary>
+        /// Applies the configured permanent brain injury, if possible.
+        /// </summary>
+        /// <param name="pawn">The treated occupant.</param>
+        private void ApplyBrainDamage(Pawn pawn)
+        {
+            ChamberModExtension extension = ChamberExtension;
+
+            BodyPartRecord brain =
+                pawn.health?.hediffSet?.GetBrain();
+
+            if (brain == null ||
+                extension == null ||
+                DefOfs.IndoctrinationChamber_BrainDamage == null ||
+                extension.brainDamageSeverity <= 0f)
+            {
+                return;
+            }
+
+            Hediff injury = HediffMaker.MakeHediff(
+                DefOfs.IndoctrinationChamber_BrainDamage,
+                pawn,
+                brain);
+
+            if (injury == null)
+            {
+                return;
+            }
+
+            injury.Severity = extension.brainDamageSeverity;
+
+            HediffComp_GetsPermanent permanentComp =
+                injury.TryGetComp<HediffComp_GetsPermanent>();
+
+            if (permanentComp != null)
+            {
+                permanentComp.IsPermanent = true;
+            }
+
+            pawn.health.AddHediff(injury, brain);
+
+            Messages.Message(
+                "IndoctrinationChamber_TreatmentBrainDamage"
+                .Translate(pawn.LabelShortCap),
+                new LookTargets(pawn),
+                MessageTypeDefOf.NegativeEvent);
+        }
+
+        /// <summary>
+        /// Clears treatment state after the chamber becomes empty.
+        /// </summary>
+        private void ResetTreatment()
+        {
+            ticksToFinish = -1;
             conversionReady = false;
         }
 
-        public override string GetInspectString()
+        #endregion
+
+        #region Occupant release
+
+        /// <inheritdoc/>
+        public override void Open()
         {
-            if (innerContainer.Count < 1)
+            // Vanilla Open invokes our virtual EjectContents method.
+            base.Open();
+
+            if (!HasAnyContents)
             {
-                return "IndoctrinationChamber_Empty".Translate();
+                ResetTreatment();
             }
-            if (ticksToFinish < 1 && innerContainer.Count >= 1)
-            {
-                return "IndoctrinationChamber_Finished".Translate();
-            }
-            return "IndoctrinationChamber_Progress".Translate() + ": " + ticksToFinish.TicksToDays().ToString("F3") + " days left.";
         }
 
+        /// <inheritdoc/>
+        public override void EjectContents()
+        {
+            if (!HasAnyContents)
+            {
+                ResetTreatment();
+                return;
+            }
+
+            if (Destroyed || !Spawned || Map == null)
+            {
+                return;
+            }
+
+            bool interrupted = !conversionReady;
+
+            // Snapshot occupants because the base method modifies
+            // innerContainer while releasing its contents.
+            List<Pawn> previousOccupants = innerContainer
+                .OfType<Pawn>()
+                .ToList();
+
+            // Vanilla applies cryptosleep sickness, slime, sound,
+            // and attempts to release the contained things.
+            base.EjectContents();
+
+            if (interrupted)
+            {
+                foreach (Pawn pawn in previousOccupants)
+                {
+                    if (innerContainer.Contains(pawn) ||
+                        pawn.Destroyed ||
+                        pawn.Dead ||
+                        !pawn.RaceProps.IsFlesh ||
+                        pawn.health == null ||
+                        DefOfs.GW_PersonaDisso == null)
+                    {
+                        continue;
+                    }
+
+                    // Roll only after actual premature release.
+                    if (Rand.Chance(
+                        EarlyEjectionDissociationChance))
+                    {
+                        pawn.health.AddHediff(
+                            DefOfs.GW_PersonaDisso);
+                    }
+                }
+            }
+
+            // A failed drop must not erase the active treatment.
+            if (!HasAnyContents)
+            {
+                ResetTreatment();
+            }
+        }
+
+        #endregion
+
+        #region Serialization
+
+        /// <inheritdoc/>
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref ticksToFinish, "ticksToFinish", -1);
-            Scribe_Values.Look(ref conversionReady, "conversionReady", false);
+
+            Scribe_Values.Look(
+                ref ticksToFinish,
+                "ticksToFinish",
+                -1);
+
+            Scribe_Values.Look(
+                ref conversionReady,
+                "conversionReady",
+                false);
         }
 
-        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        #endregion
+
+        #region Inspection and rendering
+
+        /// <inheritdoc/>
+        public override string GetInspectString()
+        {
+            string baseInspection = base.GetInspectString();
+
+            string treatmentInspection;
+
+            if (!HasAnyContents)
+            {
+                treatmentInspection =
+                    "IndoctrinationChamber_Empty".Translate();
+            }
+            else if (conversionReady)
+            {
+                treatmentInspection =
+                    "IndoctrinationChamber_Finished".Translate();
+            }
+            else if (Occupant == null ||
+                     Occupant.Dead ||
+                     Occupant.guest == null ||
+                     !Occupant.IsPrisonerOfColony ||
+                     Occupant.IsSubhuman)
+            {
+                treatmentInspection =
+                    "IndoctrinationChamber_TreatmentUnavailable".Translate();
+            }
+            else
+            {
+                float remainingDays =
+                    Math.Max(0, ticksToFinish).TicksToDays();
+
+                treatmentInspection =
+                    "IndoctrinationChamber_ProgressDays"
+                    .Translate(remainingDays.ToString("F3"));
+            }
+
+            if (string.IsNullOrEmpty(baseInspection))
+            {
+                return treatmentInspection;
+            }
+
+            return baseInspection + "\n" + treatmentInspection;
+        }
+
+        /// <inheritdoc/>
+        protected override void DrawAt(
+            Vector3 drawLoc,
+            bool flip = false)
         {
             base.DrawAt(drawLoc, flip);
-            if (chamberTopGraphic == null)
+
+            chamberTopGraphic ??=
+                ChamberExtension?.chamberTopGraphic?.Graphic;
+
+            if (chamberTopGraphic != null)
             {
-                chamberTopGraphic = this.def.GetModExtension<ChamberModExtension>().chamberTopGraphic.Graphic;
+                // Preserve the established chamber artwork offsets.
+                Vector3 topPosition =
+                    Position.ToVector3ShiftedWithAltitude(
+                        AltitudeLayer.BuildingOnTop);
+
+                topPosition += new Vector3(0f, 2f, 0.5f);
+
+                chamberTopGraphic.Draw(
+                    topPosition,
+                    Rot4.North,
+                    this);
             }
-            Vector3 pos = base.Position.ToVector3ShiftedWithAltitude(AltitudeLayer.BuildingOnTop);
-            pos = pos + new Vector3(0, 2, 0.5f);
-            chamberTopGraphic.Draw(pos, Rot4.North, this);
-            if (innerContainer.Count > 0)
+
+            Pawn pawn = Occupant;
+
+            if (pawn != null &&
+                !pawn.Destroyed &&
+                !pawn.Dead)
             {
-                Pawn p = innerContainer.First() as Pawn;
-                Vector3 pos2 = base.Position.ToVector3ShiftedWithAltitude(AltitudeLayer.BuildingBelowTop);
-                pos2 += new Vector3(0, 2, -0.15f);
-                p.Rotation = Rot4.South;
-                p.Drawer.renderer.RenderPawnAt(pos2, Rot4.South, neverAimWeapon: true);
+                Vector3 pawnPosition =
+                    Position.ToVector3ShiftedWithAltitude(
+                        AltitudeLayer.BuildingBelowTop);
+
+                pawnPosition += new Vector3(0f, 2f, -0.15f);
+
+                // Render south-facing without changing the pawn's
+                // actual rotation during rendering.
+                pawn.Drawer.renderer.RenderPawnAt(
+                    pawnPosition,
+                    Rot4.South,
+                    neverAimWeapon: true);
             }
         }
 
-        public override bool TryAcceptThing(Thing thing, bool allowSpecialEffects = true)
-        {
-            Pawn p = thing as Pawn;
-            if (p.IsColonist)
-            {
-                return false;
-            }
-            if (base.TryAcceptThing(thing, allowSpecialEffects))
-            {
-                if (allowSpecialEffects)
-                {
-                    SoundDefOf.CryptosleepCasket_Accept.PlayOneShot(new TargetInfo(base.Position, base.Map));
-                    Pawn pa = thing as Pawn;
-                    float res = pa.guest.Resistance;
-                    float multiplier = 1;
-                    if (res < 5)
-                    {
-                        multiplier = 1f;
-                    }
-                    else if (res < 10)
-                    {
-                        multiplier = 1.5f;
-                    }
-                    else if (res < 15)
-                    {
-                        multiplier = 2f;
-                    }
-                    else
-                    {
-                        multiplier = 2.5f;
-                    }
-                    ticksToFinish = (int)(daysToFinish * 60000 * multiplier);
-                }
-                return true;
-            }
-            return false;
-        }
+        #endregion
 
-        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn myPawn)
+        #region Player interaction
+
+        /// <inheritdoc/>
+        public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(
+            Pawn myPawn)
         {
+            // The chamber intentionally does not offer the vanilla
+            // self-entry cryptosleep action.
+            if (myPawn == null)
+            {
+                yield break;
+            }
+
             if (myPawn.IsQuestLodger())
             {
-                yield return new FloatMenuOption("CannotUseReason".Translate("CryptosleepCasketGuestsNotAllowed".Translate()), null);
+                yield return new FloatMenuOption(
+                    "CannotUseReason".Translate(
+                        "CryptosleepCasketGuestsNotAllowed".Translate()),
+                    null);
+
                 yield break;
             }
-            if (innerContainer.Count != 0)
+
+            if (HasAnyContents)
             {
                 yield break;
             }
-            if (!myPawn.CanReach(this, PathEndMode.InteractionCell, Danger.Deadly))
+
+            if (!myPawn.CanReach(
+                this,
+                PathEndMode.InteractionCell,
+                Danger.Deadly))
             {
-                yield return new FloatMenuOption("CannotUseNoPath".Translate(), null);
-                yield break;
+                yield return new FloatMenuOption(
+                    "CannotUseNoPath".Translate(),
+                    null);
             }
         }
 
+        /// <inheritdoc/>
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo gizmo in base.GetGizmos())
             {
-                if (gizmo is Command_Action cmd)
+                if (gizmo is Command_Action command)
                 {
-                    if (cmd.defaultLabel == "CommandPodEject".Translate())
-                        continue;
-
-                    if (innerContainer.Count > 0)
+                    // Replace only the inherited cryptosleep
+                    // ejection command.
+                    if (command.defaultLabel ==
+                        "CommandPodEject".Translate())
                     {
-                        Action originalAction = cmd.action;
-                        cmd.action = delegate
+                        continue;
+                    }
+
+                    // Preserve the vanilla development open command,
+                    // but warn only when treatment is unfinished.
+                    if (command.defaultLabel == "DEV: Open")
+                    {
+                        Action originalAction = command.action;
+
+                        command.action = () =>
                         {
-                            Messages.Message("Ending indoctrination early could have catastrophic side effects.", MessageTypeDefOf.CautionInput, historical: false);
+                            if (TreatmentInProgress)
+                            {
+                                Messages.Message(
+                                    "IndoctrinationChamber_EarlyEjectionWarning".Translate(),
+                                    MessageTypeDefOf.CautionInput,
+                                    historical: false);
+                            }
+
                             originalAction?.Invoke();
                         };
                     }
                 }
+
                 yield return gizmo;
             }
-            if (base.Faction == Faction.OfPlayer && innerContainer.Count > 0 && def.building.isPlayerEjectable)
+
+            if (Faction == Faction.OfPlayer &&
+                HasAnyContents &&
+                def.building.isPlayerEjectable)
             {
-                Command_Action command_Action = new Command_Action();
-                command_Action.action = delegate
+                yield return new Command_Action
                 {
-                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                        "Ending indoctrination early could have catastrophic side effects.",
-                        EjectContents));
+                    action = RequestEjection,
+
+                    defaultLabel = "IndoctrinationChamber_EjectOccupant".Translate(),
+
+                    defaultDesc = TreatmentInProgress
+                        ? "IndoctrinationChamber_EjectOccupantEarlyDesc".Translate()
+                        : "IndoctrinationChamber_EjectOccupantDesc".Translate(),
+
+                    hotKey = KeyBindingDefOf.Misc8,
+
+                    icon = ContentFinder<Texture2D>.Get(
+                        "UI/Commands/PodEject")
                 };
-                command_Action.defaultLabel = "Eject occupant";
-                command_Action.defaultDesc = "Release from the indoctrination chamber. Could have catastrophic side effects.";
-                if (innerContainer.Count == 0)
-                {
-                    command_Action.Disable("CommandPodEjectFailEmpty".Translate());
-                }
-                command_Action.hotKey = KeyBindingDefOf.Misc8;
-                command_Action.icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject");
-                yield return command_Action;
             }
-            if (DebugSettings.godMode && innerContainer.Count > 0 && !conversionReady)
-            {
-                Command_Action devFinish = new Command_Action();
-                devFinish.defaultLabel = "DEV: Finish now";
-                devFinish.defaultDesc = "Immediately completes the indoctrination cycle.";
-                devFinish.action = () => { ticksToFinish = 0; };
-                devFinish.icon = ContentFinder<Texture2D>.Get("UI/Buttons/DevRoot", false);
-                yield return devFinish;
-            }
-        }
 
-        public override void EjectContents()
-        {
-            ThingDef filth_Slime = ThingDefOf.Filth_Slime;
-            foreach (Thing item in (IEnumerable<Thing>)innerContainer)
+            if (DebugSettings.godMode &&
+                TreatmentInProgress)
             {
-                if (item is Pawn pawn)
+                yield return new Command_Action
                 {
-                    PawnComponentsUtility.AddComponentsForSpawn(pawn);
-                    pawn.filth.GainFilth(filth_Slime);
-                    if (pawn.RaceProps.IsFlesh && Rand.Chance(0.2f))
+                    defaultLabel = "IndoctrinationChamber_DevFinish".Translate(),
+
+                    defaultDesc =
+                        "IndoctrinationChamber_DevFinishDesc".Translate(),
+
+                    action = () =>
                     {
-                        pawn.health.AddHediff(DefOfs.GW_PersonaDisso);
-                    }
-                }
+                        CompleteTreatment(Occupant);
+                    },
+
+                    icon = ContentFinder<Texture2D>.Get(
+                        "UI/Buttons/DevRoot",
+                        false)
+                };
             }
-            if (!base.Destroyed)
-            {
-                SoundDefOf.CryptosleepCasket_Eject.PlayOneShot(SoundInfo.InMap(new TargetInfo(base.Position, base.Map)));
-            }
-            base.EjectContents();
         }
 
-        public static Building_CryptosleepCasket FindChamberFor(Pawn p, Pawn traveler, bool ignoreOtherReservations = false)
+        /// <summary>
+        /// Requests occupant release, confirming premature ejection.
+        /// </summary>
+        private void RequestEjection()
         {
-            foreach (ThingDef item in DefDatabase<ThingDef>.AllDefs.Where((ThingDef def) => def.GetModExtension<ChamberModExtension>() != null))
+            if (!HasAnyContents)
             {
-                Building_CryptosleepCasket building_CryptosleepCasket = (Building_CryptosleepCasket)GenClosest.ClosestThingReachable(p.PositionHeld, p.MapHeld, ThingRequest.ForDef(item), PathEndMode.InteractionCell, TraverseParms.For(traveler), 9999f, (Thing x) => !((Building_CryptosleepCasket)x).HasAnyContents && traveler.MapHeld.reservationManager.CanReserve(traveler, x, 1, -1, null, ignoreOtherReservations));
-                if (building_CryptosleepCasket != null)
+                return;
+            }
+
+            if (!TreatmentInProgress)
+            {
+                EjectContents();
+                return;
+            }
+
+            // Retain the expected occupant so an outdated dialog cannot
+            // accidentally release a newly admitted prisoner.
+            Pawn expectedOccupant = Occupant;
+
+            Find.WindowStack.Add(
+                Dialog_MessageBox.CreateConfirmation(
+                    "IndoctrinationChamber_EarlyEjectionWarning".Translate(),
+                    () =>
+                    {
+                        if (Occupant == expectedOccupant &&
+                            !Destroyed &&
+                            Spawned)
+                        {
+                            EjectContents();
+                        }
+                    }));
+        }
+
+        #endregion
+
+        #region Chamber selection
+
+        /// <summary>
+        /// Finds a reachable, available indoctrination chamber.
+        /// </summary>
+        /// <param name="p">The prospective occupant.</param>
+        /// <param name="traveler">The pawn carrying the occupant.</param>
+        /// <param name="ignoreOtherReservations">
+        /// Whether reservations held by other pawns may be ignored.
+        /// </param>
+        /// <returns>
+        /// An available chamber, or null when none can be reached.
+        /// </returns>
+        public static Building_CryptosleepCasket FindChamberFor(
+            Pawn p,
+            Pawn traveler,
+            bool ignoreOtherReservations = false)
+        {
+            if (!IsEligibleForTreatment(p) ||
+                traveler == null ||
+                traveler.Destroyed ||
+                traveler.Dead ||
+                p.MapHeld == null ||
+                traveler.MapHeld != p.MapHeld)
+            {
+                return null;
+            }
+
+            bool queuing =
+                KeyBindingDefOf.QueueOrder.IsDownEvent;
+
+            Building_Chamber closest = null;
+            float closestDistanceSquared = float.MaxValue;
+
+            foreach (ThingDef chamberDef in
+                DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (chamberDef.thingClass == null ||
+                    !typeof(Building_Chamber).IsAssignableFrom(
+                        chamberDef.thingClass) ||
+                    chamberDef.GetModExtension<ChamberModExtension>() == null)
                 {
-                    return building_CryptosleepCasket;
+                    continue;
+                }
+
+                Thing candidate = GenClosest.ClosestThingReachable(
+                    p.PositionHeld,
+                    p.MapHeld,
+                    ThingRequest.ForDef(chamberDef),
+                    PathEndMode.InteractionCell,
+                    TraverseParms.For(traveler),
+                    9999f,
+                    thing =>
+                        thing is Building_Chamber chamber &&
+                        chamber.Faction == Faction.OfPlayer &&
+                        !chamber.IsForbidden(traveler) &&
+                        chamber.Accepts(p) &&
+                        (!queuing || !traveler.HasReserved(chamber)) &&
+                        traveler.CanReserve(
+                            chamber,
+                            1,
+                            -1,
+                            null,
+                            ignoreOtherReservations));
+
+                if (candidate is not Building_Chamber available)
+                {
+                    continue;
+                }
+
+                float distanceSquared =
+                    (available.Position - p.PositionHeld)
+                    .LengthHorizontalSquared;
+
+                if (distanceSquared < closestDistanceSquared)
+                {
+                    closest = available;
+                    closestDistanceSquared = distanceSquared;
                 }
             }
-            return null;
+
+            return closest;
         }
+
+        #endregion
     }
 }
