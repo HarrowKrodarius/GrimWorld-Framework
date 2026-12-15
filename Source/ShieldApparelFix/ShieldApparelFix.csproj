@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        Maintained RimWorld 1.7 migration of the original
+        GrimWorld ShieldApparel implementation.
+
+        Shared .NET 10 and deterministic build configuration
+        is inherited from Source/Directory.Build.props.
+    -->
+
+    <PropertyGroup>
+        <AssemblyName>ShieldApparel</AssemblyName>
+        <RootNamespace>ShieldApparel</RootNamespace>
+
+        <!-- Preserve the original assembly metadata. -->
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+        <!-- Keep compilation output outside the active distribution. -->
+        <OutputPath>bin/$(Configuration)/</OutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorldPath)/Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorldPath)/UnityStubs.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="0Harmony">
+            <HintPath>$(HarmonyPath)</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+</Project>

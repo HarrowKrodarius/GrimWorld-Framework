@@ -34,6 +34,7 @@ PROJECTS=(
     "Source/GWParryShield/GWParryShield.csproj"
     "Source/gwrulers/gwrulers.csproj"
     "Source/ItemPainter/GW4KArmor/GW4KArmor.csproj"
+    "Source/ShieldApparelFix/ShieldApparelFix.csproj"
     "Source/WeaponSwitch/WeaponSwitch.csproj"
 )
 
@@ -41,6 +42,11 @@ PROJECTS=(
 # which differs from its distributed filename.
 GARAGE_DOOR_PROJECT="Source/GWGarageDoors/GWGarageDoors.csproj"
 GARAGE_DOOR_OUTPUT="Source/GWGarageDoors/bin/Release"
+
+# Preserve the original shield assembly identity while distributing
+# the maintained implementation under its historical filename.
+SHIELD_APPAREL_PROJECT="Source/ShieldApparelFix/ShieldApparelFix.csproj"
+SHIELD_APPAREL_OUTPUT="Source/ShieldApparelFix/bin/Release"
 
 LEGACY_QUEST_PROJECT="Source/Quests/eridanus_quests/eridanus_quests/eridanus_quests.csproj"
 
@@ -58,6 +64,7 @@ COMPILED_ASSEMBLIES=(
     "GWGarageDoors.dll"
     "GWParryShield.dll"
     "gwrulers.dll"
+    "ShieldApparelFix.dll"
     "WeaponSwitch.dll"
 )
 
@@ -71,7 +78,6 @@ LEGACY_ASSEMBLIES=(
     "HediffStageAttackProgress.dll"
     "OnAttackHediff.dll"
     "RecipeMod.dll"
-    "ShieldApparelFix.dll"
     "XpDrain.dll"
 )
 
@@ -368,6 +374,40 @@ distribute_garage_door_assembly() {
     echo "[PASS] Distributed files match compilation output."
 }
 
+# Distribute the maintained shield rendering assembly while preserving
+# its original internal assembly identity and distributed filename.
+distribute_shield_apparel_assembly() {
+    print_section "DISTRIBUTING SHIELD APPAREL ASSEMBLY"
+
+    local extension source target
+
+    # Do not allow both internal and historical filenames to be active.
+    if [[ -n "$(find_assembly "$ACTIVE_DIR" "ShieldApparel.dll")" ]]; then
+        fail "Unexpected ShieldApparel.dll in active distribution."
+    fi
+
+    # Verify the complete output before replacing any distributed file.
+    for extension in dll xml deps.json; do
+        source="$SHIELD_APPAREL_OUTPUT/ShieldApparel.$extension"
+
+        [[ -s "$source" ]] ||
+            fail "Shield apparel build output missing or empty: $source"
+    done
+
+    # Distribute all maintained project artifacts.
+    for extension in dll xml deps.json; do
+        source="$SHIELD_APPAREL_OUTPUT/ShieldApparel.$extension"
+        target="$ACTIVE_DIR/ShieldApparelFix.$extension"
+
+        cp -f -- "$source" "$target"
+
+        cmp -s "$source" "$target" ||
+            fail "Distributed shield apparel artifact differs from build output: $target"
+
+        echo "[PASS] Shield apparel artifact distributed: $target"
+    done
+}
+
 build_framework() {
     local project
 
@@ -383,6 +423,8 @@ build_framework() {
 
         if [[ "$project" == "$GARAGE_DOOR_PROJECT" ]]; then
             distribute_garage_door_assembly
+        elif [[ "$project" == "$SHIELD_APPAREL_PROJECT" ]]; then
+            distribute_shield_apparel_assembly
         fi
     done
 }
