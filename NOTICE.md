@@ -91,7 +91,10 @@ Contributions to this continuation include:
 - Individual apparel color and pattern customization.
 - Improved chapter and custom palette functionality.
 - Apparel mask discovery and clipboard resolution fixes.
-- Reconstruction of the ExplosiveJump source project.
+- Reconstruction of the ExplosiveJump, GarageDoors, WeaponSwitch and ShieldApparelFix source projects.
+- Maintained equipment restriction, parry and Chamber compatibility corrections.
+- Shared definition ownership and conditional patch corrections.
+- Isolated runtime diagnostic tooling (not part of the distributed Framework).
 - Framework compatibility improvements.
 - Bug fixes and performance improvements.
 - Centralized MSBuild configuration.
@@ -188,6 +191,10 @@ redistribution permissions remain subject to review.
 The reconstruction does not imply ownership of the
 original implementation.
 
+### GarageDoors, WeaponSwitch and ShieldApparelFix
+
+These components were reconstructed using retained original implementations as references. Their original functionality and contributions remain attributed to the respective original rights holders. BlackMarket420 is credited for original weapon stance switching in the documented contributor list above; this does not establish exclusive authorship of the entire WeaponSwitch assembly. Component-specific authorship and redistribution permissions remain subject to review. The redundant historical Vehicles_of_Grimworld implementation is excluded from the active 1.7 distribution, but historical files remain preserved. The continuation does not claim ownership of original implementations.
+
 ### Legacy Quest System
 
 Original contributor: Eridanus22.
@@ -203,7 +210,7 @@ and applicable licensing requirements.
 
 ### Retained Legacy Assemblies
 
-The RimWorld 1.7 Framework retains thirteen original
+The RimWorld 1.7 Framework retains nine original
 binary-only assemblies from the historical RimWorld 1.6
 distribution.
 

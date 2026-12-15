@@ -26,7 +26,7 @@ The initial development priority is restoring the existing GrimWorld collection 
 
 | RimWorld Version | Status |
 | --- | --- |
-| 1.7 | Current development target; initial migration and final smoke testing passed |
+| 1.7 | Current development target; maintained build and targeted runtime regressions passed; release validation ongoing |
 | 1.6 and earlier | Historical files retained; not actively maintained |
 | Future versions | Planned on a best-effort basis |
 
@@ -51,7 +51,7 @@ The original legacy quest system is preserved separately and is currently inacti
 
 ### RimWorld 1.7 and .NET 10 Migration
 
-- Migrated all 11 original available C# projects to SDK-style projects targeting .NET 10.
+- Migrated all 11 original available C# projects to SDK-style projects targeting .NET 10, including the isolated quest project.
 - Updated game, rendering and Harmony assembly references for RimWorld 1.7.
 - Standardized active assembly build output to `1.7/Assemblies/`.
 - Prevented referenced game libraries from being copied into the distribution.
@@ -77,21 +77,30 @@ Shader source can be inspected, modified and maintained independently of the C# 
 
 ### Legacy Components and Source Transparency
 
-All 11 original available C# projects have been migrated to .NET 10, alongside one reconstructed component.
+The active RimWorld 1.7 distribution contains 23 DLLs and 50 total assembly-directory files.
 
-The active RimWorld 1.7 distribution currently contains 24 assemblies.
-
-| Assembly Category | Count |
+| Assembly category | Count |
 | --- | ---: |
-| Compiled original source projects | 10 |
-| Reconstructed source projects | 1 |
-| Retained original legacy assemblies | 13 |
-| **Total active assemblies** | **24** |
-| Inactive migrated source projects | 1 |
+| Maintained original source projects | 10 |
+| Reconstructed components (ExplosiveJump, GarageDoors, WeaponSwitch, ShieldApparelFix) | 4 |
+| Retained original legacy assemblies | 9 |
+| **Total active DLLs** | **23** |
+| Isolated migrated quest project | 1 |
 
-The remaining original legacy assemblies are retained rather than rewritten unnecessarily. Their runtime compatibility and component-specific redistribution rights remain subject to review.
+Working legacy assemblies remain unchanged during the existing module migrations unless they cause a release-blocking defect. General modernization is planned for Phase 03, after the initial collection release. Source availability and redistribution clearance are not claimed for every historical assembly.
 
-Source availability is not claimed for every historical assembly.
+### Shared Gameplay Compatibility
+
+- Reconstructed and consolidated garage door functionality, preserving original namespaces, jobs and serialized state. Core owns garage buildings; Framework owns reusable jobs and designations. Six variants and 20 save/load checks passed; actual vehicle passage and additional lifecycle paths remain untested.
+- Corrected conditional mod detection and shared XML ownership. Existing `Logic="All"` behavior has not been implemented; current matching remains OR-based.
+- Restored Indoctrination Chamber processing, eligibility, transport and release safeguards, shared definitions and localization. Natural completion, canceled transport and occupied destruction remain follow-up tests.
+- Reconstructed WeaponSwitch without a direct Combat Extended assembly reference. Targeted startup and gameplay tests passed with and without CE in the tested setup; exceptional and optional paths remain unverified.
+- Corrected maintained equipment restriction and shield parry handling; 19 gameplay checks passed, two deferred. Dedicated persistence and cooldown serialization remain to be verified.
+- Reconstructed ShieldApparelFix, replacing periodic apparel refresh with draft-state graphics invalidation while preserving original shield visibility. All 22 manual regression checks passed, including painter compatibility, combat and dedicated save/reload.
+
+The ShieldApparel change is integrated into staging. All 50 distribution files reproduced byte-for-byte in the current development environment. The existing painter remains unchanged by this reconstruction.
+
+The independent RuntimeTestRunner supports isolated startup and registration checks. It is development tooling, not a player dependency or part of the production distribution.
 
 #### ExplosiveJump
 
@@ -198,7 +207,11 @@ The missing textures have been restored in Talons of the Emperor and successfull
 
 Combat Extended and Vanilla Expanded Framework are not mandatory Framework dependencies.
 
+Combat Extended supports RimWorld 1.7. For most existing GrimWorld modules, Combat Extended compatibility is provided by patches maintained by the Combat Extended team. Native GrimWorld compatibility may be introduced in the future but is not required for the initial Workshop release. See [COMPATIBILITY.md](COMPATIBILITY.md) for supported modules and current limitations.
+
 Individual content modules may have their own requirements.
+
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
 
 Future Genetics and Psychic Frameworks will be developed as separate components and will not be mandatory dependencies of the main GrimWorld Framework.
 
@@ -212,7 +225,7 @@ Future Genetics and Psychic Frameworks will be developed as separate components 
 
 ### Steam Workshop
 
-A public Steam Workshop release is planned after the Framework and existing content modules have been restored, tested and reviewed for redistribution permissions.
+The initial collection-wide Steam Workshop release is Phase 02, after Phase 01 restores Framework, Core Imperialis and the eight other existing content modules (excluding Undying Legions). Framework is published first, followed by Core and dependent modules. Publication remains subject to testing and redistribution permissions.
 
 The continuation is currently under development.
 
@@ -236,12 +249,16 @@ Maintaining this package ID allows dependent modules to recognize the continuati
 | Original apparel painter | Retained |
 | Multi-apparel painter | Implemented; acceptance testing passed |
 | ExplosiveJump | Reconstructed; normal gameplay and midflight save/load passed |
-| Legacy gameplay assemblies | Retained unchanged; module-specific runtime verification pending |
+| Legacy gameplay assemblies | Nine retained; targeted consumer testing during migration, general modernization after release |
+| Garage doors | Consolidated; six variants and save/load tested within accepted scope |
+| Indoctrination Chamber | Reconstructed and tested within accepted scope; lifecycle follow-up pending |
+| WeaponSwitch | Reconstructed; targeted CE/no-CE tests passed |
+| ShieldApparelFix | Reconstructed; 22/22 gameplay regression tests passed |
 | Shield parry, equipped auras and settings persistence | Basic in-game tests passed |
 | Vulkan's Autoforge | Placement verified; crafting deferred to Masters of Mankind |
 | Legacy quest system | Migrated but intentionally inactive |
 | Existing GrimWorld content modules | Individual migration and testing required |
-| Combat Extended | Optional; compatibility audit required |
+| Combat Extended | Optional; compatible with most modules through CE-maintained patches, with module-specific limitations |
 | Vanilla Expanded Framework | Optional; compatibility testing required |
 | Genetics Framework | Planned separate framework |
 | Psychic Framework | Planned separate framework |
@@ -292,34 +309,25 @@ For confirmed third-party compatibility, see
 
 ## Development Status and Roadmap
 
-The initial source migration and build are complete, and apparel rendering and live customization have been demonstrated in-game.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Core Imperialis is the current content migration priority. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
-The unified Release build compiled all 12 source projects (11 active and one isolated quest project) with zero errors and seven warnings: six in ColorPicker and one in CraftingLimit, all relating to unused members. Two consecutive builds produced identical SHA256 hashes for all 24 active DLLs in the current development environment.
+The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
-Basic Framework smoke tests have passed, including original and multi-apparel painting, Shield Host mask restoration, shield parry, equipped auras, settings persistence, normal explosive jumps and midflight save/load. Autoforge placement was verified; full crafting, chamber and ability tests are deferred to their consuming modules. The final runtime check of the rebuilt distribution has also passed.
+Targeted standalone and Framework + Core startup, rendering, equipment and gameplay testing has passed within the documented scopes. This does not establish full module, historical-save or CE compatibility. Native allocation warnings observed during full-mod shutdown remain unattributed; not all startup errors have an independently matched pre-change baseline.
 
-The inactive legacy quest project has also been successfully compiled independently with zero errors and zero warnings.
+### Development Order
 
-### Initial Development Priorities
+1. Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions. Complete essential regression tests, preserve functioning legacy code, and resolve release-blocking defects.
+2. Initial Steam Workshop release of the restored collection, subject to permission and release checks.
+3. Modernize remaining legacy code and address technical debt.
+4. Develop the optional Genetics Framework and foundational racial systems.
+5. Restore Undying Legions, subject to redistribution permission.
+6. Introduce advanced genetic and biological updates to existing modules.
+7. Develop the optional Psychic Framework.
+8. Restore legacy quest and Deathwatch systems.
+9. Pursue further faction and gameplay expansions.
 
-1. Multi-apparel painter acceptance testing (completed).
-2. Verify removal of the inactive legacy quest assembly (distribution verified; broader old-save compatibility not established).
-3. Establish the permanent development branching workflow (completed).
-4. Final rebuilt-distribution smoke testing (completed); detailed module-specific regression tests remain part of module restoration.
-5. Restore the existing released GrimWorld content modules.
-6. Finalize licensing, contributor attribution and release preparation.
-7. Publish the restored collection on Steam Workshop.
-
-### Post-Release Development
-
-After the initial release, planned projects include:
-
-- A separate Genetics Framework, investigating established systems such as Humanoid Alien Races and Biotech.
-- Restoration and continuation of Undying Legions, subject to redistribution permission.
-- A separate optional Psychic Framework.
-- Advanced Astartes, Custodes and Imperial abhuman biological systems.
-- Restoration of the original parent-faction and Deathwatch quest systems.
-- Further faction-specific gameplay and content expansions.
+See the [collection roadmap](ROADMAP.md) for milestones and [module directory](MODULES.md) for status. Repository and file structure standardization belongs in Phase 01, not Phase 03.
 
 ### Continuous Development
 
@@ -369,7 +377,7 @@ bash Source/build.sh --rebuild
 bash Source/build.sh --verify
 ```
 
-The unified build compiles eleven active projects through eight top-level targets, resolves internal project dependencies, and verifies all 24 active DLLs. Original binary-only components are preserved unchanged. See [BUILDING.md](BUILDING.md) and [ASSEMBLIES.md](ASSEMBLIES.md).
+The unified build compiles 14 maintained assemblies through 11 top-level targets, resolves internal project dependencies, and verifies all 23 active DLLs. The nine retained original binary-only components are preserved unchanged. See [BUILDING.md](BUILDING.md) and [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ### Building the Inactive Legacy Quest Project
 
@@ -443,6 +451,8 @@ This branching strategy is intended to be adopted across the maintained GrimWorl
 
 ### Development Guidelines
 
+Use the [repository and file structure standard](ROADMAP.md#repository-and-file-structure-standard) during module migration. Preserve historical content and avoid unnecessary reorganizations of already compliant files.
+
 New or modified C# code should follow these conventions:
 
 - American English naming.
@@ -471,7 +481,7 @@ Existing content modules should retain their individual identities wherever prac
 
 Shared functionality may be consolidated without unnecessarily merging content modules.
 
-The main GrimWorld Framework should remain focused on reusable technical and gameplay functionality.
+The main GrimWorld Framework should remain focused on reusable technical and gameplay functionality. See the repository standard in [ROADMAP.md](ROADMAP.md).
 
 ### Keep Optional Dependencies Optional
 
@@ -580,7 +590,7 @@ Credit for the original architecture, gameplay systems, source code, assets, tex
 
 This continuation exists because of their work and does not claim ownership of their contributions.
 
-Existing individual and third-party credits remain applicable. Detailed component-level attribution review is ongoing.
+Existing individual and third-party credits remain applicable. Detailed component-level attribution review is ongoing. See [NOTICE.md](NOTICE.md) for the documented original contributors, including Clashgore, Maxim, Alite, Epicguru, Telefonmast, BlackMarket420, Taranchuk, Sandwish and Eridanus22.
 
 The preserved legacy quest system includes original development contributions from Eridanus22.
 

@@ -55,7 +55,7 @@ MSBuild builds ColorPicker automatically. Similarly, building Chamber builds Gri
 
 ## Output and verification
 
-Active output: `1.7/Assemblies/`. Expected inventory: 11 source-built DLLs plus 13 original binary-only DLLs. XML documentation and dependency metadata are retained for the maintained projects. Debug information is embedded in the rebuilt assemblies.
+Active output: `1.7/Assemblies/`. Expected inventory: 14 maintained DLLs produced through 11 top-level build targets, plus nine original binary-only DLLs (23 DLLs total). There are 14 XML documentation files and 13 dependency manifests, for 50 total files. XML documentation and dependency metadata are retained for the maintained projects. Debug information is embedded in the rebuilt assemblies. GarageDoors is distributed as GWGarageDoors.dll and .xml; ShieldApparel is distributed as ShieldApparelFix.dll, .xml and .deps.json. Internal assembly identities are preserved.
 
 The script verifies the DLL inventory and compares each retained legacy DLL with its 1.6 counterpart before and after compilation. It does not establish runtime compatibility, independently authenticate upstream provenance, or verify redistribution rights. See [ASSEMBLIES.md](ASSEMBLIES.md).
 
@@ -77,7 +77,7 @@ find 1.7/Assemblies -maxdepth 1 -type f -iname '*.dll' -print0 | sort -z | xargs
 diff -u /tmp/gw-before.sha256 /tmp/gw-after.sha256
 ```
 
-The December 14, 2026 audit passed with identical hashes for all 24 active DLLs using SDK 10.0.400. Cross-machine reproducibility and isolated quest DLL hash repeatability have not been independently verified.
+The December 15, 2026 post-commit rebuild reproduced all 50 accepted runtime files using SDK 10.0.400. The example above checks DLLs only; compare every distribution file for full artifact reproducibility. Cross-machine reproducibility and isolated quest DLL hash repeatability have not been independently verified.
 
 ## Known compiler warnings
 
@@ -97,6 +97,8 @@ These unused-member warnings are retained rather than removing potentially relev
 
 ## Development workflow
 
-Build and review changes on a dedicated branch before integration into staging. Review Git diffs, ensure no unrelated binaries or generated obj/bin files are staged, and verify in-game behavior before promoting a build. Historical version directories are preserved; the current build targets RimWorld 1.7 only.
+Build and review changes on a dedicated branch before integration into staging. Review Git diffs, ensure no unrelated binaries or generated obj/bin files are staged, and verify in-game behavior before promoting a build. Historical version directories are preserved; the current build targets RimWorld 1.7 only. Keep source and distribution commits separate; combine publication and staging integration after successful validation. Preserve the accepted distribution before rebuilding and investigate differences only when they arise. The independent RuntimeTestRunner is development-only and not shipped with the mod.
+
+Git currently stores ShieldApparel generated text with LF and checks it out with CRLF on the tested machine. Do not manually edit generated XML to remove whitespace-only lines. Standardize line endings during Phase 01 after reviewing the effects on reproducibility. See the [repository standard](ROADMAP.md#repository-and-file-structure-standard).
 
 See [README.md](README.md), [ROADMAP.md](ROADMAP.md) and [NOTICE.md](NOTICE.md).

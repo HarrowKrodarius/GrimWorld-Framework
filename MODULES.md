@@ -14,11 +14,17 @@ through the appropriate GrimWorld frameworks.
 - ⚪ **Pending:** Migration has not yet started.
 - 🔵 **Planned:** Future development or restoration project.
 
+## Dependency and Release Model
+
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
+
+Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes Genetics, Phase 05 restores Undying Legions, Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
+
 ## Main Framework
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Complete; initial migration and smoke testing passed | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟡 Maintained migration and targeted tests passed; release validation pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
 
 ## Existing Content Modules
 
@@ -27,7 +33,7 @@ Steam Workshop release plan.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
+| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟡 In progress; essential lifecycle and release preparation pending | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
 | Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
 | Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
 | Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
