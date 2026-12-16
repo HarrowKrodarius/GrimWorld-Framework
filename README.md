@@ -307,6 +307,20 @@ For development priorities, see [ROADMAP.md](ROADMAP.md).
 For confirmed third-party compatibility, see
 [COMPATIBILITY.md](COMPATIBILITY.md).
 
+## Central Development Project
+
+The public [GrimWorld Development Project](https://github.com/users/HarrowKrodarius/projects/2) is the central development tracker for the entire unofficial continuation.
+
+It covers all 11 existing GrimWorld module repositories, the independent RuntimeTestRunner and the shared GitHub community infrastructure repository.
+
+Development stages, task types, priorities, acceptance and release readiness are tracked independently.
+
+Community reports enter Needs Triage. Maintainer-approved work proceeds through investigation, implementation, validation and integration. Closing an issue or merging a pull request does not automatically establish technical acceptance.
+
+The project includes nine dedicated development, roadmap, compatibility, community reporting and release readiness views.
+
+The project tracks development progress; its public availability does not indicate that the continuation is ready for Steam Workshop distribution.
+
 ## Development Status and Roadmap
 
 Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis and Angels of Death have completed technical acceptance within their documented Phase 01 scopes. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
@@ -472,6 +486,18 @@ Urgent fixes can be developed from `main` and merged back into `staging` after r
 
 This branching strategy is intended to be adopted across the maintained GrimWorld repositories.
 
+### Task Organization
+
+Each distinct development task resets its step numbering and uses the following convention:
+
+`Module - Type: Task - Step 01: Action`
+
+Task types include Feature, Fix, Refactor, Migration, Compatibility, Documentation, Test and Release.
+
+The four primary development stages are investigation, implementation, validation, and commit and integration.
+
+Technical acceptance and release readiness remain separate decisions.
+
 ### Collection Documentation Synchronization
 
 Framework is the central documentation hub for the collection.
@@ -557,6 +583,18 @@ Verify applicable licensing and redistribution permissions before public distrib
 
 ## Bug Reports and Contributions
 
+Shared [community reporting infrastructure](https://github.com/HarrowKrodarius/.github) provides seven inherited issue forms covering bugs, compatibility, feature requests, rendering, gameplay balance, documentation and crash/performance reports.
+
+Eight standardized reporting labels are available across all 13 participating repositories. Existing unrelated labels are preserved.
+
+Submit reports to the repository responsible for the affected functionality. Community reports carrying the `needs-triage` label are collected by the central development project.
+
+The centralized GitHub Actions workflow scans participating repositories hourly and supports manual synchronization and dry runs. It adds eligible open issues without duplicating existing items or replacing development metadata.
+
+Scheduled execution may be delayed or disabled by GitHub inactivity policies. Credential expiration and access permissions require maintainer oversight.
+
+A dedicated Discord community server must be established before the initial Workshop release. GitHub remains the authoritative development and issue tracker.
+
 Bug reports, suggestions, compatibility testing, documentation, localization and code contributions are welcome.
 
 Artists interested in helping with textures, graphics or other visual assets are also welcome to reach out.
@@ -574,9 +612,9 @@ When reporting an issue, please include:
 - Relevant `Player.log` output.
 - Screenshots where appropriate.
 
-Use the [continuation issue tracker](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues) when enabled, rather than reporting continuation-specific problems to the original development team.
+Use the [continuation issue tracker](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues), rather than reporting continuation-specific problems to the original development team.
 
-Module-specific issues should preferably be reported in their respective continuation repositories once those repositories are actively maintained.
+Module-specific issues should preferably be reported in their respective continuation repositories.
 
 Contributions must respect applicable licenses and retain attribution notices.
 
@@ -645,6 +683,9 @@ Responsible for the RimWorld 1.7 migration, technical modernization, new functio
 - [Unofficial Framework continuation repository](https://github.com/HarrowKrodarius/GrimWorld-Framework)
 - [Maintainer GitHub profile](https://github.com/HarrowKrodarius)
 - [Development roadmap](ROADMAP.md)
+- [Central development project](https://github.com/users/HarrowKrodarius/projects/2)
+- [Community reporting infrastructure](https://github.com/HarrowKrodarius/.github)
+- [RuntimeTestRunner](https://github.com/HarrowKrodarius/RimWorld-RuntimeTestRunner)
 - [Module list](MODULES.md)
 - [Mod compatibility list](COMPATIBILITY.md)
 - [Build instructions](BUILDING.md)
@@ -672,7 +713,13 @@ Applicable redistribution permissions, including those for reconstructed and ret
 
 The original Framework's published license is not automatically assumed to cover every content module, unreleased development project or separately licensed third-party component.
 
-Individual content repositories will undergo their own licensing and attribution review.
+The [original published GrimWorld collection](https://steamcommunity.com/sharedfiles/filedetails?id=3017381349) declares CC BY-NC-SA 4.0 licensing. Collection-level evidence supports the licensing review but does not independently establish the coverage of every individual asset, assembly or module.
+
+Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
+
+Hammer of the Imperium requires further confirmation of individual module license coverage. Undying Legions requires a separate release-history and licensing investigation.
+
+These outstanding requirements are tracked in the central development project.
 
 The project's license does not grant rights to material beyond those held by its respective rights holders.
 

@@ -33,6 +33,50 @@ The initial development priority is restoring the existing released collection b
 
 Framework and Core are the current foundation milestone, not a separate public release phase. Phase 02 follows restoration of the entire initial collection. The exact order of the remaining module migrations is determined by dependencies and complexity. Critical defects may be fixed whenever encountered; general legacy modernization waits until Phase 03.
 
+## Central Development Infrastructure
+
+The public [GrimWorld Development Project](https://github.com/users/HarrowKrodarius/projects/2) tracks collection restoration, compatibility, infrastructure, release preparation and future expansions.
+
+### Accepted GitHub Infrastructure
+
+- [x] Establish shared account-wide issue reporting templates.
+- [x] Implement seven issue forms and eight standardized reporting labels.
+- [x] Verify template inheritance and repository label availability.
+- [x] Establish the central development project.
+- [x] Configure development stages, custom fields and nine project views.
+- [x] Populate the initial collection development backlog.
+- [x] Configure maintainer-controlled project acceptance workflows.
+- [x] Implement centralized community report intake across all 13 participating repositories.
+- [x] Verify hosted dry runs, live intake, automatic triage assignment and duplicate protection.
+- [x] Integrate the SHA-pinned Node.js 24 checkout dependency.
+- [x] Link all participating repositories to the central project.
+- [x] Complete automated and manual publication review.
+- [x] Publish the central development project.
+
+The accepted community infrastructure repository baseline is `6da1613199ba40742762be97d8558281b6e7ca78`.
+
+The original acceptance inventory contains 45 development items, 23 fields and nine views. The inventory is expected to evolve as new tasks and community reports are accepted.
+
+Issue template rendering and label availability have been verified. Actual issue-form submission and automatic label assignment through the form itself were not separately tested.
+
+The centralized workflow passed controlled live intake testing. Its temporary public test issue was closed and removed from the project. Scheduled execution itself was not independently exercised during acceptance.
+
+### Development Tooling Follow-up
+
+- [ ] Implement safe RuntimeTestRunner temporary artifact cleanup and retention controls.
+- [ ] Investigate Git-aware integrity checks and reusable isolated gameplay sessions.
+- [ ] Improve XML validation and release packaging where justified.
+
+Preserve acceptance evidence, original environment backups and protected runtime distributions during tooling maintenance.
+
+### Future Organization Migration
+
+Migration to a dedicated GitHub organization may be considered as contributor participation grows.
+
+Repository transfers and project migration are separate operations. Verify project fields, item metadata, views, credentials, workflow permissions, community template inheritance, repository links and automation after any ownership change.
+
+Organization migration is not a prerequisite for the current restoration or initial release.
+
 ## Phase 01 - Existing Collection Restoration and Standardization
 
 ### Standard module migration process
@@ -435,8 +479,14 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Complete content module acceptance testing.
 - [ ] Resolve critical compatibility issues.
 - [ ] Verify applicable redistribution permissions.
+- [ ] Confirm individual module license coverage using original published licensing evidence.
+- [ ] Investigate outstanding Hammer of the Imperium module-specific license coverage.
+- [ ] Add appropriate repository-level license documentation where coverage is established.
 - [ ] Complete individual contributor attribution.
-- [ ] Review third-party components and licenses.
+- [ ] Review third-party components, retained assemblies, assets and intellectual property requirements.
+- [ ] Establish the dedicated GrimWorld Discord community before Workshop publication.
+- [ ] Configure Discord rules, permissions, moderation, announcements, support and contributor/tester channels.
+- [ ] Verify the Discord invitation and link community documentation, GitHub and Workshop pages.
 - [ ] Finalize README files.
 - [ ] Finalize NOTICE files.
 - [ ] Prepare module-specific changelogs.
@@ -447,13 +497,29 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Verify clean installation procedures.
 - [ ] Document known limitations.
 
+### Optional Documentation and Wiki Generation
+
+Investigate automated player-facing documentation during Phase 02. This is an optional milestone, not a mandatory prerequisite for the initial Workshop release.
+
+- [ ] Evaluate GitHub Pages with MkDocs and GitHub Wiki publication.
+- [ ] Design a shared documentation generator for the GrimWorld collection.
+- [ ] Generate module, item, equipment, research, recipe and faction reference pages from supported definitions.
+- [ ] Resolve XML inheritance, conditional content loading, patches and localization where practical.
+- [ ] Distinguish static definition data from behavior requiring runtime or source-code investigation.
+- [ ] Maintain manually authored installation and gameplay guides separately from generated pages.
+- [ ] Support version-aware documentation and source revision references.
+- [ ] Validate generated links, definition references and applicable asset attribution.
+- [ ] Establish automated publication following maintainer acceptance.
+
+Existing repository Markdown remains the authoritative development documentation until an alternative has been implemented and accepted.
+
 ### Public Release
 
 - [ ] Publish the GrimWorld Framework continuation.
 - [ ] Publish restored content modules where permissions allow.
 - [ ] Create a GrimWorld Unofficial Continuation Workshop collection.
 - [ ] Provide GitHub source and issue tracker links.
-- [ ] Establish dedicated community support channels.
+- [ ] Verify the dedicated Discord community support channels are operational before publication.
 - [ ] Establish bug reporting guidelines.
 - [ ] Collect community feedback.
 - [ ] Address post-release issues.
