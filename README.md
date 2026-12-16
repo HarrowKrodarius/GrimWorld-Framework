@@ -287,7 +287,8 @@ The unofficial continuation encompasses the existing GrimWorld
 collection, with each module maintained in its own repository.
 
 The collection currently consists of 11 repositories, with two
-additional frameworks planned for future development.
+additional frameworks planned for future development. A conditional future
+Adeptus Mechanicus module is listed separately and is not an existing repository.
 
 **[View the complete GrimWorld Module List](MODULES.md)**
 
@@ -297,7 +298,7 @@ The module list contains:
 - Original and continuation repository links.
 - Individual module descriptions.
 - Current migration and development statuses.
-- Planned additional frameworks.
+- Planned additional frameworks and conditional future modules.
 
 Individual modules retain their original identities, package IDs
 and dependency relationships wherever technically possible.
@@ -336,7 +337,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Framework | `4aaeb29` | Phase 01 foundation accepted |
 | Core Imperialis | `ecf6ac7` | Migration and standardization accepted |
 | Angels of Death | `a56ff4f` | Technical acceptance and remote staging integration complete |
-| RuntimeTestRunner | `e30c227` | Reusable Angels diagnostics integrated and published |
+| RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
 93/93 in-game assertions and 23/23 tester-reported gameplay
@@ -352,6 +353,16 @@ historical save compatibility remain outside the accepted scope.
 The accepted Angels migration is published on GitHub staging. Stable main and Steam Workshop release status remain unchanged.
 
 
+### Development tooling acceptance
+
+GW-047 incremental recovery backups are technically accepted and published to RuntimeTestRunner staging. Validation includes 338 unique synthetic assertions (330 backup and eight retirement compatibility assertions), 12 legacy integrity checks, 40 production runtime assertions, 12 native isolated reconstruction requirements, and repeated native/historical CLI regressions of 8/8 and 10/10. All eleven historical backups were imported and independently reconstructed. The accepted store retains 13 runtime references (10 passed, three failed), two snapshots and 186 unique objects.
+
+A separately authorized one-time maintenance operation retired 44 redundant historical full-backup and reconstruction payload directories, reclaiming 38,374,658,048 observed free bytes (approximately 35.74 GiB). Original outcomes, logs, manifests, incremental objects, snapshots, references and recovery metadata remain preserved. Live data and protected distributions remained unchanged. This is not automatic cleanup or a general deletion authorization. Original migration evidence remains immutable; a separate retirement audit records the current inventory.
+
+GW-032 automatic artifact cleanup remains deferred until the remaining Phase 01 module migrations are completed. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
+
+GW-048 Local Test Results Database and Reporting is deferred until after Phase 02 (Phase 03 or later). Design a mod-independent, local, rebuildable SQLite index with tracked schema/migrations/importers, configurable storage and evidence locations, portable relative references, and optional reporting. Support independent collections, modules, game versions, profiles, assertions, logs, Harmony expectations, Git revisions and distribution digests. Preserve authoritative acceptance evidence independently of the index and disposable synthetic fixtures. Support dependency-aware manual retirement, distinguish intentional retirement from missing/corrupt evidence, and rebuild the index from retained records. Permanent tests must not depend on old synthetic directories.
+
 ### Development Order
 
 1. Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions. Complete essential regression tests, preserve functioning legacy code, and resolve release-blocking defects.
@@ -363,6 +374,8 @@ The accepted Angels migration is published on GitHub staging. Stable main and St
 7. Develop the optional Psychic Framework.
 8. Restore legacy quest and Deathwatch systems.
 9. Pursue further faction and gameplay expansions.
+
+Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
 
 See the [collection roadmap](ROADMAP.md) for milestones and [module directory](MODULES.md) for status. Repository and file structure standardization belongs in Phase 01, not Phase 03.
 

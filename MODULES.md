@@ -65,6 +65,14 @@ GrimWorld Framework.
 Individual content modules may require or optionally integrate with
 these frameworks depending on their functionality.
 
+## Conditional Future Content Modules
+
+| Module | Description | Status | Repository |
+| --- | --- | --- | --- |
+| Adeptus Mechanicus | Potential faction expansion after Undying Legions (Necrons). | 🔵 Conditional; volunteer artists required | Not established |
+
+Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+
 ## Collection Summary
 
 | Category | Count |
@@ -74,7 +82,9 @@ these frameworks depending on their functionality.
 | Post-release restoration modules | 1 |
 | Current collection repositories | 11 |
 | Planned additional frameworks | 2 |
-| **Planned total** | **13** |
+| **Planned total (excluding conditional modules)** | **13** |
+| Conditional future content modules | 1 |
+| Potential total if Adeptus Mechanicus proceeds | 14 |
 
 ## Project Documentation
 

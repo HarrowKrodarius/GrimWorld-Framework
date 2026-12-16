@@ -63,11 +63,20 @@ The centralized workflow passed controlled live intake testing. Its temporary pu
 
 ### Development Tooling Follow-up
 
-- [ ] Implement safe RuntimeTestRunner temporary artifact cleanup and retention controls.
+- [x] GW-047: Implement and validate incremental recovery backups.
+- [x] Complete separately authorized historical backup storage reclamation.
+- [ ] GW-032: Implement safe artifact cleanup after remaining Phase 01 module migrations.
+- [ ] GW-048: Local Test Results Database and Reporting (post-Phase 02).
 - [ ] Investigate Git-aware integrity checks and reusable isolated gameplay sessions.
 - [ ] Improve XML validation and release packaging where justified.
 
-Preserve acceptance evidence, original environment backups and protected runtime distributions during tooling maintenance.
+Preserve acceptance evidence, required recovery content and protected runtime distributions during tooling maintenance.
+
+Accepted RuntimeTestRunner staging: `53b8b954d33190a2678026edd2a58bcdab260323`.
+
+GW-047 incremental recovery backups are technically accepted and published to RuntimeTestRunner staging. Validation includes 338 unique synthetic assertions (330 backup and eight retirement compatibility assertions), 12 legacy integrity checks, 40 production runtime assertions, 12 native isolated reconstruction requirements, and repeated native/historical CLI regressions of 8/8 and 10/10. All eleven historical backups were imported and independently reconstructed. The accepted store retains 13 runtime references (10 passed, three failed), two snapshots and 186 unique objects.
+
+A separately authorized one-time maintenance operation retired 44 redundant historical full-backup and reconstruction payload directories, reclaiming 38,374,658,048 observed free bytes (approximately 35.74 GiB). Original outcomes, logs, manifests, incremental objects, snapshots, references and recovery metadata remain preserved. Live data and protected distributions remained unchanged. This is not automatic cleanup or a general deletion authorization. Original migration evidence remains immutable; a separate retirement audit records the current inventory.
 
 ### Future Organization Migration
 
@@ -901,6 +910,10 @@ Following restoration of the existing collection and establishment of the additi
 - Faction-specific research.
 - Additional faction-specific abilities.
 
+### Conditional future module: Adeptus Mechanicus
+
+Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+
 ### Potential Gameplay Expansions
 
 - Advanced faction progression.
@@ -981,6 +994,7 @@ Individual content modules will provide their own faction-specific psychic conte
 | Talons of the Emperor | Required | Required | Optional integration | As applicable |
 | Dead Men | Required | Required | As applicable | As applicable |
 | Undying Legions | Required | Required | Planned requirement | Optional integration |
+| Adeptus Mechanicus (conditional) | Required | Required | To be evaluated | To be evaluated |
 
 Framework and Core are mandatory for all other content modules; the future Genetics and Psychic columns describe intended integration, not current implemented dependencies.
 
@@ -1157,13 +1171,17 @@ or retesting unchanged runtime distributions.
 
 ### Development Tooling Backlog
 
-The next agreed development task is:
+The next development priority is the remaining seven Phase 01 content module migrations.
 
-- [ ] RuntimeTestRunner - Feature: Automatic Artifact Cleanup.
+- [x] RuntimeTestRunner - Feature: Incremental Recovery Backups (GW-047).
+- [x] RuntimeTestRunner - Maintenance: Historical Backup Storage Reclamation.
+- [ ] RuntimeTestRunner - Feature: Automatic Artifact Cleanup (GW-032; deferred).
 
-Establish artifact ownership, retention rules, safe preview,
-explicit retention and protected evidence handling before
-deleting temporary runtime artifacts.
+GW-032 automatic artifact cleanup remains deferred until the remaining Phase 01 module migrations are completed. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
+
+- [ ] RuntimeTestRunner - Feature: Local Test Results Database and Reporting (GW-048).
+
+GW-048 Local Test Results Database and Reporting is deferred until after Phase 02 (Phase 03 or later). Design a mod-independent, local, rebuildable SQLite index with tracked schema/migrations/importers, configurable storage and evidence locations, portable relative references, and optional reporting. Support independent collections, modules, game versions, profiles, assertions, logs, Harmony expectations, Git revisions and distribution digests. Preserve authoritative acceptance evidence independently of the index and disposable synthetic fixtures. Support dependency-aware manual retirement, distinguish intentional retirement from missing/corrupt evidence, and rebuild the index from retained records. Permanent tests must not depend on old synthetic directories.
 
 Additional proposed tooling improvements:
 
@@ -1180,7 +1198,7 @@ identity when validating branch integration.
 Improve isolated manual gameplay log collection before relying
 on manual runtime error classification.
 
-These tooling improvements are not yet implemented.
+The remaining unchecked tooling improvements are not yet implemented.
 
 ## Core Development Principles
 

@@ -105,7 +105,7 @@ Git currently stores ShieldApparel generated text with LF and checks it out with
 
 RuntimeTestRunner is independent development tooling and is not a player dependency or part of the mod distribution.
 
-The accepted tooling staging baseline for Angels of Death is `e30c22796f30e82c8b6b7dc69fcbc4cc857d1508`.
+The historical tooling baseline for Angels of Death is `e30c22796f30e82c8b6b7dc69fcbc4cc857d1508`. The current accepted RuntimeTestRunner staging baseline is `53b8b954d33190a2678026edd2a58bcdab260323`.
 
 | Profile | Specification |
 | --- | --- |
@@ -153,6 +153,21 @@ Use targeted Bash-based edits, preserve backups, review Git diffs and verify tha
 
 ## Development artifact retention
 
-Automatic runtime artifact cleanup is the next agreed development tooling task. Until a retention mechanism is implemented and validated, preserve existing acceptance evidence and recovery backups. Never remove accepted distribution files, historical versions or required recovery evidence as part of temporary artifact cleanup.
+New runtime runs use verified SHA-256 content-addressed snapshots rather than separate full configuration and save copies. RuntimeTestRunner publishes a completed recovery transaction before game launch and verifies the reference and snapshot after testing. The public build, runtime and recovery entry points share a cooperative operation lock. An interrupted build or unresolved recovery state requires review; do not bypass the guard by deleting records.
+
+From the RuntimeTestRunner root, with RimWorld closed:
+
+```bash
+bash recover.sh --status
+bash recover.sh --restore SNAPSHOT_ID
+```
+
+Status is read-only and returns nonzero when blocked. Restore uses the actual 64-character lowercase hexadecimal snapshot ID and creates an isolated recovery directory, never a live restore. See the [RuntimeTestRunner staging README](https://github.com/HarrowKrodarius/RimWorld-RuntimeTestRunner/tree/staging#incremental-recovery-backups) for native reconciliation and explicitly confirmed historical import commands. Preserve ordinary file contents, relative paths and empty directories; filesystem metadata and arbitrary external races are outside the recovery guarantee. Keep independent off-disk backups.
+
+GW-047 incremental recovery backups are technically accepted and published to RuntimeTestRunner staging. Validation includes 338 unique synthetic assertions (330 backup and eight retirement compatibility assertions), 12 legacy integrity checks, 40 production runtime assertions, 12 native isolated reconstruction requirements, and repeated native/historical CLI regressions of 8/8 and 10/10. All eleven historical backups were imported and independently reconstructed. The accepted store retains 13 runtime references (10 passed, three failed), two snapshots and 186 unique objects.
+
+A separately authorized one-time maintenance operation retired 44 redundant historical full-backup and reconstruction payload directories, reclaiming 38,374,658,048 observed free bytes (approximately 35.74 GiB). Original outcomes, logs, manifests, incremental objects, snapshots, references and recovery metadata remain preserved. Live data and protected distributions remained unchanged. This is not automatic cleanup or a general deletion authorization. Original migration evidence remains immutable; a separate retirement audit records the current inventory.
+
+GW-032 automatic artifact cleanup remains deferred until the remaining Phase 01 module migrations are completed. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
 
 See [README.md](README.md), [ROADMAP.md](ROADMAP.md) and [NOTICE.md](NOTICE.md).
