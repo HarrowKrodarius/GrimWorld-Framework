@@ -1157,6 +1157,24 @@ Use verified Bash-based documentation edits and preserve
 backups. Documentation-only changes do not require rebuilding
 or retesting unchanged runtime distributions.
 
+### Targeted Validation
+
+Targeted validation is the default across the GrimWorld development workflow. Validate changed functionality, affected dependencies and consumers, relevant regression risks, and applicable integrity requirements.
+
+Reuse previously accepted evidence unless subsequent changes affect its scope. Avoid repeatedly validating unrelated modules, historical artifacts, project items or already accepted functionality.
+
+- Source changes: validate affected projects and relevant gameplay.
+- XML changes: validate modified definitions, references and consumers.
+- Asset changes: validate affected resources and rendering behavior.
+- Documentation changes: validate accuracy and the relevant Git diff.
+- GitHub administration: validate affected task identities, modified fields and issue states.
+- Build and integration changes: validate affected targets, accepted revisions and relevant distribution integrity.
+- Recovery changes: validate affected recovery guarantees, objects, snapshots and references.
+
+Comprehensive validation is reserved for new baselines, broad architectural changes, demonstrated regressions or integrity failures, and final release acceptance.
+
+Targeted validation does not waive applicable safety requirements, recovery guarantees, protected distribution integrity or acceptance criteria. Expand the validation scope when investigation identifies additional affected functionality.
+
 ### Future Development Infrastructure
 
 - [ ] Establish consistent branching across repositories.
