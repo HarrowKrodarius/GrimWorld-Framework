@@ -101,4 +101,58 @@ Build and review changes on a dedicated branch before integration into staging. 
 
 Git currently stores ShieldApparel generated text with LF and checks it out with CRLF on the tested machine. Do not manually edit generated XML to remove whitespace-only lines. Standardize line endings during Phase 01 after reviewing the effects on reproducibility. See the [repository standard](ROADMAP.md#repository-and-file-structure-standard).
 
+## Reusable runtime diagnostics
+
+RuntimeTestRunner is independent development tooling and is not a player dependency or part of the mod distribution.
+
+The accepted tooling staging baseline for Angels of Death is `e30c22796f30e82c8b6b7dc69fcbc4cc857d1508`.
+
+| Profile | Specification |
+| --- | --- |
+| framework-core | core-imperialis.json |
+| framework-core-angels | angels-of-death.json |
+
+From the RuntimeTestRunner repository root:
+
+```bash
+bash run.sh --profile framework-core-angels --check angels-of-death --timeout 600
+```
+
+The Angels specification contains seven assembly assertions, 76 definition assertions and eight Harmony assertions. Its accepted runtime run passed 119/119 automated checks and 93/93 in-game assertions. A separate manual gameplay session passed 23/23 tester-reported checks.
+
+Acceptance run: `10ba5dc491404116acce2bb3947610e0`.
+
+Framework and Core distributions were unchanged throughout Angels acceptance. Manual gameplay logs were unavailable and no dedicated gameplay save was retained. Enabled Combat Extended and Vehicle Framework integrations and historical save compatibility remain unverified.
+
+## Content integrity verification
+
+| Method | Purpose |
+| --- | --- |
+| Raw SHA256 | Exact filesystem byte preservation |
+| Git blob identity | Committed file content across checkouts |
+| Git tree identity | Complete committed repository content |
+| Explicit text normalization | Verified line-ending equivalence |
+
+Git checkout operations may change text line endings without changing committed content. For example:
+
+```bash
+git rev-parse HEAD:About/About.xml
+git hash-object --path=About/About.xml About/About.xml
+git ls-files --eol -- About/About.xml
+```
+
+Do not automatically classify raw checksum mismatches as harmless. Verify committed blob identity, actual byte representation and repository attributes. Preserve original acceptance manifests and record separate checkout-specific manifests where justified.
+
+Generate new diagnostic files using the repository's required line endings. Do not disable Git safety settings or mass-normalize historical distributions. Binary assets, accepted DLLs and protected historical content continue to require exact byte preservation.
+
+## Documentation-only integration
+
+Review Framework central documentation after every completed module update. Record accepted baselines, module status, shared ownership, validation scope and deferred limitations.
+
+Use targeted Bash-based edits, preserve backups, review Git diffs and verify that runtime distributions remain unchanged. Commit documentation-only changes separately. Do not rebuild or repeat runtime testing solely because documentation changed.
+
+## Development artifact retention
+
+Automatic runtime artifact cleanup is the next agreed development tooling task. Until a retention mechanism is implemented and validated, preserve existing acceptance evidence and recovery backups. Never remove accepted distribution files, historical versions or required recovery evidence as part of temporary artifact cleanup.
+
 See [README.md](README.md), [ROADMAP.md](ROADMAP.md) and [NOTICE.md](NOTICE.md).

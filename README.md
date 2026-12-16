@@ -309,11 +309,34 @@ For confirmed third-party compatibility, see
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Core Imperialis is the current content migration priority. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis and Angels of Death have completed technical acceptance within their documented Phase 01 scopes. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
 Targeted standalone and Framework + Core startup, rendering, equipment and gameplay testing has passed within the documented scopes. This does not establish full module, historical-save or CE compatibility. Native allocation warnings observed during full-mod shutdown remain unattributed; not all startup errors have an independently matched pre-change baseline.
+
+### Accepted Collection Baselines
+
+| Module | Accepted baseline | Status |
+| --- | --- | --- |
+| Framework | `4aaeb29` | Phase 01 foundation accepted |
+| Core Imperialis | `ecf6ac7` | Migration and standardization accepted |
+| Angels of Death | `a56ff4f` | Technical acceptance and remote staging integration complete |
+| RuntimeTestRunner | `e30c227` | Reusable Angels diagnostics integrated and published |
+
+Angels of Death passed 119/119 automated runtime checks,
+93/93 in-game assertions and 23/23 tester-reported gameplay
+checks. All 187 original environment files remained unchanged.
+
+Framework and Core runtime distributions remained unchanged
+throughout Angels acceptance.
+
+Manual gameplay logs were unavailable and no dedicated gameplay
+save was retained. Combat Extended, Vehicle Framework and
+historical save compatibility remain outside the accepted scope.
+
+The accepted Angels migration is published on GitHub staging. Stable main and Steam Workshop release status remain unchanged.
+
 
 ### Development Order
 
@@ -448,6 +471,19 @@ The completed migration, painter and build refactoring changes have been integra
 Urgent fixes can be developed from `main` and merged back into `staging` after release.
 
 This branching strategy is intended to be adopted across the maintained GrimWorld repositories.
+
+### Collection Documentation Synchronization
+
+Framework is the central documentation hub for the collection.
+
+Every completed module update requires a review of relevant
+Framework documentation, including accepted baselines,
+module status, shared ownership and deferred limitations.
+
+Apply targeted, verified documentation updates and preserve
+original attribution. Documentation-only changes do not require
+rebuilding or retesting unchanged runtime distributions.
+
 
 ### Development Guidelines
 

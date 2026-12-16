@@ -132,6 +132,40 @@ Combat Extended resources:
 - [Supported third-party mods](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/SupportedThirdPartyMods.md)
 - [Combat Extended issue tracker](https://github.com/CombatExtended-Continued/CombatExtended/issues)
 
+## Angels of Death - Accepted Consumer Compatibility
+
+Validated December 16, 2026, using RimWorld 1.7.
+
+| Component | Validation result |
+| --- | --- |
+| Harmony | Accepted dependency profile |
+| Vanilla Expanded Framework | Accepted dependency profile |
+| GrimWorld Framework | Representative shared functionality passed |
+| Core Imperialis | Shared definitions and audio integration passed |
+| GW4KArmor and ColorPicker | Apparel rendering, recoloring and palettes passed |
+| ShieldApparelFix | Draft-state visibility and relevant equipment checks passed |
+| Grav Damage | Representative mass-based damage behavior passed |
+| Combat Extended | Integration not tested in this acceptance profile |
+| Vehicle Framework | Inactive content exclusion passed; enabled integration untested |
+
+Acceptance results:
+
+- 119/119 automated runtime checks.
+- 93/93 in-game assertions.
+- 23/23 tester-reported gameplay checks.
+- Zero detected automated runtime error markers.
+- 187/187 original environment files unchanged.
+
+Runtime acceptance run:
+`10ba5dc491404116acce2bb3947610e0`
+
+Manual gameplay logs were unavailable and no dedicated gameplay
+save was retained. Existing colony and historical game version
+compatibility remain unverified.
+
+Upstream Combat Extended support must not be confused with
+acceptance of the maintained Angels continuation.
+
 ## Reporting Issues
 
 Report compatibility issues through the affected GrimWorld module's

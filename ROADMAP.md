@@ -42,7 +42,7 @@ Framework and Core are the current foundation milestone, not a separate public r
 3. Migrate available source and restore existing functionality; retain functioning legacy binaries until Phase 03.
 4. Validate startup, rendering, gameplay and essential save/load behavior in the supported dependency configurations.
 5. Update documentation, original credits, license review and known limitations.
-6. Commit source and distribution separately, publish the development branch and integrate accepted work into staging.
+6. Commit source and distribution separately where applicable, integrate accepted work into staging, publish where authorized, and synchronize Framework central documentation.
 
 Apply the [repository and file structure standard](#repository-and-file-structure-standard) to each module. No unnecessary empty directories, destructive historical reorganizations or premature code modernization.
 
@@ -232,7 +232,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Core Imperialis in progress; remaining modules pending.**
+**Status: Framework, Core Imperialis and Angels of Death accepted within Phase 01 scope; seven content modules remain pending.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -244,10 +244,10 @@ The exact migration order will be determined by the original dependencies and te
 
 | Module | Development Status |
 | --- | --- |
-| Core Imperialis | In progress; essential lifecycle, release build and metadata validation remain |
+| Core Imperialis | Phase 01 accepted; deferred lifecycle tests documented |
 | Hammer of the Imperium | Pending migration |
 | Regiments of Renown | Pending migration |
-| Angels of Death | Pending migration |
+| Angels of Death | Phase 01 accepted; staging integrated and published |
 | Aspectus Imperialis | Pending migration |
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Pending migration |
@@ -266,12 +266,22 @@ The exact migration order will be determined by the original dependencies and te
 - [x] Audit CE integration ownership and known gaps; CE conversion patches remain owned by the CE project.
 - [x] Inventory textures and conditional vehicle assets; remove redundant identical cabinet textures.
 - [ ] Finish essential Cogitator, Chamber, garage, equipment and parry lifecycle/save-load tests; retain untested optional paths explicitly.
-- [ ] Review current Core structure, build configuration, line endings, metadata, dependency URLs and release package.
-- [ ] Verify minimal Framework + Core startup and essential gameplay without CE; test optional integrations where applicable.
+- [x] Complete Core repository, build configuration, metadata and dependency standardization.
+- [x] Verify minimal Framework + Core startup and targeted gameplay without CE; optional integration coverage remains separate.
 - [ ] Complete original contributor and redistribution review.
-- [ ] Integrate tested Core migration into staging and complete release candidate validation.
+- [x] Integrate the accepted Core migration into staging; collection release validation remains pending.
 
-Core is the immediate priority. Functioning legacy Framework assemblies remain unchanged unless a blocking defect is demonstrated.
+Core Imperialis Phase 01 acceptance is complete.
+
+- Accepted staging baseline: `ecf6ac7`.
+- Automated runtime checks: 39/39.
+- In-game assertions: 20/20.
+- Zero detected runtime error markers.
+- Repository standardization and accepted assembly distribution integrated.
+
+Outstanding lifecycle, optional integration and release requirements
+remain documented. Functioning legacy Framework assemblies remain
+unchanged unless a blocking defect is demonstrated.
 
 ### Hammer of the Imperium
 
@@ -293,13 +303,44 @@ Core is the immediate priority. Functioning legacy Framework assemblies remain u
 
 ### Angels of Death
 
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing Astartes content and gameplay systems.
-- [ ] Verify armor and equipment functionality.
-- [ ] Verify existing chapter palettes and apparel patterns.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technical acceptance and staging publication complete.**
+
+- [x] Audit original content, source, dependencies and shared ownership.
+- [x] Retire obsolete local ShieldApparel source and generated artifacts.
+- [x] Standardize repository configuration and continuation metadata.
+- [x] Consolidate duplicate Volkite SoundDefs into Core Imperialis.
+- [x] Correct six legacy audio folder fields.
+- [x] Preserve historical content and shared assets.
+- [x] Validate 76 XML documents and 501 concrete definitions.
+- [x] Verify representative armor, equipment and chapter palettes.
+- [x] Verify shared painter, shield and Grav Damage behavior.
+- [x] Complete targeted runtime and gameplay acceptance.
+- [x] Integrate accepted migration into local staging.
+- [x] Integrate reusable Angels diagnostics into RuntimeTestRunner.
+- [x] Publish accepted staging branch; stable main remains unchanged.
+- [ ] Validate enabled Combat Extended and Vehicle Framework integrations.
+- [ ] Validate existing colony saves and historical runtime versions.
+
+Accepted migration baseline: `a56ff4f`.
+
+| Acceptance evidence | Result |
+| --- | --- |
+| Original runtime checks | 44/44 |
+| Standardized runtime checks | 119/119 |
+| In-game assertions | 93/93 |
+| Tester-reported gameplay checks | 23/23 |
+| Original environment integrity | 187/187 files unchanged |
+| Detected automated runtime error markers | 0 |
+
+Runtime acceptance run:
+`10ba5dc491404116acce2bb3947610e0`
+
+Reusable RuntimeTestRunner diagnostics: `e30c227`.
+
+Manual gameplay logs were unavailable and no dedicated gameplay
+save was retained. These evidence limitations remain documented.
+
+Framework and Core runtime distributions remained unchanged.
 
 The advanced Astartes genetics overhaul and Deathwatch deployment quest restoration are separate post-release projects.
 
@@ -1012,6 +1053,30 @@ New features should be developed independently and integrated into staging befor
 
 Urgent production fixes may originate from main and should subsequently be integrated back into staging.
 
+### Task Workflow and Documentation
+
+Each distinct development task follows four stages:
+
+1. Investigation.
+2. Implementation.
+3. Build and validation.
+4. Commit and integration.
+
+Use the task naming convention:
+
+`Module - Type: Task - Step 01: Action`
+
+Reset the step counter for each distinct task. Historical
+migration checkpoint numbering remains preserved.
+
+Review and synchronize Framework central documentation after
+every completed module update. Record accepted baselines,
+shared ownership, validation scope and deferred limitations.
+
+Use verified Bash-based documentation edits and preserve
+backups. Documentation-only changes do not require rebuilding
+or retesting unchanged runtime distributions.
+
 ### Future Development Infrastructure
 
 - [ ] Establish consistent branching across repositories.
@@ -1023,6 +1088,33 @@ Urgent production fixes may originate from main and should subsequently be integ
 - [ ] Investigate automated release packaging.
 - [ ] Establish consistent module changelogs.
 - [ ] Establish development and release testing procedures.
+
+### Development Tooling Backlog
+
+The next agreed development task is:
+
+- [ ] RuntimeTestRunner - Feature: Automatic Artifact Cleanup.
+
+Establish artifact ownership, retention rules, safe preview,
+explicit retention and protected evidence handling before
+deleting temporary runtime artifacts.
+
+Additional proposed tooling improvements:
+
+- [ ] Development Tools - Feature: Temporary Build Artifact Retention.
+- [ ] Development Tools - Feature: Git-aware Content Integrity Verification.
+- [ ] RuntimeTestRunner - Feature: Reusable Isolated Gameplay Sessions.
+
+Preserve acceptance reports, failed-run evidence, required
+recovery backups, historical content and accepted distributions.
+
+Distinguish raw filesystem checksums from Git blob and tree
+identity when validating branch integration.
+
+Improve isolated manual gameplay log collection before relying
+on manual runtime error classification.
+
+These tooling improvements are not yet implemented.
 
 ## Core Development Principles
 

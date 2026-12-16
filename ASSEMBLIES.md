@@ -68,6 +68,46 @@ The reconstructed WeaponSwitch no longer directly references CombatExtended. Tar
 
 ShieldApparelFix retains the internal assembly name `ShieldApparel`; it now invalidates graphics on actual draft-state changes rather than periodically notifying the apparel tracker. All 22 manual gameplay checks passed. The retained `GW_ApparelRestriction.dll` has 12 known XML references in Masters and Talons. Its general reconstruction is deferred until Phase 03; fix demonstrated release-blocking defects during module restoration.
 
+### Angels of Death consumer validation
+
+The December 16, 2026 Angels acceptance used the unchanged
+Framework distribution from staging baseline `4aaeb29`.
+
+| Assembly | Consumer validation |
+| --- | --- |
+| ShieldApparelFix.dll | Managed name ShieldApparel; expected registrations and draft-state visibility passed |
+| GW4KArmor.dll | Apparel rendering and painter behavior passed |
+| ColorPicker.dll | Multi-apparel recoloring and chapter palettes passed |
+| GrimWorld_Framework.dll | Representative shared systems and fabrication integration passed |
+| GravDamege.dll | Assembly availability and representative mass-based damage passed |
+
+The obsolete local Angels ShieldApparel source project was
+retired because Framework provides the maintained functionality.
+
+No Framework assembly changes were required.
+
+### Grav Damage legacy implementation
+
+Framework retains the original binary `GravDamege.dll`.
+
+Angels consumes `GravDamege.ModExtension_MassToDamage`.
+The historical assembly and namespace spelling is preserved.
+
+The inspected implementation uses target pawn definition base
+mass and inventory item definition base masses to calculate
+additional damage.
+
+Representative gameplay behavior passed. Existing configured
+thresholds and damage multipliers remain unchanged.
+
+Potential Phase 03 investigation areas include inventory stack
+counts, actual item mass, equipment mass, defensive null
+handling, threshold validation and native damage processing.
+
+These are potential modernization improvements, not confirmed
+migration defects. No reconstruction is required for the
+accepted Angels migration.
+
 ### Other deferred tests
 
 - Core: Chamber natural completion, transport cancellation and occupied destruction; Cogitator lifecycle and transactions; garage passage and exceptional paths; parry persistence.

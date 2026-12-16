@@ -9,7 +9,7 @@ through the appropriate GrimWorld frameworks.
 
 ## Development Status
 
-- 🟢 **Complete:** Migration and required testing completed.
+- 🟢 **Complete:** Migration and required testing completed within the documented development scope; release requirements may remain pending.
 - 🟡 **In Progress:** Migration or regression testing underway.
 - ⚪ **Pending:** Migration has not yet started.
 - 🔵 **Planned:** Future development or restoration project.
@@ -24,7 +24,7 @@ Phase 01 restores and standardizes Framework and the nine existing content modul
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟡 Maintained migration and targeted tests passed; release validation pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Phase 01 foundation accepted; collection release validation pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
 
 ## Existing Content Modules
 
@@ -33,12 +33,12 @@ Steam Workshop release plan.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟡 In progress; essential lifecycle and release preparation pending | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
+| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟢 Phase 01 migration and standardization accepted; deferred lifecycle tests documented | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
 | Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
 | Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
 | Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
 | Dead Men | Death Korps of Krieg equipment and faction-specific content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
-| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
+| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | 🟢 Phase 01 accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
 | Scattered Sons | Additional Space Marine chapter-specific equipment and content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
 | Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | ⚪ Pending migration; Shield Host mask fix completed | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
 | Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
