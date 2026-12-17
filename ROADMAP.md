@@ -285,7 +285,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis and Angels of Death accepted within Phase 01 scope; seven content modules remain pending.**
+**Status: Framework, Core Imperialis, Angels of Death and Aspectus Imperialis technically accepted within Phase 01 scope (4/10); three remotely staged, Aspectus locally staged pending remote integration, and six modules awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -301,7 +301,7 @@ The exact migration order will be determined by the original dependencies and te
 | Hammer of the Imperium | Pending migration |
 | Regiments of Renown | Pending migration |
 | Angels of Death | Phase 01 accepted; staging integrated and published |
-| Aspectus Imperialis | Pending migration |
+| Aspectus Imperialis | Phase 01 technically accepted; local staging complete; remote integration and redistribution review pending |
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Pending migration |
 | Talons of the Emperor | Pending migration; Shield Host mask fix completed |
@@ -399,11 +399,19 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 
 ### Aspectus Imperialis
 
-- [ ] Audit original source code and dependencies.
-- [ ] Restore existing content and functionality.
-- [ ] Verify rendering and equipment compatibility.
-- [ ] Verify existing Combat Extended compatibility where applicable.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted; local staging integrated; remote publication pending (GW-004).**
+
+- [x] Audit original source, assemblies, content, dependencies and shared ownership.
+- [x] Retire obsolete active fireplace code and assemblies in favor of existing native hearth functionality; preserve historical versions and original history.
+- [x] Standardize metadata, dependencies, native module version and active folder organization.
+- [x] Validate final organized startup with and without Royalty and representative native furniture gameplay and save reload within the accepted scope.
+- [x] Commit technical migration and module documentation separately; integrate into local staging.
+- [ ] Complete redistribution review and controlled remote staging publication, subject to clearance.
+- [ ] Complete collection-wide release compatibility validation, including deferred lifecycle and DLC cases.
+
+Accepted technical migration: `1a3ea29`; accepted technical tree: `a44a0f8`; local acceptance staging: `1b3b212`.
+
+Final startup: 91/91 automated checks and 66/66 in-game assertions in each Royalty configuration. Tester-reported gameplay and save checks: 22/22 native furniture, 8/8 retired-fireplace reload and 5/5 post-organization reload. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Masters of Mankind
 
@@ -1189,7 +1197,7 @@ Targeted validation does not waive applicable safety requirements, recovery guar
 
 ### Development Tooling Backlog
 
-The next development priority is the remaining seven Phase 01 content module migrations.
+Complete GW-004 integration or agree its blocked disposition, then perform documentation and Git branch reconciliation before GW-005. Six Phase 01 modules remain awaiting technical migration.
 
 - [x] RuntimeTestRunner - Feature: Incremental Recovery Backups (GW-047).
 - [x] RuntimeTestRunner - Maintenance: Historical Backup Storage Reclamation.

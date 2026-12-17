@@ -34,7 +34,7 @@ Steam Workshop release plan.
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
 | Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟢 Phase 01 migration and standardization accepted; deferred lifecycle tests documented | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
-| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
+| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | 🟡 Phase 01 technically accepted; local staging complete; remote integration and redistribution review pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
 | Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
 | Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
 | Dead Men | Death Korps of Krieg equipment and faction-specific content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |

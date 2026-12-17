@@ -184,3 +184,24 @@ is not guaranteed.
 
 Compatibility findings are updated as individual modules are
 restored, tested and maintained.
+
+## Aspectus Imperialis - Accepted Consumer Compatibility
+
+GW-004 acceptance recorded at the December 17, 2026 checkpoint for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Corrected original startup | 88/88 automated checks; 66/66 assertions |
+| Final organized startup with Royalty | 91/91 automated checks; 66/66 assertions |
+| Final organized startup without Royalty | 91/91 automated checks; 66/66 assertions |
+| Representative native furniture gameplay | 22/22 tester-reported checks |
+| Final retired-fireplace save reload | 8/8 tester-reported checks |
+| Post-organization existing save load/resave/reload | 5/5 tester-reported checks |
+
+Both final automated runs exited successfully, collected fresh native Player.log files and detected no error markers. They verified 52 Aspectus and ten Core definitions, as well as the absence of retired local assemblies. Original configuration and saves, six protected directories and the recovery snapshot remained unchanged. Manual gameplay checks exited successfully with no observed gameplay errors; fresh native logs were unavailable for these checks. Earlier custom fireplace fixture failures were superseded by retirement, not converted into passed tests.
+
+Aspectus now uses existing native hearth functionality. It owns its module-specific content; reusable technology remains with Framework and shared Imperial definitions with Core. Conditional Royalty loading is retained. The module has no active local assemblies or maintained C# project.
+
+Deferred coverage includes dedicated no-Royalty gameplay, throne and inherited meditation/Ideology ritual behavior, broad Base Game/DLC/third-party compatibility (including Combat Extended), Odyssey gravship and vacuum behavior, historical saves outside the tested colony, and improved manual log collection. Door XML inspection is not gameplay acceptance: the seven inspected Core/Aspectus doors inherit native vacuum exchange capability; airtight declarations were inspected, but actual vacuum behavior remains unverified. No dedicated buildable airlock was identified in the inspected definitions.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.

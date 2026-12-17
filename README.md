@@ -324,7 +324,9 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis and Angels of Death have completed technical acceptance within their documented Phase 01 scopes. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death and Aspectus Imperialis have completed technical acceptance within their documented Phase 01 scopes. Three of ten primary modules are remotely staged; Aspectus is accepted and staged locally, with six modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -337,6 +339,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Framework | `4aaeb29` | Phase 01 foundation accepted |
 | Core Imperialis | `ecf6ac7` | Migration and standardization accepted |
 | Angels of Death | `a56ff4f` | Technical acceptance and remote staging integration complete |
+| Aspectus Imperialis | `1a3ea29` | Phase 01 technically accepted; local staging complete; remote integration and redistribution review pending |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -352,6 +355,18 @@ historical save compatibility remain outside the accepted scope.
 
 The accepted Angels migration is published on GitHub staging. Stable main and Steam Workshop release status remain unchanged.
 
+
+### Aspectus Imperialis acceptance (GW-004)
+
+Aspectus Imperialis is a content-only RimWorld 1.7 module requiring Framework and Core Imperialis. Obsolete local fireplace code and assemblies were retired after native hearth overlays and the absence of active consumers were verified. Historical versions and original history remain preserved. The organized active content uses Common textures, typed definition folders and conditional Royalty loading; 189 textures and 13 relocated XML files retained their original bytes.
+
+- Technical migration: `1a3ea299891c566f496a5c4c4e62e908cc6e05c9`.
+- Accepted technical tree: `a44a0f8d341345f2b15c9ca88af204c0f232c310`.
+- Local documentation/staging baseline at acceptance: `1b3b2129e4b9b4fa3caeadf2d8dfe9258eccde20`.
+- Final organized startup: 91/91 automated checks and 66/66 in-game assertions in each of the Royalty-enabled and Royalty-disabled configurations.
+- Representative native furniture gameplay: 22/22 tester-reported checks; final retired-fireplace save reload: 8/8; post-organization existing save load/resave/reload: 5/5.
+
+Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Broader compatibility and licensing remain separate release requirements. No Aspectus remote staging publication or stable release is claimed. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 

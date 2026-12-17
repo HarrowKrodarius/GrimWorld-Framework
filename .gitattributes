@@ -16,3 +16,10 @@ Source/**/*.sh      text eol=lf
 
 # Keep this policy file consistent across checkouts.
 .gitattributes text eol=lf
+
+# GW-004: maintained documentation uses UTF-8/LF.
+/README.md text eol=lf
+/MODULES.md text eol=lf
+/ROADMAP.md text eol=lf
+/COMPATIBILITY.md text eol=lf
+/.gitattributes text eol=lf
