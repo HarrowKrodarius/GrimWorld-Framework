@@ -1,5 +1,12 @@
 # GrimWorld 40,000 - Framework [Unofficial Continuation]
 
+> **Branch scope:** This is the public `main` documentation baseline. Collection acceptance and compatibility records describe the explicitly tested development revisions, not a promotion of those runtime distributions to main. No new stable release or Workshop publication is announced. See [staging](https://github.com/HarrowKrodarius/GrimWorld-Framework/tree/staging) for the accepted development distribution and its technical documentation.
+> The technical inventory and build instructions below describe the older main checkout; consult staging for current development assembly counts and build details.
+
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
+**Collection status:** Framework, Core Imperialis, Angels of Death and Aspectus Imperialis have completed Phase 01 technical acceptance within documented limits and are remotely staged (4/10). Six primary modules await migration. Release readiness remains pending.
+
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
@@ -441,6 +448,14 @@ Urgent fixes can be developed from `main` and merged back into `staging` after r
 
 This branching strategy is intended to be adopted across the maintained GrimWorld repositories.
 
+### Project-first Development
+
+The Development Board Status is updated at task start and development-stage transitions (Investigation, Implementation, Validation, Integration, Blocked or completion), including returns to an earlier stage. The Current Step field is updated at development-stage transitions and when stopping development for the day with an unfinished task, to record the exact resume checkpoint. Individual executable steps are tracked locally in execution evidence and handovers; they do not trigger routine Project updates. Acceptance and release readiness remain independent. Repository commits and publication are scoped to validated changes, not individual numbered steps.
+
+Independent documentation work uses `docs/*` branches and isolated Git worktrees where needed to preserve the primary staging checkout. Public main documentation may be updated without promoting runtime changes. Preview integration of main documentation ancestry into staging and preserve both histories; never merge staging runtime into main merely to synchronize documentation. Establish repository-scoped UTF-8/LF rules before maintained edits, preserve historical bytes and binaries, and normalize only explicitly affected paths. After integration, the primary local checkout uses staging where it exists, otherwise main, to expose the most up-to-date development code. Do not start runtime testing from an incomplete documentation checkout.
+
+Before editing maintained text, inspect repository-scoped Git configuration, committed blobs and effective attributes. Maintain UTF-8/LF for C#, project files, XML, JSON, Markdown, licenses, scripts and Git configuration as appropriate; explicitly use CRLF only for Windows scripts that require it. Scope new rules to maintained paths, accept legitimate CRLF checkout equivalents, preserve existing historical and binary bytes and do not renormalize unrelated runtime or generated content. Verify affected paths with `git check-attr` and `git ls-files --eol`. Establish or extend rules for existing runtime files only within the relevant maintenance scope and targeted integrity validation; never use blanket renormalization.
+
 ### Development Guidelines
 
 New or modified C# code should follow these conventions:
@@ -550,7 +565,7 @@ Major content expansions will not be rushed solely to meet an artificial release
 
 ## AI-Assisted Development
 
-For transparency, AI tools, including ChatGPT, are used throughout development.
+For transparency, AI-assisted tools are used throughout development.
 
 Their use includes:
 

@@ -1,6 +1,10 @@
 # GrimWorld 40,000 — Mod Compatibility
 
-This document tracks confirmed third-party mod compatibility with the
+> **Branch scope:** This is the public `main` documentation baseline. Collection acceptance and compatibility records describe the explicitly tested development revisions, not a promotion of those runtime distributions to main. No new stable release or Workshop publication is announced. See [staging](https://github.com/HarrowKrodarius/GrimWorld-Framework/tree/staging) for the accepted development distribution and its technical documentation.
+
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
+This document tracks third-party mod compatibility with the
 GrimWorld 40,000 Unofficial Continuation for RimWorld 1.7.
 
 Compatibility is assessed per module and functionality. Unlisted mods
@@ -12,18 +16,196 @@ are considered untested, not necessarily incompatible.
 - 🟡 **Semi-Compatible:** Working with known issues or limitations.
 - 🔴 **Incompatible:** Causes significant functionality issues.
 - 🔵 **Patch Required:** Requires an additional compatibility patch.
+- ⚪ **Untested:** Compatibility has not yet been established.
 
 ## Compatibility List
 
 | Mod | Status | GrimWorld Module | Functionality | Notes |
 | --- | --- | --- | --- | --- |
+| [Combat Extended (CE)](https://github.com/CombatExtended-Continued/CombatExtended) | 🟢 Compatible | Most existing modules | Combat, weapons, armor and equipment | Compatibility is primarily maintained by the Combat Extended team. Some modules have outstanding compatibility issues. Native GrimWorld support may be introduced in the future. |
 | [Vault-Tec - Handy things for your vault!](https://steamcommunity.com/sharedfiles/filedetails/?id=1888778429) | 🟡 Semi-Compatible | Core Imperialis | Wall construction and research | Vault-Tec declares a duplicate `Name="Wall"` XML inheritance name, which can cause Imperial walls to inherit the Vault-Tec Blueprints research requirement. This is a pre-existing third-party conflict. |
+
+## Combat Extended
+
+Combat Extended (CE) supports RimWorld 1.7 and remains an optional
+dependency for the GrimWorld collection.
+
+### Current Compatibility
+
+For most existing GrimWorld modules, Combat Extended compatibility
+is provided through patches maintained by the Combat Extended team
+within Combat Extended itself.
+
+Credit for these compatibility patches belongs to the Combat
+Extended team and its respective contributors.
+
+The unofficial continuation aims to preserve compatibility with
+existing patches by maintaining original package IDs, definition
+names and gameplay functionality wherever practical.
+
+Existing Combat Extended conversion patches will not be duplicated
+or replaced unnecessarily.
+
+### Upstream Supported Modules
+
+According to the Combat Extended team's supported third-party mod
+list, the following original GrimWorld modules receive built-in
+compatibility support:
+
+| GrimWorld Module | Upstream CE Support |
+| --- | --- |
+| GrimWorld Framework | Not explicitly listed |
+| Core Imperialis | Supported |
+| Hammer of the Imperium | Supported |
+| Regiments of Renown | Supported |
+| Angels of Death | Supported |
+| Aspectus Imperialis | Not explicitly listed |
+| Masters of Mankind | Not explicitly listed |
+| Scattered Sons | Supported |
+| Talons of the Emperor | Supported |
+| Dead Men | Supported |
+| Undying Legions | Not explicitly listed |
+
+Absence from the upstream compatibility list does not automatically
+indicate incompatibility or that a dedicated patch is required.
+
+Upstream support for an original module does not automatically
+establish complete compatibility with every revision of the
+unofficial continuation.
+
+Source:
+
+[Combat Extended - Supported Third-Party Mods](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/SupportedThirdPartyMods.md)
+
+### Module-Specific Compatibility
+
+Some individual GrimWorld modules have outstanding compatibility
+issues despite Combat Extended supporting RimWorld 1.7.
+
+Known issues involving ammunition definitions, turret configurations
+and melee weapons will be reviewed during the migration of their
+respective content modules.
+
+Targeted Framework startup and gameplay testing has successfully
+been performed with and without Combat Extended.
+
+Weapon switching, equipment restrictions, shield functionality and
+other selected gameplay systems have been tested within the current
+development environment.
+
+Compatibility will continue to be assessed individually during
+each module migration.
+
+These results do not imply that every item, weapon, turret or
+gameplay mechanic across the collection has been independently tested.
+
+### Future Native Support
+
+Native Combat Extended compatibility, maintained directly within
+the GrimWorld repositories, may be introduced in the future.
+
+Potential development includes:
+
+- Conditional module-specific compatibility patches.
+- Improved weapon and ammunition integration.
+- Armor and equipment compatibility improvements.
+- Compatibility for new GrimWorld gameplay systems.
+- Compatibility with future genetic and psychic mechanics.
+- Coordination with the Combat Extended development team.
+
+Any native integration must avoid conflicting with existing
+Combat Extended patches and remain optional.
+
+Introducing native Combat Extended support is not a requirement
+for the initial Steam Workshop release in Phase 02.
+
+### Reporting Combat Extended Issues
+
+Issues originating from GrimWorld functionality should be reported
+through the affected GrimWorld module's issue tracker.
+
+Issues originating from Combat Extended's own compatibility patches
+should be reported to the Combat Extended team where appropriate.
+
+If the origin of an issue is unclear, provide sufficient information
+to allow the affected component to be identified.
+
+Combat Extended resources:
+
+- [Combat Extended repository](https://github.com/CombatExtended-Continued/CombatExtended)
+- [Supported third-party mods](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/SupportedThirdPartyMods.md)
+- [Combat Extended issue tracker](https://github.com/CombatExtended-Continued/CombatExtended/issues)
+
+## Angels of Death - Accepted Consumer Compatibility
+
+Validated December 16, 2026, using RimWorld 1.7.
+
+| Component | Validation result |
+| --- | --- |
+| Harmony | Accepted dependency profile |
+| Vanilla Expanded Framework | Accepted dependency profile |
+| GrimWorld Framework | Representative shared functionality passed |
+| Core Imperialis | Shared definitions and audio integration passed |
+| GW4KArmor and ColorPicker | Apparel rendering, recoloring and palettes passed |
+| ShieldApparelFix | Draft-state visibility and relevant equipment checks passed |
+| Grav Damage | Representative mass-based damage behavior passed |
+| Combat Extended | Integration not tested in this acceptance profile |
+| Vehicle Framework | Inactive content exclusion passed; enabled integration untested |
+
+Acceptance results:
+
+- 119/119 automated runtime checks.
+- 93/93 in-game assertions.
+- 23/23 tester-reported gameplay checks.
+- Zero detected automated runtime error markers.
+- 187/187 original environment files unchanged.
+
+Runtime acceptance run:
+`10ba5dc491404116acce2bb3947610e0`
+
+Manual gameplay logs were unavailable and no dedicated gameplay
+save was retained. Existing colony and historical game version
+compatibility remain unverified.
+
+Upstream Combat Extended support must not be confused with
+acceptance of the maintained Angels continuation.
 
 ## Reporting Issues
 
 Report compatibility issues through the affected GrimWorld module's
-GitHub issue tracker, including the modlist, relevant logs and steps
-to reproduce the issue.
+GitHub issue tracker, including:
+
+- RimWorld version.
+- GrimWorld module versions.
+- Third-party mod versions.
+- Active mod list and load order.
+- Relevant game logs.
+- Steps to reproduce the issue.
+- Expected and actual behavior.
 
 Compatibility with untested functionality or future mod versions
 is not guaranteed.
+
+Compatibility findings are updated as individual modules are
+restored, tested and maintained.
+
+## Aspectus Imperialis - Accepted Consumer Compatibility
+
+GW-004 acceptance recorded at the December 17, 2026 checkpoint for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Corrected original startup | 88/88 automated checks; 66/66 assertions |
+| Final organized startup with Royalty | 91/91 automated checks; 66/66 assertions |
+| Final organized startup without Royalty | 91/91 automated checks; 66/66 assertions |
+| Representative native furniture gameplay | 22/22 tester-reported checks |
+| Final retired-fireplace save reload | 8/8 tester-reported checks |
+| Post-organization existing save load/resave/reload | 5/5 tester-reported checks |
+
+Both final automated runs exited successfully, collected fresh native Player.log files and detected no error markers. They verified 52 Aspectus and ten Core definitions, as well as the absence of retired local assemblies. Original configuration and saves, six protected directories and the recovery snapshot remained unchanged. Manual gameplay checks exited successfully with no observed gameplay errors; fresh native logs were unavailable for these checks. Earlier custom fireplace fixture failures were superseded by retirement, not converted into passed tests.
+
+Aspectus now uses existing native hearth functionality. It owns its module-specific content; reusable technology remains with Framework and shared Imperial definitions with Core. Conditional Royalty loading is retained. The module has no active local assemblies or maintained C# project.
+
+Deferred coverage includes dedicated no-Royalty gameplay, throne and inherited meditation/Ideology ritual behavior, broad Base Game/DLC/third-party compatibility (including Combat Extended), Odyssey gravship and vacuum behavior, historical saves outside the tested colony, and improved manual log collection. Door XML inspection is not gameplay acceptance: the seven inspected Core/Aspectus doors inherit native vacuum exchange capability; airtight declarations were inspected, but actual vacuum behavior remains unverified. No dedicated buildable airlock was identified in the inspected definitions.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.

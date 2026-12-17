@@ -1,5 +1,9 @@
 # GrimWorld 40,000 - Unofficial Continuation Roadmap
 
+> **Branch scope:** This is the public `main` documentation baseline. Collection acceptance and compatibility records describe the explicitly tested development revisions, not a promotion of those runtime distributions to main. No new stable release or Workshop publication is announced. See [staging](https://github.com/HarrowKrodarius/GrimWorld-Framework/tree/staging) for the accepted development distribution and its technical documentation.
+
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
@@ -20,23 +24,88 @@ The initial development priority is restoring the existing released collection b
 
 | Phase | Objective | Status |
 | --- | --- | --- |
-| 01 | Framework restoration and modernization | Initial restoration completed; final smoke testing passed |
-| 02 | Multi-apparel painter | Completed |
-| 03 | Existing content module restoration | Next development phase |
-| 04 | Steam Workshop release | First major milestone |
-| 05 | Base Genetics Framework and racial support | Post-release |
-| 06 | Undying Legions restoration | Post-release |
-| 07 | Optional Psychic Framework | Concept |
-| 08 | Advanced genetics and biological overhauls | Concept |
-| 09 | Legacy quest system restoration | Future development |
-| 10 | Further faction and gameplay expansions | Long-term |
+| 01 | Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions | In progress |
+| 02 | Initial Steam Workshop release of the restored collection | Planned |
+| 03 | Remaining legacy code modernization and technical debt | Post-release |
+| 04 | Optional Genetics Framework and foundational racial systems | Planned |
+| 05 | Undying Legions restoration | Planned after Genetics Framework |
+| 06 | Advanced genetic and biological updates for existing modules | Planned |
+| 07 | Optional Psychic Framework | Planned after genetic updates |
+| 08 | Legacy quest system restoration | Future |
+| 09 | Further faction and gameplay expansions | Long-term |
 | Ongoing | Compatibility, palettes, maintenance and future versions | Continuous |
 
-The order of post-release projects may change depending on technical requirements, development capacity and community feedback.
+Framework and Core are the current foundation milestone, not a separate public release phase. Phase 02 follows restoration of the entire initial collection. The exact order of the remaining module migrations is determined by dependencies and complexity. Critical defects may be fixed whenever encountered; general legacy modernization waits until Phase 03.
 
-## Phase 01 - Framework Restoration and Modernization
+## Central Development Infrastructure
 
-**Status: Initial restoration completed; final smoke testing passed**
+The public [GrimWorld Development Project](https://github.com/users/HarrowKrodarius/projects/2) tracks collection restoration, compatibility, infrastructure, release preparation and future expansions.
+
+### Accepted GitHub Infrastructure
+
+- [x] Establish shared account-wide issue reporting templates.
+- [x] Implement seven issue forms and eight standardized reporting labels.
+- [x] Verify template inheritance and repository label availability.
+- [x] Establish the central development project.
+- [x] Configure development stages, custom fields and nine project views.
+- [x] Populate the initial collection development backlog.
+- [x] Configure maintainer-controlled project acceptance workflows.
+- [x] Implement centralized community report intake across all 13 participating repositories.
+- [x] Verify hosted dry runs, live intake, automatic triage assignment and duplicate protection.
+- [x] Integrate the SHA-pinned Node.js 24 checkout dependency.
+- [x] Link all participating repositories to the central project.
+- [x] Complete automated and manual publication review.
+- [x] Publish the central development project.
+
+The accepted community infrastructure repository baseline is `6da1613199ba40742762be97d8558281b6e7ca78`.
+
+The original acceptance inventory contains 45 development items, 23 fields and nine views. The inventory is expected to evolve as new tasks and community reports are accepted.
+
+Issue template rendering and label availability have been verified. Actual issue-form submission and automatic label assignment through the form itself were not separately tested.
+
+The centralized workflow passed controlled live intake testing. Its temporary public test issue was closed and removed from the project. Scheduled execution itself was not independently exercised during acceptance.
+
+### Development Tooling Follow-up
+
+- [x] GW-047: Implement and validate incremental recovery backups.
+- [x] Complete separately authorized historical backup storage reclamation.
+- [ ] GW-032: Implement safe artifact cleanup after remaining Phase 01 module migrations.
+- [ ] GW-048: Local Test Results Database and Reporting (post-Phase 02).
+- [ ] Investigate Git-aware integrity checks and reusable isolated gameplay sessions.
+- [ ] Improve XML validation and release packaging where justified.
+
+Preserve acceptance evidence, required recovery content and protected runtime distributions during tooling maintenance.
+
+Accepted RuntimeTestRunner staging: `53b8b954d33190a2678026edd2a58bcdab260323`.
+
+GW-047 incremental recovery backups are technically accepted and published to RuntimeTestRunner staging. Validation includes 338 unique synthetic assertions (330 backup and eight retirement compatibility assertions), 12 legacy integrity checks, 40 production runtime assertions, 12 native isolated reconstruction requirements, and repeated native/historical CLI regressions of 8/8 and 10/10. All eleven historical backups were imported and independently reconstructed. The accepted store retains 13 runtime references (10 passed, three failed), two snapshots and 186 unique objects.
+
+A separately authorized one-time maintenance operation retired 44 redundant historical full-backup and reconstruction payload directories, reclaiming 38,374,658,048 observed free bytes (approximately 35.74 GiB). Original outcomes, logs, manifests, incremental objects, snapshots, references and recovery metadata remain preserved. Live data and protected distributions remained unchanged. This is not automatic cleanup or a general deletion authorization. Original migration evidence remains immutable; a separate retirement audit records the current inventory.
+
+### Future Organization Migration
+
+Migration to a dedicated GitHub organization may be considered as contributor participation grows.
+
+Repository transfers and project migration are separate operations. Verify project fields, item metadata, views, credentials, workflow permissions, community template inheritance, repository links and automation after any ownership change.
+
+Organization migration is not a prerequisite for the current restoration or initial release.
+
+## Phase 01 - Existing Collection Restoration and Standardization
+
+### Standard module migration process
+
+1. Inventory source, assemblies, definitions, assets, dependencies and historical load folders.
+2. Reorganize and standardize repository structure, build configuration, metadata and shared resource ownership as applicable.
+3. Migrate available source and restore existing functionality; retain functioning legacy binaries until Phase 03.
+4. Validate startup, rendering, gameplay and essential save/load behavior in the supported dependency configurations.
+5. Update documentation, original credits, license review and known limitations.
+6. Commit source and distribution separately where applicable, integrate accepted work into staging, publish where authorized, and synchronize Framework central documentation.
+
+Apply the [repository and file structure standard](#repository-and-file-structure-standard) to each module. No unnecessary empty directories, destructive historical reorganizations or premature code modernization.
+
+### Framework Restoration and Modernization
+
+**Status: Maintained Framework migration and targeted testing accepted; collection release validation pending.**
 
 The primary objective is to restore the original GrimWorld Framework and establish a maintainable technical foundation for the continuation.
 
@@ -56,8 +125,8 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Reconstruct and compile ExplosiveJump.
 - [x] Retain unchanged original legacy assemblies.
 - [x] Complete basic Framework smoke testing.
-- [ ] Verify the final rebuilt distribution in-game.
-- [ ] Complete detailed module-specific regression testing during Phase 03.
+- [x] Verify the final rebuilt distribution within accepted smoke-test scope.
+- [ ] Complete detailed module-specific regression testing during Phase 01.
 
 ### Rendering Modernization
 
@@ -71,7 +140,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Correct reference body type selection for pattern thumbnails.
 - [x] Remove the migrated painter's dependency on legacy Unity shader AssetBundles.
 - [x] Complete basic rendering and apparel painting regression testing.
-- [ ] Perform detailed module-specific rendering regression testing during Phase 03.
+- [ ] Perform detailed module-specific rendering regression testing during Phase 01.
 
 ### Apparel Mask Resolution and Maintenance
 
@@ -96,9 +165,9 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Redirect legacy quest compilation outside the active distribution.
 - [x] Successfully compile the inactive quest project independently.
 - [x] Remove the inactive quest assembly from the RimWorld 1.7 distribution.
-- [x] Verify the active distribution contains 24 assemblies.
-- [ ] Verify runtime behavior after excluding the legacy quest assembly.
-- [ ] Complete historical assembly directory cleanup.
+- [x] Verify the active distribution inventory (currently 23 DLLs).
+- [x] Verify basic runtime behavior after excluding the legacy quest assembly; historical-save compatibility is not established.
+- [ ] Review historical assembly preservation; defer nonessential cleanup to Phase 03.
 - [x] Test reconstructed ExplosiveJump functionality during normal gameplay.
 - [x] Test saving and loading during explosive jumps.
 - [x] Inventory remaining legacy assemblies, classes and static dependencies.
@@ -131,30 +200,46 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Replace internal DLL references with project references.
 - [x] Centralize shared properties in `Source/Directory.Build.props`.
 - [x] Create and test `Source/build.sh`.
-- [x] Compile all 12 source projects with zero errors.
-- [x] Verify identical hashes for all 24 active DLLs across two consecutive builds in the current environment.
-- [x] Generate XML documentation for all 11 active source projects.
+- [x] Compile all original migrated projects and reconstructed maintained projects with zero errors; isolated quest compiled independently.
+- [x] Verify reproducibility of the current 50-file distribution in the current environment.
+- [x] Generate XML documentation for all 14 maintained assemblies.
 - [x] Verify original legacy binary integrity.
 - [x] Test shield parry, equipped aura mechanics and settings persistence.
 - [x] Verify Autoforge placement.
-- [ ] Verify final rebuilt distribution in-game.
+- [x] Verify final rebuilt distribution within accepted smoke-test scope.
 - [ ] Review remaining licensing and attribution requirements.
 
 Seven unused-member compiler warnings remain documented in [BUILDING.md](BUILDING.md). Detailed assembly findings are in [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ### Active Assembly Inventory
 
-| Assembly Category | Count |
+| Category | Count |
 | --- | ---: |
-| Migrated original source projects actively distributed | 10 |
-| Reconstructed components actively distributed | 1 |
-| Retained original legacy assemblies | 13 |
-| **Total active Framework assemblies** | **24** |
-| Inactive migrated original source projects | 1 |
+| Maintained original source assemblies | 10 |
+| Reconstructed components | 4 |
+| Retained legacy DLLs | 9 |
+| Total active DLLs | 23 |
+| XML documentation | 14 |
+| Dependency manifests | 13 |
+| Total distribution files | 50 |
 
-The inactive legacy quest project remains available for future restoration but is not loaded by the current Framework.
+Eleven top-level maintained build targets produce 14 assemblies. The isolated quest project remains inactive.
 
-## Phase 02 - Multi-Apparel Painter
+### Framework compatibility milestones
+
+- [x] Consolidate garage doors, shared XML ownership and conditional mod detection.
+- [x] Restore Indoctrination Chamber gameplay within accepted test scope.
+- [x] Reconstruct WeaponSwitch without a direct CE dependency; targeted CE/no-CE testing passed.
+- [x] Correct maintained equipment restrictions and parry behavior; 19 checks passed, two deferred.
+- [x] Reconstruct ShieldApparelFix; 22/22 manual regression checks passed, including save/reload and painter compatibility.
+- [x] Integrate the accepted 50-file reproducible distribution into staging.
+- [x] Establish independent isolated RuntimeTestRunner tooling.
+- [ ] Finish essential Core lifecycle and serialization coverage; classify release blockers separately from optional edge cases.
+- [ ] Investigate native allocation warnings as warranted; causation remains unestablished.
+
+No mandatory reconstruction of functioning legacy assemblies or painter changes before release.
+
+### Multi-Apparel Painter (completed Phase 01 milestone)
 
 **Status: Completed; acceptance testing passed and integrated into permanent staging**
 
@@ -202,11 +287,11 @@ The detailed checks below remain available for future regression testing.
 
 Additional chapter color palettes and apparel patterns will be developed continuously rather than delaying the initial release.
 
-## Phase 03 - Existing Content Module Restoration
+### Existing Content Module Restoration (Phase 01)
 
-**Status: Planned**
+**Status: Framework, Core Imperialis, Angels of Death and Aspectus Imperialis technically accepted within Phase 01 scope (4/10); four remotely staged and six modules awaiting migration.**
 
-Once the Framework is sufficiently stable, development will focus on restoring the existing released GrimWorld content modules.
+The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
 Each module will retain its independent identity wherever practical.
 
@@ -216,11 +301,11 @@ The exact migration order will be determined by the original dependencies and te
 
 | Module | Development Status |
 | --- | --- |
-| Core Imperialis | Pending migration |
+| Core Imperialis | Phase 01 accepted; deferred lifecycle tests documented |
 | Hammer of the Imperium | Pending migration |
 | Regiments of Renown | Pending migration |
-| Angels of Death | Pending migration |
-| Aspectus Imperialis | Pending migration |
+| Angels of Death | Phase 01 accepted; staging integrated and published |
+| Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Pending migration |
 | Talons of the Emperor | Pending migration; Shield Host mask fix completed |
@@ -229,19 +314,31 @@ The exact migration order will be determined by the original dependencies and te
 
 ### Core Imperialis
 
-- [ ] Investigate resilience against third-party wall inheritance conflicts, including the known Vault-Tec research issue.
-- [ ] Consolidate the duplicate Framework garage door assemblies after reviewing source availability and permissions.
-- [ ] Inspect the garage door DrawColor setter IL and verify behavior.
-- [ ] Resolve duplicate garage JobDefs and DesignationDefs between Framework and Core Imperialis.
-- [ ] Test manual and automatic garage doors, pawn jobs, power, rendering and save/load.
-- [ ] Test Indoctrination Chamber insertion, processing and release.
+- [x] Audit available source and dependencies; migrate Core and Mine-Extensions assemblies.
+- [x] Correct Cogitator ingredient aggregation, exact consumption, progress and serialization handling; conditional patch and research checks passed within scope.
+- [x] Consolidate garage door implementations and duplicate jobs/designations; six variants tested, advanced 28/29 and save/load 20/20.
+- [x] Correct shared definition and sound ownership; resolve duplicate chamber localization.
+- [x] Review third-party wall inheritance conflict; Vault-Tec owns the conflicting wall base. No external files changed.
+- [x] Restore Chamber functionality in Framework and Core; targeted runtime regression passed.
+- [x] Audit CE integration ownership and known gaps; CE conversion patches remain owned by the CE project.
+- [x] Inventory textures and conditional vehicle assets; remove redundant identical cabinet textures.
+- [ ] Finish essential Cogitator, Chamber, garage, equipment and parry lifecycle/save-load tests; retain untested optional paths explicitly.
+- [x] Complete Core repository, build configuration, metadata and dependency standardization.
+- [x] Verify minimal Framework + Core startup and targeted gameplay without CE; optional integration coverage remains separate.
+- [ ] Complete original contributor and redistribution review.
+- [x] Integrate the accepted Core migration into staging; collection release validation remains pending.
 
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing definitions and gameplay functionality.
-- [ ] Verify Framework compatibility.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+Core Imperialis Phase 01 acceptance is complete.
+
+- Accepted staging baseline: `ecf6ac7`.
+- Automated runtime checks: 39/39.
+- In-game assertions: 20/20.
+- Zero detected runtime error markers.
+- Repository standardization and accepted assembly distribution integrated.
+
+Outstanding lifecycle, optional integration and release requirements
+remain documented. Functioning legacy Framework assemblies remain
+unchanged unless a blocking defect is demonstrated.
 
 ### Hammer of the Imperium
 
@@ -263,23 +360,62 @@ The exact migration order will be determined by the original dependencies and te
 
 ### Angels of Death
 
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing Astartes content and gameplay systems.
-- [ ] Verify armor and equipment functionality.
-- [ ] Verify existing chapter palettes and apparel patterns.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technical acceptance and staging publication complete.**
+
+- [x] Audit original content, source, dependencies and shared ownership.
+- [x] Retire obsolete local ShieldApparel source and generated artifacts.
+- [x] Standardize repository configuration and continuation metadata.
+- [x] Consolidate duplicate Volkite SoundDefs into Core Imperialis.
+- [x] Correct six legacy audio folder fields.
+- [x] Preserve historical content and shared assets.
+- [x] Validate 76 XML documents and 501 concrete definitions.
+- [x] Verify representative armor, equipment and chapter palettes.
+- [x] Verify shared painter, shield and Grav Damage behavior.
+- [x] Complete targeted runtime and gameplay acceptance.
+- [x] Integrate accepted migration into local staging.
+- [x] Integrate reusable Angels diagnostics into RuntimeTestRunner.
+- [x] Publish accepted staging branch; stable main remains unchanged.
+- [ ] Validate enabled Combat Extended and Vehicle Framework integrations.
+- [ ] Validate existing colony saves and historical runtime versions.
+
+Accepted migration baseline: `a56ff4f`.
+
+| Acceptance evidence | Result |
+| --- | --- |
+| Original runtime checks | 44/44 |
+| Standardized runtime checks | 119/119 |
+| In-game assertions | 93/93 |
+| Tester-reported gameplay checks | 23/23 |
+| Original environment integrity | 187/187 files unchanged |
+| Detected automated runtime error markers | 0 |
+
+Runtime acceptance run:
+`10ba5dc491404116acce2bb3947610e0`
+
+Reusable RuntimeTestRunner diagnostics: `e30c227`.
+
+Manual gameplay logs were unavailable and no dedicated gameplay
+save was retained. These evidence limitations remain documented.
+
+Framework and Core runtime distributions remained unchanged.
 
 The advanced Astartes genetics overhaul and Deathwatch deployment quest restoration are separate post-release projects.
 
 ### Aspectus Imperialis
 
-- [ ] Audit original source code and dependencies.
-- [ ] Restore existing content and functionality.
-- [ ] Verify rendering and equipment compatibility.
-- [ ] Verify existing Combat Extended compatibility where applicable.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted; remote staging integrated; GW-004 completed with documented limitations.**
+
+- [x] Audit original source, assemblies, content, dependencies and shared ownership.
+- [x] Retire obsolete active fireplace code and assemblies in favor of existing native hearth functionality; preserve historical versions and original history.
+- [x] Standardize metadata, dependencies, native module version and active folder organization.
+- [x] Validate final organized startup with and without Royalty and representative native furniture gameplay and save reload within the accepted scope.
+- [x] Commit technical migration and module documentation separately; integrate into local staging.
+- [x] Complete redistribution evidence review and maintainer-authorized remote staging publication; full legal clearance is not asserted.
+- [ ] Complete collection-wide release compatibility validation, including deferred lifecycle and DLC cases.
+
+Accepted technical migration: `1a3ea29`; accepted technical tree: `a44a0f8`; local acceptance staging: `1b3b212`.
+
+Final startup: 91/91 automated checks and 66/66 in-game assertions in each Royalty configuration. Tester-reported gameplay and save checks: 22/22 native furniture, 8/8 retired-fireplace reload and 5/5 post-organization reload. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Masters of Mankind
 
@@ -350,11 +486,11 @@ Dead Men will remain an independent module rather than being merged into Regimen
 
 Existing features will be restored before introducing major expansions.
 
-## Phase 04 - Steam Workshop Release
+## Phase 02 - Steam Workshop Release
 
 **Status: Planned**
 
-The first major public release will focus on the restored Framework and existing released content modules.
+The first major public release follows Phase 01 restoration and standardization of Framework, Core Imperialis and all eight other existing content modules. Undying Legions is excluded. Publish Framework first, Core second, and dependent modules afterward, subject to individual permission and acceptance checks.
 
 Major genetics, psychic and quest expansions will not be required for this milestone.
 
@@ -364,8 +500,14 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Complete content module acceptance testing.
 - [ ] Resolve critical compatibility issues.
 - [ ] Verify applicable redistribution permissions.
+- [ ] Confirm individual module license coverage using original published licensing evidence.
+- [ ] Investigate outstanding Hammer of the Imperium module-specific license coverage.
+- [ ] Add appropriate repository-level license documentation where coverage is established.
 - [ ] Complete individual contributor attribution.
-- [ ] Review third-party components and licenses.
+- [ ] Review third-party components, retained assemblies, assets and intellectual property requirements.
+- [ ] Establish the dedicated GrimWorld Discord community before Workshop publication.
+- [ ] Configure Discord rules, permissions, moderation, announcements, support and contributor/tester channels.
+- [ ] Verify the Discord invitation and link community documentation, GitHub and Workshop pages.
 - [ ] Finalize README files.
 - [ ] Finalize NOTICE files.
 - [ ] Prepare module-specific changelogs.
@@ -376,20 +518,42 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Verify clean installation procedures.
 - [ ] Document known limitations.
 
+### Optional Documentation and Wiki Generation
+
+Investigate automated player-facing documentation during Phase 02. This is an optional milestone, not a mandatory prerequisite for the initial Workshop release.
+
+- [ ] Evaluate GitHub Pages with MkDocs and GitHub Wiki publication.
+- [ ] Design a shared documentation generator for the GrimWorld collection.
+- [ ] Generate module, item, equipment, research, recipe and faction reference pages from supported definitions.
+- [ ] Resolve XML inheritance, conditional content loading, patches and localization where practical.
+- [ ] Distinguish static definition data from behavior requiring runtime or source-code investigation.
+- [ ] Maintain manually authored installation and gameplay guides separately from generated pages.
+- [ ] Support version-aware documentation and source revision references.
+- [ ] Validate generated links, definition references and applicable asset attribution.
+- [ ] Establish automated publication following maintainer acceptance.
+
+Existing repository Markdown remains the authoritative development documentation until an alternative has been implemented and accepted.
+
 ### Public Release
 
 - [ ] Publish the GrimWorld Framework continuation.
 - [ ] Publish restored content modules where permissions allow.
 - [ ] Create a GrimWorld Unofficial Continuation Workshop collection.
 - [ ] Provide GitHub source and issue tracker links.
-- [ ] Establish dedicated community support channels.
+- [ ] Verify the dedicated Discord community support channels are operational before publication.
 - [ ] Establish bug reporting guidelines.
 - [ ] Collect community feedback.
 - [ ] Address post-release issues.
 
 Public distribution remains subject to applicable licensing and redistribution permissions.
 
-## Phase 05 - Optional Genetics Framework
+## Phase 03 - Remaining Legacy Code Modernization
+
+**Status: Post-release**
+
+After the restored collection has been released, review remaining binary-only components, their actual consumers and overlapping maintained functionality. Reconstruct or consolidate where justified and permitted, preserve original identities and gameplay, and validate migration and save compatibility. The nine current Framework legacy assemblies (including GW_ApparelRestriction) are not automatic release blockers. Prioritize actual defects during Phase 01; defer nonessential refactoring, technical debt and broad modernization until this phase.
+
+## Phase 04 - Optional Genetics Framework
 
 **Status: Post-release development**
 
@@ -447,7 +611,7 @@ These systems may be introduced in later development milestones:
 
 Actual faction-specific genes, xenotypes and biological mechanics will remain inside their respective content modules.
 
-## Phase 06 - Undying Legions
+## Phase 05 - Undying Legions
 
 **Status: Post-release restoration project**
 
@@ -521,68 +685,7 @@ The implementation and completeness of these systems must be verified through so
 
 New Necron units, dynasties, Blackstone structures and other major gameplay expansions are outside the initial restoration scope.
 
-## Phase 07 - Optional Psychic Framework
-
-**Status: Concept**
-
-Develop a separate optional GrimWorld Psychic Framework focused on psychic abilities, Warp-related mechanics and psychic suppression.
-
-Existing frameworks such as Vanilla Psycasts Expanded may be utilized where technically appropriate.
-
-### Foundation
-
-- [ ] Audit existing GrimWorld psychic functionality.
-- [ ] Investigate the original psychic damage utilities.
-- [ ] Investigate vanilla Royalty psycast integration.
-- [ ] Investigate Vanilla Psycasts Expanded integration.
-- [ ] Determine required external dependencies.
-- [ ] Establish a separate Psychic Framework repository.
-- [ ] Establish reusable psychic ability systems.
-- [ ] Establish conditional module content loading.
-- [ ] Establish optional Genetics Framework integration.
-
-### Potential Psychic Mechanics
-
-- [ ] Psychic awakening and progression.
-- [ ] Psychic sensitivity and power scaling.
-- [ ] Psychic disciplines.
-- [ ] Psychic ability restrictions.
-- [ ] Warp-related mechanics.
-- [ ] Perils of the Warp.
-- [ ] Psychic corruption.
-- [ ] Psychic equipment interactions.
-- [ ] Faction-specific psychic abilities.
-
-### Psychic Nullification and Blanks
-
-- [ ] Implement configurable psychic resistance.
-- [ ] Implement reusable psychic null fields.
-- [ ] Implement suppression of nearby psychic abilities.
-- [ ] Investigate configurable null field strength and radius.
-- [ ] Implement psychic ability restrictions within null fields.
-- [ ] Investigate social and psychological effects of Blanks.
-- [ ] Investigate equipment-based psychic suppression.
-- [ ] Integrate innate Blank traits with the Genetics Framework.
-- [ ] Investigate Sisters of Silence integration.
-- [ ] Investigate Culexus Assassin mechanics.
-- [ ] Investigate future Necron Blackstone null fields.
-
-Psychic suppression should be designed as a reusable system that can support pawns, equipment and structures.
-
-### Potential Faction Integration
-
-- Imperial sanctioned psykers.
-- Space Marine Librarians.
-- Astropaths.
-- Sisters of Silence.
-- Imperial Assassins.
-- Chaos sorcerers.
-- Aeldari psychic abilities.
-- Necron psychic suppression technology.
-
-These are proposed development directions rather than guaranteed features.
-
-## Phase 08 - Advanced Genetics and Biological Overhauls
+## Phase 06 - Advanced Genetics and Biological Overhauls
 
 **Status: Concept**
 
@@ -646,7 +749,68 @@ Potential development objectives:
 
 The objective is to achieve deeper biological gameplay without forcing the advanced genetics overhaul on every player.
 
-## Phase 09 - Legacy Quest System Restoration
+## Phase 07 - Optional Psychic Framework
+
+**Status: Concept**
+
+Develop a separate optional GrimWorld Psychic Framework focused on psychic abilities, Warp-related mechanics and psychic suppression.
+
+Existing frameworks such as Vanilla Psycasts Expanded may be utilized where technically appropriate.
+
+### Foundation
+
+- [ ] Audit existing GrimWorld psychic functionality.
+- [ ] Investigate the original psychic damage utilities.
+- [ ] Investigate vanilla Royalty psycast integration.
+- [ ] Investigate Vanilla Psycasts Expanded integration.
+- [ ] Determine required external dependencies.
+- [ ] Establish a separate Psychic Framework repository.
+- [ ] Establish reusable psychic ability systems.
+- [ ] Establish conditional module content loading.
+- [ ] Establish optional Genetics Framework integration.
+
+### Potential Psychic Mechanics
+
+- [ ] Psychic awakening and progression.
+- [ ] Psychic sensitivity and power scaling.
+- [ ] Psychic disciplines.
+- [ ] Psychic ability restrictions.
+- [ ] Warp-related mechanics.
+- [ ] Perils of the Warp.
+- [ ] Psychic corruption.
+- [ ] Psychic equipment interactions.
+- [ ] Faction-specific psychic abilities.
+
+### Psychic Nullification and Blanks
+
+- [ ] Implement configurable psychic resistance.
+- [ ] Implement reusable psychic null fields.
+- [ ] Implement suppression of nearby psychic abilities.
+- [ ] Investigate configurable null field strength and radius.
+- [ ] Implement psychic ability restrictions within null fields.
+- [ ] Investigate social and psychological effects of Blanks.
+- [ ] Investigate equipment-based psychic suppression.
+- [ ] Integrate innate Blank traits with the Genetics Framework.
+- [ ] Investigate Sisters of Silence integration.
+- [ ] Investigate Culexus Assassin mechanics.
+- [ ] Investigate future Necron Blackstone null fields.
+
+Psychic suppression should be designed as a reusable system that can support pawns, equipment and structures.
+
+### Potential Faction Integration
+
+- Imperial sanctioned psykers.
+- Space Marine Librarians.
+- Astropaths.
+- Sisters of Silence.
+- Imperial Assassins.
+- Chaos sorcerers.
+- Aeldari psychic abilities.
+- Necron psychic suppression technology.
+
+These are proposed development directions rather than guaranteed features.
+
+## Phase 08 - Legacy Quest System Restoration
 
 **Status: Future development and investigation**
 
@@ -737,7 +901,7 @@ Original contributor: **Eridanus22**
 
 This project is not a requirement for the initial Steam Workshop release.
 
-## Phase 10 - Further Faction and Gameplay Expansions
+## Phase 09 - Further Faction and Gameplay Expansions
 
 **Status: Long-term development**
 
@@ -757,6 +921,10 @@ Following restoration of the existing collection and establishment of the additi
 - Additional faction structures.
 - Faction-specific research.
 - Additional faction-specific abilities.
+
+### Conditional future module: Adeptus Mechanicus
+
+Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
 
 ### Potential Gameplay Expansions
 
@@ -787,7 +955,9 @@ The existing GrimWorld Framework provides:
 - Material management.
 - Reusable technical utilities.
 
-The main Framework will remain the core dependency for the GrimWorld collection.
+The main Framework will remain the technical foundation for the GrimWorld collection.
+
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
 
 ### Genetics Framework
 
@@ -824,20 +994,21 @@ Individual content modules will provide their own faction-specific psychic conte
 
 ### Planned Dependency Model
 
-| Module | Main Framework | Genetics Framework | Psychic Framework |
-| --- | --- | --- | --- |
-| Core Imperialis | Required | Optional integration | Optional integration |
-| Hammer of the Imperium | Required | As applicable | Optional integration |
-| Regiments of Renown | Required | As applicable | As applicable |
-| Angels of Death | Required | Optional integration | Optional integration |
-| Aspectus Imperialis | Required | To be evaluated | To be evaluated |
-| Masters of Mankind | Required | To be evaluated | To be evaluated |
-| Scattered Sons | Required | To be evaluated | To be evaluated |
-| Talons of the Emperor | Required | Optional integration | As applicable |
-| Dead Men | Required | As applicable | As applicable |
-| Undying Legions | Required | Planned requirement | Optional integration |
+| Module | Main Framework | Core Imperialis | Genetics Framework | Psychic Framework |
+| --- | --- | --- | --- | --- |
+| Core Imperialis | Required | — | Optional integration | Optional integration |
+| Hammer of the Imperium | Required | Required | As applicable | Optional integration |
+| Regiments of Renown | Required | Required | As applicable | As applicable |
+| Angels of Death | Required | Required | Optional integration | Optional integration |
+| Aspectus Imperialis | Required | Required | To be evaluated | To be evaluated |
+| Masters of Mankind | Required | Required | To be evaluated | To be evaluated |
+| Scattered Sons | Required | Required | To be evaluated | To be evaluated |
+| Talons of the Emperor | Required | Required | Optional integration | As applicable |
+| Dead Men | Required | Required | As applicable | As applicable |
+| Undying Legions | Required | Required | Planned requirement | Optional integration |
+| Adeptus Mechanicus (conditional) | Required | Required | To be evaluated | To be evaluated |
 
-This represents the intended future architecture, not the current implemented dependency configuration.
+Framework and Core are mandatory for all other content modules; the future Genetics and Psychic columns describe intended integration, not current implemented dependencies.
 
 Combat Extended will remain optional throughout the collection.
 
@@ -873,9 +1044,11 @@ Additional palettes will not unnecessarily delay module migrations or public rel
 - [ ] Review future racial and genetic compatibility.
 - [ ] Test with and without Combat Extended.
 
-Restoring existing CE compatibility is part of module restoration.
+Review existing CE compatibility during module restoration. CE conversion patch ownership remains upstream; do not duplicate or take over those patches. Test the supported non-CE baseline and document observed CE limitations. Combat Extended supports RimWorld 1.7; outstanding compatibility issues are specific to individual GrimWorld modules.
 
 More extensive compatibility improvements and balancing may continue after the initial release.
+
+For most existing modules, compatibility patches are currently maintained by the Combat Extended team. Native GrimWorld-maintained Combat Extended support may be introduced in the future through optional, conditional integrations. Such integrations must avoid duplicating or conflicting with upstream patches. Native support is not a prerequisite for the Phase 02 Steam Workshop release.
 
 ### Third-Party Mod Compatibility
 
@@ -901,6 +1074,46 @@ Compatibility is assessed per module and functionality.
 - Future RimWorld version support.
 
 Legacy assemblies will not be reconstructed solely for the sake of modernization unless there is a practical reason and the necessary permissions are available.
+
+## Repository and File Structure Standard
+
+Apply this standard during Phase 01, adapting it to each module's actual content. Do not create empty directories or relocate historical files merely for consistency.
+
+```text
+Module/
+├── About/                  # Metadata, preview and mod icon references
+├── Common/                 # Version-independent content, where applicable
+│   ├── Defs/
+│   ├── Patches/
+│   ├── Textures/
+│   ├── Sounds/
+│   └── Languages/
+├── 1.5/                    # Historical distribution, if present
+├── 1.6/                    # Historical distribution, if present
+├── 1.7/
+│   ├── Assemblies/
+│   ├── Defs/
+│   ├── Patches/
+│   └── Mods/               # Conditional integrations, where applicable
+├── Source/                 # Available C# projects and build configuration
+├── LoadFolders.xml
+├── .gitignore
+├── .gitattributes
+├── README.md
+├── ROADMAP.md
+├── BUILDING.md             # Where source projects exist
+├── LICENSE                 # Applicable verified license text
+└── NOTICE.md               # Attribution and component notices
+```
+
+- Inventory actual load folders before moving files. Existing root-level shared assets may remain when appropriate.
+- Share version-independent resources only when all intended versions resolve the same content correctly. Preserve historical distributions and load behavior.
+- Group definitions, textures, sounds and translations by responsibility; remove duplicates only after verifying ownership, references and inherited behavior.
+- Keep version-specific assemblies, definitions and conditional integrations isolated. Update LoadFolders.xml and validate actual loading and asset resolution after moves.
+- Preserve package IDs, defNames, XML references, serialized keys, balance and original attribution. Do not combine reorganizations with unnecessary gameplay changes.
+- Standardize SDK-style projects, build entry points, generated output, Git ignore rules and line endings where applicable. Do not bundle game or Harmony assemblies or commit bin/obj/IDE outputs.
+- Preserve existing licenses and notices; do not assume identical licensing across repositories.
+- Use a dedicated branch for implementation, validate changed functionality, commit source and distribution separately, and integrate into staging. Keep main for tested releases.
 
 ## Development Workflow
 
@@ -928,9 +1141,57 @@ feature/* or fix/*
 | `hotfix/*` | Urgent stable-release fixes |
 | `experiment/*` | Experimental functionality |
 
-New features should be developed independently and integrated into staging before becoming part of a stable release.
+New features should be developed independently and integrated into staging before becoming part of a stable release. Use one combined commit/publish/integrate operation after testing where practical, keeping source and distribution commits separate. Avoid repetitive acceptance procedures; investigate specific failures.
 
 Urgent production fixes may originate from main and should subsequently be integrated back into staging.
+
+### Task Workflow and Documentation
+
+Each distinct development task follows four stages:
+
+1. Investigation.
+2. Implementation.
+3. Build and validation.
+4. Commit and integration.
+
+Use the task naming convention:
+
+`Module - Type: Task - Step 01: Action`
+
+Reset the step counter for each distinct task. Historical
+migration checkpoint numbering remains preserved.
+
+The Development Board Status is updated at task start and development-stage transitions (Investigation, Implementation, Validation, Integration, Blocked or completion), including returns to an earlier stage. The Current Step field is updated at development-stage transitions and when stopping development for the day with an unfinished task, to record the exact resume checkpoint. Individual executable steps are tracked locally in execution evidence and handovers; they do not trigger routine Project updates. Acceptance and release readiness remain independent. Repository commits and publication are scoped to validated changes, not individual numbered steps.
+
+Independent documentation work uses `docs/*` branches and isolated Git worktrees where needed to preserve the primary staging checkout. Public main documentation may be updated without promoting runtime changes. Preview integration of main documentation ancestry into staging and preserve both histories; never merge staging runtime into main merely to synchronize documentation. Establish repository-scoped UTF-8/LF rules before maintained edits, preserve historical bytes and binaries, and normalize only explicitly affected paths. After integration, the primary local checkout uses staging where it exists, otherwise main, to expose the most up-to-date development code. Do not start runtime testing from an incomplete documentation checkout.
+
+Before editing maintained text, inspect repository-scoped Git configuration, committed blobs and effective attributes. Maintain UTF-8/LF for C#, project files, XML, JSON, Markdown, licenses, scripts and Git configuration as appropriate; explicitly use CRLF only for Windows scripts that require it. Scope new rules to maintained paths, accept legitimate CRLF checkout equivalents, preserve existing historical and binary bytes and do not renormalize unrelated runtime or generated content. Verify affected paths with `git check-attr` and `git ls-files --eol`. Establish or extend rules for existing runtime files only within the relevant maintenance scope and targeted integrity validation; never use blanket renormalization.
+
+Review and synchronize Framework central documentation after
+every completed module update. Record accepted baselines,
+shared ownership, validation scope and deferred limitations.
+
+Use verified Bash-based documentation edits and preserve
+backups. Documentation-only changes do not require rebuilding
+or retesting unchanged runtime distributions.
+
+### Targeted Validation
+
+Targeted validation is the default across the GrimWorld development workflow. Validate changed functionality, affected dependencies and consumers, relevant regression risks, and applicable integrity requirements.
+
+Reuse previously accepted evidence unless subsequent changes affect its scope. Avoid repeatedly validating unrelated modules, historical artifacts, project items or already accepted functionality.
+
+- Source changes: validate affected projects and relevant gameplay.
+- XML changes: validate modified definitions, references and consumers.
+- Asset changes: validate affected resources and rendering behavior.
+- Documentation changes: validate accuracy and the relevant Git diff.
+- GitHub administration: validate affected task identities, modified fields and issue states.
+- Build and integration changes: validate affected targets, accepted revisions and relevant distribution integrity.
+- Recovery changes: validate affected recovery guarantees, objects, snapshots and references.
+
+Comprehensive validation is reserved for new baselines, broad architectural changes, demonstrated regressions or integrity failures, and final release acceptance.
+
+Targeted validation does not waive applicable safety requirements, recovery guarantees, protected distribution integrity or acceptance criteria. Expand the validation scope when investigation identifies additional affected functionality.
 
 ### Future Development Infrastructure
 
@@ -938,11 +1199,42 @@ Urgent production fixes may originate from main and should subsequently be integ
 - [ ] Establish release versioning conventions.
 - [ ] Establish GitHub issue reporting templates.
 - [ ] Establish contributor documentation.
-- [ ] Investigate automated build validation.
+- [x] Establish Framework build verification and isolated runtime diagnostics; extend as needed.
 - [ ] Investigate automated XML validation.
 - [ ] Investigate automated release packaging.
 - [ ] Establish consistent module changelogs.
 - [ ] Establish development and release testing procedures.
+
+### Development Tooling Backlog
+
+GW-004 is complete. GW-051 reconciles documentation and branch history before GW-005. Six Phase 01 modules remain awaiting technical migration; consult the Development Board for current task status.
+
+- [x] RuntimeTestRunner - Feature: Incremental Recovery Backups (GW-047).
+- [x] RuntimeTestRunner - Maintenance: Historical Backup Storage Reclamation.
+- [ ] RuntimeTestRunner - Feature: Automatic Artifact Cleanup (GW-032; deferred).
+
+GW-032 automatic artifact cleanup remains deferred until the remaining Phase 01 module migrations are completed. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
+
+- [ ] RuntimeTestRunner - Feature: Local Test Results Database and Reporting (GW-048).
+
+GW-048 Local Test Results Database and Reporting is deferred until after Phase 02 (Phase 03 or later). Design a mod-independent, local, rebuildable SQLite index with tracked schema/migrations/importers, configurable storage and evidence locations, portable relative references, and optional reporting. Support independent collections, modules, game versions, profiles, assertions, logs, Harmony expectations, Git revisions and distribution digests. Preserve authoritative acceptance evidence independently of the index and disposable synthetic fixtures. Support dependency-aware manual retirement, distinguish intentional retirement from missing/corrupt evidence, and rebuild the index from retained records. Permanent tests must not depend on old synthetic directories.
+
+Additional proposed tooling improvements:
+
+- [ ] Development Tools - Feature: Temporary Build Artifact Retention.
+- [ ] Development Tools - Feature: Git-aware Content Integrity Verification.
+- [ ] RuntimeTestRunner - Feature: Reusable Isolated Gameplay Sessions.
+
+Preserve acceptance reports, failed-run evidence, required
+recovery backups, historical content and accepted distributions.
+
+Distinguish raw filesystem checksums from Git blob and tree
+identity when validating branch integration.
+
+Improve isolated manual gameplay log collection before relying
+on manual runtime error classification.
+
+The remaining unchecked tooling improvements are not yet implemented.
 
 ## Core Development Principles
 
@@ -1010,7 +1302,7 @@ The project welcomes constructive feedback and collaboration.
 
 ## AI-Assisted Development
 
-For transparency, AI-assisted tools, including ChatGPT, are used throughout development.
+For transparency, AI-assisted tools are used throughout development.
 
 Their use includes debugging, code analysis, API investigation, implementation assistance, documentation, testing procedures, development planning and assistance with preview artwork.
 

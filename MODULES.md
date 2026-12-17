@@ -1,5 +1,9 @@
 # GrimWorld 40,000 — Module List
 
+> **Branch scope:** This is the public `main` documentation baseline. Collection acceptance and compatibility records describe the explicitly tested development revisions, not a promotion of those runtime distributions to main. No new stable release or Workshop publication is announced. See [staging](https://github.com/HarrowKrodarius/GrimWorld-Framework/tree/staging) for the accepted development distribution and its technical documentation.
+
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 This document provides an overview of the GrimWorld 40,000
 Unofficial Continuation, its modules, repositories and current
 RimWorld 1.7 migration status.
@@ -9,16 +13,22 @@ through the appropriate GrimWorld frameworks.
 
 ## Development Status
 
-- 🟢 **Complete:** Migration and required testing completed.
+- 🟢 **Complete:** Migration and required testing completed within the documented development scope; release requirements may remain pending.
 - 🟡 **In Progress:** Migration or regression testing underway.
 - ⚪ **Pending:** Migration has not yet started.
 - 🔵 **Planned:** Future development or restoration project.
+
+## Dependency and Release Model
+
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
+
+Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes Genetics, Phase 05 restores Undying Legions, Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
 
 ## Main Framework
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Complete; initial migration and smoke testing passed | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Phase 01 foundation accepted; collection release validation pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
 
 ## Existing Content Modules
 
@@ -27,12 +37,12 @@ Steam Workshop release plan.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
-| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
+| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟢 Phase 01 migration and standardization accepted; deferred lifecycle tests documented | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
+| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
 | Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
 | Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
 | Dead Men | Death Korps of Krieg equipment and faction-specific content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
-| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
+| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | 🟢 Phase 01 accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
 | Scattered Sons | Additional Space Marine chapter-specific equipment and content. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
 | Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | ⚪ Pending migration; Shield Host mask fix completed | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
 | Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | ⚪ Pending | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
@@ -59,6 +69,14 @@ GrimWorld Framework.
 Individual content modules may require or optionally integrate with
 these frameworks depending on their functionality.
 
+## Conditional Future Content Modules
+
+| Module | Description | Status | Repository |
+| --- | --- | --- | --- |
+| Adeptus Mechanicus | Potential faction expansion after Undying Legions (Necrons). | 🔵 Conditional; volunteer artists required | Not established |
+
+Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+
 ## Collection Summary
 
 | Category | Count |
@@ -68,7 +86,9 @@ these frameworks depending on their functionality.
 | Post-release restoration modules | 1 |
 | Current collection repositories | 11 |
 | Planned additional frameworks | 2 |
-| **Planned total** | **13** |
+| **Planned total (excluding conditional modules)** | **13** |
+| Conditional future content modules | 1 |
+| Potential total if Adeptus Mechanicus proceeds | 14 |
 
 ## Project Documentation
 
