@@ -1,5 +1,7 @@
 # GrimWorld 40,000 — Mod Compatibility
 
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 This document tracks third-party mod compatibility with the
 GrimWorld 40,000 Unofficial Continuation for RimWorld 1.7.
 

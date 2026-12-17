@@ -1,5 +1,7 @@
 # GrimWorld 40,000 - Framework [Unofficial Continuation]
 
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
@@ -324,8 +326,6 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
-
 Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death and Aspectus Imperialis have completed technical acceptance within their documented Phase 01 scopes. Four of ten primary modules are technically accepted and remotely staged, with six modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
@@ -514,6 +514,14 @@ Urgent fixes can be developed from `main` and merged back into `staging` after r
 
 This branching strategy is intended to be adopted across the maintained GrimWorld repositories.
 
+### Project-first Development
+
+The Development Board Status is updated at task start and development-stage transitions (Investigation, Implementation, Validation, Integration, Blocked or completion), including returns to an earlier stage. The Current Step field is updated at development-stage transitions and when stopping development for the day with an unfinished task, to record the exact resume checkpoint. Individual executable steps are tracked locally in execution evidence and handovers; they do not trigger routine Project updates. Acceptance and release readiness remain independent. Repository commits and publication are scoped to validated changes, not individual numbered steps.
+
+Independent documentation work uses `docs/*` branches and isolated Git worktrees where needed to preserve the primary staging checkout. Public main documentation may be updated without promoting runtime changes. Preview integration of main documentation ancestry into staging and preserve both histories; never merge staging runtime into main merely to synchronize documentation. Establish repository-scoped UTF-8/LF rules before maintained edits, preserve historical bytes and binaries, and normalize only explicitly affected paths. After integration, the primary local checkout uses staging where it exists, otherwise main, to expose the most up-to-date development code. Do not start runtime testing from an incomplete documentation checkout.
+
+Before editing maintained text, inspect repository-scoped Git configuration, committed blobs and effective attributes. Maintain UTF-8/LF for C#, project files, XML, JSON, Markdown, licenses, scripts and Git configuration as appropriate; explicitly use CRLF only for Windows scripts that require it. Scope new rules to maintained paths, accept legitimate CRLF checkout equivalents, preserve existing historical and binary bytes and do not renormalize unrelated runtime or generated content. Verify affected paths with `git check-attr` and `git ls-files --eol`. Establish or extend rules for existing runtime files only within the relevant maintenance scope and targeted integrity validation; never use blanket renormalization.
+
 ### Task Organization
 
 Each distinct development task resets its step numbering and uses the following convention:
@@ -680,27 +688,11 @@ Major content expansions will not be rushed solely to meet an artificial release
 
 ## AI-Assisted Development
 
-For transparency, AI tools, including ChatGPT, are used throughout development.
+AI-assisted tools are used during development, including code analysis, troubleshooting, implementation assistance, documentation and testing.
 
-Their use includes:
+All changes remain subject to maintainer review and appropriate validation. The maintainer remains responsible for development decisions and published releases.
 
-- Debugging and troubleshooting.
-- Game log and error analysis.
-- API and compatibility investigation.
-- Code analysis and implementation assistance.
-- Refactoring assistance.
-- XML documentation and source code comments.
-- Technical documentation.
-- Development planning and testing procedures.
-- Assistance with project preview artwork.
-
-AI assistance is not a substitute for developer review.
-
-Changes are compiled, inspected and tested as applicable, and the maintainer remains responsible for development decisions and published releases.
-
-Source availability allows users and other developers to independently review changes.
-
-AI assistance does not alter attribution or ownership of original contributions.
+AI assistance does not alter the ownership or attribution of original contributions.
 
 ## Credits and Source Links
 

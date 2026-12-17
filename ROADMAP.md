@@ -1,5 +1,7 @@
 # GrimWorld 40,000 - Unofficial Continuation Roadmap
 
+For the most up-to-date information regarding migration progress, planned features, compatibility fixes, known issues and upcoming development, please consult the [GrimWorld Development Board](https://github.com/users/HarrowKrodarius/projects/2). The development board is the primary source for current development status across the GrimWorld collection.
+
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
@@ -399,7 +401,7 @@ The advanced Astartes genetics overhaul and Deathwatch deployment quest restorat
 
 ### Aspectus Imperialis
 
-**Status: Phase 01 technically accepted; remote staging integrated (GW-004); project administration pending.**
+**Status: Phase 01 technically accepted; remote staging integrated; GW-004 completed with documented limitations.**
 
 - [x] Audit original source, assemblies, content, dependencies and shared ownership.
 - [x] Retire obsolete active fireplace code and assemblies in favor of existing native hearth functionality; preserve historical versions and original history.
@@ -1157,6 +1159,12 @@ Use the task naming convention:
 Reset the step counter for each distinct task. Historical
 migration checkpoint numbering remains preserved.
 
+The Development Board Status is updated at task start and development-stage transitions (Investigation, Implementation, Validation, Integration, Blocked or completion), including returns to an earlier stage. The Current Step field is updated at development-stage transitions and when stopping development for the day with an unfinished task, to record the exact resume checkpoint. Individual executable steps are tracked locally in execution evidence and handovers; they do not trigger routine Project updates. Acceptance and release readiness remain independent. Repository commits and publication are scoped to validated changes, not individual numbered steps.
+
+Independent documentation work uses `docs/*` branches and isolated Git worktrees where needed to preserve the primary staging checkout. Public main documentation may be updated without promoting runtime changes. Preview integration of main documentation ancestry into staging and preserve both histories; never merge staging runtime into main merely to synchronize documentation. Establish repository-scoped UTF-8/LF rules before maintained edits, preserve historical bytes and binaries, and normalize only explicitly affected paths. After integration, the primary local checkout uses staging where it exists, otherwise main, to expose the most up-to-date development code. Do not start runtime testing from an incomplete documentation checkout.
+
+Before editing maintained text, inspect repository-scoped Git configuration, committed blobs and effective attributes. Maintain UTF-8/LF for C#, project files, XML, JSON, Markdown, licenses, scripts and Git configuration as appropriate; explicitly use CRLF only for Windows scripts that require it. Scope new rules to maintained paths, accept legitimate CRLF checkout equivalents, preserve existing historical and binary bytes and do not renormalize unrelated runtime or generated content. Verify affected paths with `git check-attr` and `git ls-files --eol`. Establish or extend rules for existing runtime files only within the relevant maintenance scope and targeted integrity validation; never use blanket renormalization.
+
 Review and synchronize Framework central documentation after
 every completed module update. Record accepted baselines,
 shared ownership, validation scope and deferred limitations.
@@ -1197,7 +1205,7 @@ Targeted validation does not waive applicable safety requirements, recovery guar
 
 ### Development Tooling Backlog
 
-Complete GW-004 project administration, then perform documentation and Git branch reconciliation before GW-005. Six Phase 01 modules remain awaiting technical migration.
+GW-004 is complete. GW-051 reconciles documentation and branch history before GW-005. Six Phase 01 modules remain awaiting technical migration; consult the Development Board for current task status.
 
 - [x] RuntimeTestRunner - Feature: Incremental Recovery Backups (GW-047).
 - [x] RuntimeTestRunner - Maintenance: Historical Backup Storage Reclamation.
@@ -1292,15 +1300,11 @@ The project welcomes constructive feedback and collaboration.
 
 ## AI-Assisted Development
 
-For transparency, AI-assisted tools, including ChatGPT, are used throughout development.
+AI-assisted tools are used during development, including code analysis, troubleshooting, implementation assistance, documentation and testing.
 
-Their use includes debugging, code analysis, API investigation, implementation assistance, documentation, testing procedures, development planning and assistance with preview artwork.
+All changes remain subject to maintainer review and appropriate validation. The maintainer remains responsible for development decisions and published releases.
 
-AI-assisted changes remain subject to developer review, compilation and testing where applicable.
-
-The maintainer remains responsible for development decisions and published releases.
-
-AI assistance does not alter the ownership or attribution of original GrimWorld contributions.
+AI assistance does not alter the ownership or attribution of original contributions.
 
 ## Development Capacity and Artwork
 
