@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death and Aspectus Imperialis have completed technical acceptance within their documented Phase 01 scopes. Four of ten primary modules are technically accepted and remotely staged, with six modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis and Hammer of the Imperium have completed technical acceptance within their documented Phase 01 scopes. Five of ten primary modules are technically accepted and remotely staged, with five modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -340,6 +340,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Core Imperialis | `ecf6ac7` | Migration and standardization accepted |
 | Angels of Death | `a56ff4f` | Technical acceptance and remote staging integration complete |
 | Aspectus Imperialis | `1a3ea29` | Phase 01 technically accepted; remote staging integration complete |
+| Hammer of the Imperium | `a96bf83` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -367,6 +368,18 @@ Aspectus Imperialis is a content-only RimWorld 1.7 module requiring Framework an
 - Representative native furniture gameplay: 22/22 tester-reported checks; final retired-fireplace save reload: 8/8; post-organization existing save load/resave/reload: 5/5.
 
 Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Broader compatibility and licensing remain separate release requirements. Aspectus staging was published at `8d70b1f8a6952368b9a2418f58674aabdbc5e0dd` before this documentation follow-up; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Hammer of the Imperium acceptance (GW-005)
+
+Hammer of the Imperium is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework and Core Imperialis, with optional Vehicle Framework and Vanilla Expanded Security integration. The obsolete Security trench component was replaced with Security's current building extension, and the native trench slow aura ticks again. Unsupported Abhumans integration and the historical eridanus_trenches map generator are retained unchanged in 1.7/Dormant. Active content uses typed definition folders, Common textures and a shared conditional Common/Mods/Vehicles folder; 37 definition files, 384 textures and 188 vehicle assets were relocated byte-identically. Tracked IDE and build output was removed from Source.
+
+- Technical migration: `a96bf8349ce93600fe5cc2cca1232c832ee57086`.
+- Accepted technical tree: `74c9b1f54c5c97f4e44650df3a36c575aa4ceef0`.
+- Original baseline: run `401c642fc6fa48efa3926c09f5ef3518`, 25 passed and 1 failed (obsolete Security trench component); failed acceptance retained.
+- Migrated startup: run `f7986def9f364bfa82324c376438cc18`, 30/30 automated checks, zero error markers.
+- Gameplay and save/reload: 24-item tester-reported checklist in a 365-mod list with Combat Extended, Vehicle Framework and Vanilla Expanded Security; 23 passed and one not applicable under Combat Extended. Two Hammer defects found during the test were corrected and retested.
+
+Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Hammer staging was published at `1b84f2a1219538725018965b3e102499d88e4774`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -755,7 +768,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium requires further confirmation of individual module license coverage. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium follows the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; its repository now includes NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 

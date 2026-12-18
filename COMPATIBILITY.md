@@ -207,3 +207,21 @@ Aspectus now uses existing native hearth functionality. It owns its module-speci
 Deferred coverage includes dedicated no-Royalty gameplay, throne and inherited meditation/Ideology ritual behavior, broad Base Game/DLC/third-party compatibility (including Combat Extended), Odyssey gravship and vacuum behavior, historical saves outside the tested colony, and improved manual log collection. Door XML inspection is not gameplay acceptance: the seven inspected Core/Aspectus doors inherit native vacuum exchange capability; airtight declarations were inspected, but actual vacuum behavior remains unverified. No dedicated buildable airlock was identified in the inspected definitions.
 
 This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Hammer of the Imperium - Accepted Consumer Compatibility
+
+GW-005 acceptance recorded on December 18, 2026 for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 25 passed, 1 failed (obsolete Security trench component); failed baseline retained |
+| Migrated startup with Vehicle Framework and Vanilla Expanded Security | 30/30 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended | 23/24 tester-reported checks passed; one not applicable under Combat Extended |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Hammer loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; the live list's pre-existing saves remained unchanged.
+
+Combat Extended's own GrimWorld vehicle patches target turret names renamed upstream in August 2025, which produces non-CE ammunition reference errors for GrimWorld vehicles when Combat Extended and Vehicle Framework are both active (Hammer Chimera, Talons and Angels vehicles; tracked as GW-053). Under Combat Extended, the lascannon turret uses Combat Extended ammunition and the chainsword's Combat Extended melee tools omit its hit sound. Hammer and Core Imperialis both define `GW_LascanonShot` and the `Backpack` apparel layer; Hammer's definitions win by load order.
+
+Deferred coverage includes gameplay without Combat Extended and without Vanilla Expanded Security, the dormant Abhumans integration and trench map generator, the Even More Linkables patch, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.

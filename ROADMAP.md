@@ -287,7 +287,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death and Aspectus Imperialis technically accepted within Phase 01 scope (4/10); four remotely staged and six modules awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis and Hammer of the Imperium technically accepted within Phase 01 scope (5/10); five remotely staged and five modules awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -300,7 +300,7 @@ The exact migration order will be determined by the original dependencies and te
 | Module | Development Status |
 | --- | --- |
 | Core Imperialis | Phase 01 accepted; deferred lifecycle tests documented |
-| Hammer of the Imperium | Pending migration |
+| Hammer of the Imperium | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Regiments of Renown | Pending migration |
 | Angels of Death | Phase 01 accepted; staging integrated and published |
 | Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
@@ -340,12 +340,20 @@ unchanged unless a blocking defect is demonstrated.
 
 ### Hammer of the Imperium
 
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing weapons, equipment and gameplay systems.
-- [ ] Verify textures and rendering.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original source code, assemblies, content and dependencies.
+- [x] Restore active trench behavior with optional Vanilla Expanded Security integration.
+- [x] Retain unsupported Abhumans integration and the historical trench map generator as dormant content; defer the generator port until after release.
+- [x] Standardize metadata, dependencies, native module version, folder organization and shared conditional vehicle assets.
+- [x] Remove tracked IDE and build output from Source; establish text and ignore rules.
+- [x] Pass migrated startup (30/30 checks, zero error markers) and a 24-item gameplay and save/reload checklist in a full mod list with Combat Extended and Vehicle Framework.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
+- [ ] Update Combat Extended's GrimWorld vehicle patches for renamed turrets (GW-053).
+- [ ] Resolve duplicate lascannon shot and backpack layer definitions shared with Core Imperialis.
+- [ ] Validate gameplay without Combat Extended and without Vanilla Expanded Security.
+
+Accepted technical migration: `a96bf83`; accepted technical tree: `74c9b1f`; published staging: `1b84f2a`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Regiments of Renown
 
@@ -499,7 +507,7 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Resolve critical compatibility issues.
 - [ ] Verify applicable redistribution permissions.
 - [ ] Confirm individual module license coverage using original published licensing evidence.
-- [ ] Investigate outstanding Hammer of the Imperium module-specific license coverage.
+- [x] Investigate outstanding Hammer of the Imperium module-specific license coverage (CC BY-NC-SA 4.0 confirmed by the maintainer; NOTICE and LICENSE added).
 - [ ] Add appropriate repository-level license documentation where coverage is established.
 - [ ] Complete individual contributor attribution.
 - [ ] Review third-party components, retained assemblies, assets and intellectual property requirements.
