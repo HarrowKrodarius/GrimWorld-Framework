@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium and Regiments of Renown have completed technical acceptance within their documented Phase 01 scopes. Six of ten primary modules are technically accepted and remotely staged, with four modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown and Dead Men have completed technical acceptance within their documented Phase 01 scopes. Seven of ten primary modules are technically accepted and remotely staged, with three modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -342,6 +342,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Aspectus Imperialis | `1a3ea29` | Phase 01 technically accepted; remote staging integration complete |
 | Hammer of the Imperium | `a96bf83` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Regiments of Renown | `81c9df7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
+| Dead Men | `b38017c` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -393,6 +394,18 @@ Regiments of Renown is a content-only RimWorld 1.7 module requiring Vanilla Expa
 - Gameplay and save/reload: 10-item tester-reported checklist in a 365-mod list with Combat Extended; 10 passed. The session's native Player.log contained no errors naming Regiments definitions.
 
 Framework, Core and Hammer accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Regiments staging was published at `48f3dac9b0244c4f7b1987ed53e9e8ce37603090`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Dead Men acceptance (GW-007)
+
+Dead Men is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework, Core Imperialis and Hammer of the Imperium. Its metadata now declares the Framework and Vanilla Expanded Framework dependencies it already relied on and drops the stale CVN framework load-after entry; the package ID `Grimworld.DeadMen` is unchanged. Eleven references to the discontinued Abhumans mod (Ratling and Ogryn xenotype weights and pawn options) were removed from the 1.7 Death Korps faction; the 1.6 files keep them. 207 textures were relocated byte-identically to Common/Textures, loaded through a new loadFolders.xml.
+
+- Technical migration: `b38017c40332bdda6bcb911b4afa48631face652`.
+- Accepted technical tree: `db9a20a021e35279967e414f018672bbcd053526`.
+- Original baseline: run `180aa76d14b4464c8b89adfbee5c04f8`, 33 passed and 0 failed, zero error markers.
+- Migrated startup: run `f4785719bc36429ba8dffdbaa6f0a42f`, 37/37 automated checks, zero error markers.
+- Gameplay and save/reload: 11-item tester-reported checklist in a 365-mod list with Combat Extended; 10 passed and 1 failed as expected (missing Combat Extended starting ammunition in The Last Line, a pre-existing Combat Extended patch defect). The session's native Player.log contained no errors naming Dead Men definitions.
+
+Framework, Core and Hammer accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Dead Men staging was published at `d55ad1826c27cf172c1116f5f93cb6e81e683b1a`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -781,7 +794,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium and Regiments of Renown follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium, Regiments of Renown and Dead Men follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 

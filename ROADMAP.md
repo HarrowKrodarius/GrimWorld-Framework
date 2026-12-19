@@ -287,7 +287,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium and Regiments of Renown technically accepted within Phase 01 scope (6/10); six remotely staged and four modules awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown and Dead Men technically accepted within Phase 01 scope (7/10); seven remotely staged and three modules awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -307,7 +307,7 @@ The exact migration order will be determined by the original dependencies and te
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Pending migration |
 | Talons of the Emperor | Pending migration; Shield Host mask fix completed |
-| Dead Men | Pending migration |
+| Dead Men | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Undying Legions | Separate post-release restoration project |
 
 ### Core Imperialis
@@ -470,13 +470,21 @@ Advanced Custodes biological mechanics will be considered as part of the future 
 
 ### Dead Men
 
-- [ ] Audit original source code and dependencies.
-- [ ] Restore existing Death Korps of Krieg content.
-- [ ] Verify armor, weapons and faction functionality.
-- [ ] Preserve the module's original package ID.
-- [ ] Preserve existing definition names where practical.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original content and dependencies.
+- [x] Restore existing Death Korps of Krieg content for RimWorld 1.7.
+- [x] Verify armor, weapons and faction functionality (research, crafting, faction, raids, kits, The Last Line scenario).
+- [x] Preserve the module's original package ID and definition names.
+- [x] Remove the discontinued Abhumans references from the 1.7 faction.
+- [x] Standardize metadata (including the Framework and Vanilla Expanded Framework dependencies), native module version, Common textures and text and ignore rules.
+- [x] Pass migrated startup (37/37 checks, zero error markers) and an 11-item gameplay and save/reload checklist in a full mod list with Combat Extended.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
+- [ ] Fix Combat Extended starting ammunition for The Last Line (later compatibility task after GW-053).
+- [ ] Add Combat Extended spare-ammunition loadouts for Dead Men pawn kinds other than the engineer (same task).
+- [ ] Validate gameplay without Combat Extended.
+
+Accepted technical migration: `b38017c`; accepted technical tree: `db9a20a`; published staging: `d55ad18`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 Dead Men will remain an independent module rather than being merged into Regiments of Renown.
 

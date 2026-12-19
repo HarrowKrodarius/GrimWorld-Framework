@@ -243,3 +243,21 @@ Combat Extended replaces the ammunition of the Zarona MKII and the Regiments hea
 Deferred coverage includes gameplay without Combat Extended, inspection of every regiment kit, apparel painting and palette compatibility, historical saves outside the tested colony and broader third-party compatibility.
 
 This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Dead Men - Accepted Consumer Compatibility
+
+GW-007 acceptance recorded on December 19, 2026 for RimWorld 1.7, with the accepted Framework, Core and Hammer baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 33 passed, 0 failed; zero error markers |
+| Migrated startup with Vehicle Framework and Vanilla Expanded Security | 37/37 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended | 10 of 11 tester-reported checks passed; 1 expected failure (below) |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Dead Men loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; it contained no errors naming Dead Men definitions.
+
+Combat Extended's Dead Men scenario patch adds starting ammunition to Hammer of the Imperium's `HOI_FaultyRecon` and `HOI_AloneInTheWild` scenarios instead of Dead Men's `HOI_DM_TheLastLine`, so under Combat Extended The Last Line starts with its lasgun but no ammunition. Only the Dead Men engineer has its own spare-ammunition loadout; other Dead Men pawn kinds share the Regiments and Hammer limitation. Both predate the migration and are deferred to a compatibility task after GW-053. The discontinued Abhumans integration was removed from the 1.7 faction, so Death Korps groups no longer include Ratlings or Ogryns. Thirteen unused original textures (older Krieg helmet and gas mask sets) are preserved but not loaded.
+
+Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
