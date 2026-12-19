@@ -287,7 +287,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown and Dead Men technically accepted within Phase 01 scope (7/10); seven remotely staged and three modules awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons technically accepted within Phase 01 scope (8/10); eight remotely staged and two modules awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -305,7 +305,7 @@ The exact migration order will be determined by the original dependencies and te
 | Angels of Death | Phase 01 accepted; staging integrated and published |
 | Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
 | Masters of Mankind | Pending migration |
-| Scattered Sons | Pending migration |
+| Scattered Sons | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Talons of the Emperor | Pending migration; Shield Host mask fix completed |
 | Dead Men | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Undying Legions | Separate post-release restoration project |
@@ -443,11 +443,23 @@ Final startup: 91/91 automated checks and 66/66 in-game assertions in each Royal
 
 ### Scattered Sons
 
-- [ ] Audit original source code and dependencies.
-- [ ] Restore existing content and gameplay systems.
-- [ ] Verify rendering and equipment functionality.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original source code and dependencies.
+- [x] Restore existing Primarch armour, shields, swords, workbenches and research for RimWorld 1.7.
+- [x] Verify rendering and equipment functionality (research, crafting, four armour sets on several body types, recolouring, set bonuses).
+- [x] Verify existing Combat Extended compatibility (armour and shield values).
+- [x] Preserve the module's package ID and definition names.
+- [x] Move C# source out of the version folder, remove IDE and build output and sort the 1.7 definitions by type.
+- [x] Preserve Primarch Assault as dormant content, including the unmerged `testing_bosses` rework, with its project prepared for the 1.7 build layout.
+- [x] Standardize metadata (including the Framework and Vanilla Expanded Framework dependencies), native module version, Common textures and text and ignore rules.
+- [x] Pass migrated startup (39/39 checks, zero error markers) and a 13-item gameplay and save/reload checklist in a full mod list with Combat Extended.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
+- [ ] Verify the shield parry and sword combat in play.
+- [ ] Validate gameplay without Combat Extended.
+- [ ] Port and reactivate Primarch Assault for RimWorld 1.7 (after the initial release).
+
+Accepted technical migration: `63be8f7`; accepted technical tree: `2c1d1a1`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Talons of the Emperor
 

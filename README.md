@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown and Dead Men have completed technical acceptance within their documented Phase 01 scopes. Seven of ten primary modules are technically accepted and remotely staged, with three modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons have completed technical acceptance within their documented Phase 01 scopes. Eight of ten primary modules are technically accepted and remotely staged, with two modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -343,6 +343,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Hammer of the Imperium | `a96bf83` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Regiments of Renown | `81c9df7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Dead Men | `b38017c` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
+| Scattered Sons | `63be8f7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -406,6 +407,18 @@ Dead Men is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framew
 - Gameplay and save/reload: 11-item tester-reported checklist in a 365-mod list with Combat Extended; 10 passed and 1 failed as expected (missing Combat Extended starting ammunition in The Last Line, a pre-existing Combat Extended patch defect). The session's native Player.log contained no errors naming Dead Men definitions.
 
 Framework, Core and Hammer accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Dead Men staging was published at `d55ad1826c27cf172c1116f5f93cb6e81e683b1a`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Scattered Sons acceptance (GW-008)
+
+Scattered Sons is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework and Core Imperialis, with optional research links to Angels of Death and Talons of the Emperor. Its metadata now declares the Framework and Vanilla Expanded Framework dependencies it already relied on; the package ID `grimworld.scatteredsons`, which Combat Extended uses to load its Scattered Sons patches, is unchanged. The C# source left the 1.7 version folder for `Source/PrimarchAssault`, tracked IDE and build output was removed, the 1.7 definitions were sorted by definition type and 414 textures were relocated byte-identically to Common/Textures, loaded through a new loadFolders.xml. The Primarch Assault boss feature stays dormant in `1.7/Dormant/PrimarchAssault`, now holding the Original GrimWorld Team's unmerged `testing_bosses` rework with its project prepared for the RimWorld 1.7 build layout; its port follows the initial release.
+
+- Technical migration: `63be8f77b5965afa862756e0c0dd68902e77923f`.
+- Accepted technical tree: `2c1d1a1ad847ada0b93c06c6f4a25b9642a4eb39`.
+- Original baseline: run `0026a471dc1641a888ce176aa57c23cd`, 35 passed and 0 failed, zero error markers.
+- Migrated startup: run `526253ef0d4841fa9484b2bc56c2dab6`, 39/39 automated checks, zero error markers.
+- Gameplay and save/reload: 13-item tester-reported checklist in a 365-mod list with Combat Extended, Save Our Ship 2, Angels of Death and Talons of the Emperor; 11 passed and 2 not exercised (shield parry and sword combat). The session's native Player.log contained no errors from Scattered Sons definitions.
+
+Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Scattered Sons staging was published from `b751bcbaaec7f4bf9403f8eb970be44608b664e5`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -794,7 +807,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium, Regiments of Renown and Dead Men follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 

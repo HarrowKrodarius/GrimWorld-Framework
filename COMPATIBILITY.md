@@ -261,3 +261,21 @@ Combat Extended's Dead Men scenario patch adds starting ammunition to Hammer of 
 Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
 
 This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Scattered Sons - Accepted Consumer Compatibility
+
+GW-008 acceptance recorded on December 19, 2026 for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 35 passed, 0 failed; zero error markers |
+| Migrated startup with Vehicle Framework and Vanilla Expanded Security, without the optional modules | 39/39 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended, Save Our Ship 2, Angels of Death and Talons of the Emperor | 11 of 13 tester-reported checks passed; 2 not exercised (below) |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Scattered Sons loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; it contained no errors from Scattered Sons definitions.
+
+Angels of Death and Talons of the Emperor are optional: with them, Primarch fabrication follows the Codex Astartes and Custodes fabrication; without them these research links are skipped. Combat Extended loads its Scattered Sons patches by the unchanged package ID. The shield parry and sword combat were not exercised in play. The live log showed a Framework `ExplosiveJump.PawnFlyer_ExplosiveLanding` NullReferenceException (landing destination lookup) on a flyer generated at runtime for the Imperial Warden backpack; Scattered Sons defines no jump content, and the Framework fix is tracked separately. A few identical copies of Core Imperialis definitions (volkite sounds, shoulder and backpack layers, shoulder pad category) remain for a later cleanup. Primarch Assault is dormant and does not load.
+
+Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
