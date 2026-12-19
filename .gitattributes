@@ -30,6 +30,7 @@ Source/**/*.sh      text eol=lf
 /.gitignore text eol=lf
 /BUILDING.md text eol=lf
 /ASSEMBLIES.md text eol=lf
+/NECRONS.md text eol=lf
 
 # Before editing maintained text outside the explicit rules above, inspect
 # committed blobs and effective attributes; establish narrowly scoped UTF-8/LF

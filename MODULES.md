@@ -18,9 +18,9 @@ through the appropriate GrimWorld frameworks.
 
 ## Dependency and Release Model
 
-Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other Imperial GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; non-Imperial races get their own faction core instead (Core-Necrodermis for the Necrons); additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
 
-Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes Genetics, Phase 05 restores Undying Legions, Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
+Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes the Genetics and Constructs Framework, Phase 05 restores Undying Legions with its Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)), Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
 
 ## Main Framework
 
@@ -49,7 +49,7 @@ Steam Workshop release plan.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| Undying Legions | Necron faction content, equipment, physiology and unique gameplay systems. Restoration requires the foundational Genetics Framework and a redistribution permissions review. | 🔵 Planned | [Continuation](https://github.com/HarrowKrodarius/Undying-Legions) · [Original](https://github.com/GrimWorld-40-000/Undying-Legions) |
+| Undying Legions | Necron faction content, equipment, physiology and unique gameplay systems. RimWorld 1.7 only. Requires Framework, the Genetics and Constructs Framework and Core-Necrodermis; restoration also requires a redistribution permissions review. See [NECRONS.md](NECRONS.md). | 🔵 Planned; plan accepted 2026-12-19 | [Continuation](https://github.com/HarrowKrodarius/Undying-Legions) · [Original](https://github.com/GrimWorld-40-000/Undying-Legions) |
 
 ## Planned Additional Frameworks
 
@@ -58,14 +58,31 @@ installable mods.
 
 | Module | Description | Status | Repository |
 | --- | --- | --- | --- |
-| GrimWorld Genetics Framework | Shared genetic, racial, anatomical and biological gameplay systems. | 🔵 Planned | Not yet established |
+| GrimWorld Genetics and Constructs Framework | Shared genetic, racial, anatomical and biological gameplay systems, plus shared construct control (Biotech-based). First version built during the Undying Legions restoration. | 🔵 Planned | Not yet established |
 | GrimWorld Psychic Framework | Shared psychic abilities, Warp mechanics, psychic suppression and null fields. | 🔵 Planned | Not yet established |
 
 Neither framework will be a mandatory dependency of the main
 GrimWorld Framework.
 
 Individual content modules may require or optionally integrate with
-these frameworks depending on their functionality.
+these frameworks depending on their functionality. The collection keeps at most three frameworks: the main Framework, Genetics and Constructs, and Psychic.
+
+## Planned Faction Cores
+
+| Module | Description | Status | Repository |
+| --- | --- | --- | --- |
+| Core-Necrodermis | Necron faction core: Necron-wide code, base definitions, shared textures and Necron vehicle infrastructure. Requires Framework and Genetics and Constructs; never Core Imperialis. | 🔵 Planned (Phase 05) | Not yet established |
+
+## Planned Necron Modules
+
+Optional modules after the Undying Legions release, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md).
+
+| Module | Description | Status | Repository |
+| --- | --- | --- | --- |
+| Destroyer Cult | Destroyer units and the Destroyer madness mechanic. Requires Core-Necrodermis; Undying Legions optional. | 🔵 Planned | Not yet established |
+| Canoptek Court | New Canoptek constructs under Cryptek command. Requires Core-Necrodermis; Undying Legions optional. | 🔵 Planned | Not yet established |
+| Tomb questline (name open) | Optional endgame: an awakened tomb spawns a new dynasty to survive or, under a Necron noble, take over. Requires Undying Legions. | 🔵 Planned | Not yet established |
+| Aspectus Necrontyr | Necron construction and decor set. Requires Framework only; necrodermis variants with Core-Necrodermis. | 🔵 Planned | Not yet established |
 
 ## Conditional Future Content Modules
 
@@ -84,14 +101,17 @@ Adeptus Mechanicus is a conditional future faction module, to be considered afte
 | Post-release restoration modules | 1 |
 | Current collection repositories | 11 |
 | Planned additional frameworks | 2 |
-| **Planned total (excluding conditional modules)** | **13** |
+| Planned faction cores | 1 |
+| Planned Necron modules | 4 |
+| **Planned total (excluding conditional modules)** | **18** |
 | Conditional future content modules | 1 |
-| Potential total if Adeptus Mechanicus proceeds | 14 |
+| Potential total if Adeptus Mechanicus proceeds | 19 |
 
 ## Project Documentation
 
 - [Framework README](README.md)
 - [Development Roadmap](ROADMAP.md)
+- [Necron Roadmap](NECRONS.md)
 - [Assembly Inventory](ASSEMBLIES.md)
 - [Build Instructions](BUILDING.md)
 - [Mod Compatibility List](COMPATIBILITY.md)

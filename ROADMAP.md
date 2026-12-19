@@ -25,8 +25,8 @@ The initial development priority is restoring the existing released collection b
 | 01 | Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions | In progress |
 | 02 | Initial Steam Workshop release of the restored collection | Planned |
 | 03 | Remaining legacy code modernization and technical debt | Post-release |
-| 04 | Optional Genetics Framework and foundational racial systems | Planned |
-| 05 | Undying Legions restoration | Planned after Genetics Framework |
+| 04 | Genetics and Constructs Framework: foundational racial, biological and construct-control systems | Planned; first version built with Phase 05 |
+| 05 | Undying Legions restoration, Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)) | Planned after Phase 02 |
 | 06 | Advanced genetic and biological updates for existing modules | Planned |
 | 07 | Optional Psychic Framework | Planned after genetic updates |
 | 08 | Legacy quest system restoration | Future |
@@ -186,6 +186,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Establish a collection-wide development roadmap.
 - [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
 - [x] Establish a centralized [module list](MODULES.md).
+- [x] Establish the [Necron roadmap](NECRONS.md) for Undying Legions, Core-Necrodermis and the Necron expansions.
 - [x] Publish and verify updated previews for nine existing content modules and the Framework on their development or current branches.
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
@@ -478,7 +479,7 @@ The Shield Host painting issue has been resolved and verified in-game.
 - [ ] Verify existing Combat Extended compatibility.
 - [ ] Complete regression testing.
 
-Advanced Custodes biological mechanics will be considered as part of the future Genetics Framework.
+Advanced Custodes biological mechanics will be considered as part of the future Genetics and Constructs Framework.
 
 ### Dead Men
 
@@ -586,24 +587,27 @@ Public distribution remains subject to applicable licensing and redistribution p
 
 After the restored collection has been released, review remaining binary-only components, their actual consumers and overlapping maintained functionality. Reconstruct or consolidate where justified and permitted, preserve original identities and gameplay, and validate migration and save compatibility. The nine current Framework legacy assemblies (including GW_ApparelRestriction) are not automatic release blockers. Prioritize actual defects during Phase 01; defer nonessential refactoring, technical debt and broad modernization until this phase.
 
-## Phase 04 - Optional Genetics Framework
+## Phase 04 - Genetics and Constructs Framework
 
 **Status: Post-release development**
 
-Develop a separate GrimWorld Genetics Framework providing reusable racial, biological and genetic functionality.
+Develop a separate GrimWorld Genetics and Constructs Framework providing reusable racial, biological, genetic and construct-control functionality. Genetics and construct control are one framework because both build on Biotech mechanics (decided 2026-12-19).
 
-The framework will make use of established technologies such as Humanoid Alien Races and Biotech wherever appropriate.
+The first version is built during the Undying Legions restoration (Phase 05, shared extraction), from the generic parts of the original Necron code. See [NECRONS.md](NECRONS.md#shared-extraction-and-genetics-and-constructs).
+
+The framework will make use of established technologies such as Biotech and, where appropriate, Humanoid Alien Races.
 
 The objective is to avoid unnecessarily reinventing existing modding frameworks while providing the functionality required by GrimWorld-specific races and gameplay systems.
 
 ### Architectural Principles
 
-- The Genetics Framework will be a separate mod.
-- The main GrimWorld Framework will not require the Genetics Framework.
+- The Genetics and Constructs Framework will be a separate mod that requires only the main Framework and Biotech.
+- The collection keeps at most three frameworks: the main Framework, Genetics and Constructs, and the Psychic Framework (decided 2026-12-19).
+- The main GrimWorld Framework will not require the Genetics and Constructs Framework.
 - Existing Imperial content modules should remain usable without the advanced genetics overhaul.
 - Individual modules will contain their own genetic definitions and faction-specific mechanics.
-- Optional genetic content will automatically load when the Genetics Framework is active.
-- Certain future modules may require the Genetics Framework when their fundamental gameplay depends on custom racial functionality.
+- Optional genetic content will automatically load when the Genetics and Constructs Framework is active.
+- Certain future modules may require the Genetics and Constructs Framework when their fundamental gameplay depends on custom racial functionality.
 - External dependencies will be evaluated before implementation.
 - Combat Extended compatibility will remain optional.
 
@@ -612,7 +616,7 @@ The objective is to avoid unnecessarily reinventing existing modding frameworks 
 - [ ] Investigate Humanoid Alien Races integration.
 - [ ] Investigate Biotech integration.
 - [ ] Determine required external dependencies.
-- [ ] Establish the Genetics Framework repository.
+- [ ] Establish the Genetics and Constructs Framework repository.
 - [ ] Establish shared racial utilities.
 - [ ] Support custom anatomy and body definitions.
 - [ ] Support alternative physiological needs.
@@ -623,9 +627,22 @@ The objective is to avoid unnecessarily reinventing existing modding frameworks 
 - [ ] Establish reusable genetic and racial APIs.
 - [ ] Establish optional Combat Extended integration.
 - [ ] Implement the minimum functionality required by Undying Legions.
+- [ ] Replace hard-wired immunity patches with 1.7 GeneDef fields where vanilla covers them.
+- [ ] Provide a generic resource need configured in XML (Necron necrodermis becomes one configuration).
+- [ ] Merge the gene-driven apparel allowlist with Framework's `GW_ApparelRestriction`.
 - [ ] Complete initial framework testing.
 
-The initial Genetics Framework will focus on foundational functionality rather than a complete overhaul of every GrimWorld faction.
+The initial Genetics and Constructs Framework will focus on foundational functionality rather than a complete overhaul of every GrimWorld faction.
+
+### Shared Construct Control
+
+The generic part of the original Necron "Nech" system (about 60% of it) becomes shared construct control, renamed from its Necron names. Necron-only parts (Canoptek policies, Scarab and Spyder, gauss recharge, Monolith summoning) stay in Core-Necrodermis.
+
+- [ ] Construct controller and command bandwidth.
+- [ ] Losing control of constructs.
+- [ ] Control groups and work modes.
+- [ ] Construct command panel.
+- [ ] Shared "turn a prisoner into a construct" conversion, for Necron Vekh thralls and future Adeptus Mechanicus servitors.
 
 ### Advanced Biological Systems
 
@@ -646,48 +663,45 @@ Actual faction-specific genes, xenotypes and biological mechanics will remain in
 
 ## Phase 05 - Undying Legions
 
-**Status: Post-release restoration project**
+**Status: Post-release restoration project; plan accepted 2026-12-19**
 
-Investigate and restore the original GrimWorld Necron module.
+Restore the original GrimWorld Necron module, establish its own Necron faction core and extend it through separate optional expansions. The detailed plan, diagrams and decisions are in [NECRONS.md](NECRONS.md).
 
-The original development repository contains source code, assemblies, definitions, textures and evidence of substantial custom gameplay functionality.
+The first objective is to restore what already exists. New Necron content follows only after the restored module is complete.
 
-The first objective is to restore what already exists, rather than immediately introduce new Necron content.
-
-The original module's official release history and applicable redistribution permissions require further investigation.
-
-### Source and Development Audit
-
-- [ ] Inventory original source projects.
-- [ ] Inventory original compiled assemblies.
-- [ ] Inventory existing textures and assets.
-- [ ] Inventory existing XML definitions.
-- [ ] Investigate original development history.
-- [ ] Identify unfinished or disabled functionality.
-- [ ] Verify original contributor attribution.
-- [ ] Verify redistribution permissions.
-- [ ] Identify original module dependencies.
+Necron content follows the faction-core rule: it requires Framework, the Genetics and Constructs Framework and the new **Core-Necrodermis** faction core, and never Core Imperialis. All Necron modules support RimWorld 1.7 only; Undying Legions was never released and gets no 1.6 version.
 
 Original repository:
 
 https://github.com/GrimWorld-40-000/Undying-Legions
 
-### RimWorld 1.7 Restoration
+### Source and Development Audit
 
-- [ ] Migrate available original source projects to .NET 10.
-- [ ] Update RimWorld and Harmony references.
-- [ ] Review original Harmony patches.
-- [ ] Restore existing rendering functionality.
-- [ ] Integrate required base Genetics Framework functionality.
-- [ ] Preserve existing Necron-specific mechanics where practical.
-- [ ] Restore existing faction and pawn definitions.
-- [ ] Restore existing weapons, apparel and structures.
-- [ ] Restore existing Canoptek units.
-- [ ] Complete unfinished functionality where required for existing content to operate.
+- [x] Inventory original source projects.
+- [x] Inventory original compiled assemblies.
+- [x] Inventory existing textures and assets.
+- [x] Inventory existing XML definitions.
+- [x] Investigate original development history.
+- [x] Identify unfinished or disabled functionality.
+- [x] Identify original module dependencies.
+- [x] Trial-compile the original source for .NET 10 against RimWorld 1.7 (0 errors; all 128 Harmony targets exist).
+- [ ] Verify original contributor attribution.
+- [ ] Verify redistribution permissions.
 
-### Existing Gameplay Systems to Investigate
+The audit was a read-only source inspection and trial build; nothing has been run in RimWorld 1.7 yet.
 
-Development-build evidence indicates that the original module contains functionality related to:
+### Restoration Phases
+
+- [ ] A: Port Undying Legions to RimWorld 1.7 and .NET 10 as-is, in the standard 1.7 layout, and record today's behaviour as a gameplay checklist.
+- [ ] B: Rebuild the nine binary-only Framework legacy assemblies on .NET 10 (alongside A).
+- [ ] C: Move generic code into Framework and the Genetics and Constructs Framework.
+- [ ] D: Establish Core-Necrodermis and split Undying Legions into a content module on top of it.
+- [ ] E: Complete content: research tree, Monolith recipes, missing icons, Cryptek Arcana specialisations, kidnap conversion, the mech-to-humanlike end state per unit, and removal of the cut Destroyer and Praetorian leftovers.
+- [ ] F: Freeze class and def names, add Combat Extended patches and prepare the Workshop release.
+
+### Existing Gameplay Systems
+
+The audit confirmed functionality related to:
 
 - Necrodermis.
 - Reanimation and reconstruction.
@@ -699,32 +713,42 @@ Development-build evidence indicates that the original module contains functiona
 - Flayed Ones.
 - Canoptek Scarabs.
 - Canoptek Spyders.
-- Necron command hierarchy.
+- Necron command hierarchy (Nech construct control).
 - Custom faction and raid behavior.
 - Mindshackle artifacts.
 - Transdimensional mechanics.
 
-The implementation and completeness of these systems must be verified through source inspection and runtime testing.
+Their runtime behaviour must still be verified in RimWorld 1.7 during Phase A.
 
 ### Compatibility and Release
 
-- [ ] Verify Genetics Framework integration.
+- [ ] Verify Genetics and Constructs Framework and Core-Necrodermis integration.
 - [ ] Verify save and load functionality.
 - [ ] Verify existing combat and equipment systems.
-- [ ] Investigate Combat Extended compatibility.
+- [ ] Add Combat Extended compatibility inside the module, behind a CE check.
 - [ ] Complete regression testing.
 - [ ] Document known limitations.
 - [ ] Prepare an initial public release where permissions allow.
 
-New Necron units, dynasties, Blackstone structures and other major gameplay expansions are outside the initial restoration scope.
+### Necron Expansions
+
+After the Undying Legions release, Necron content grows through separate optional modules, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md) for units, waves and designs.
+
+- [ ] Necron vehicles inside Undying Legions and Core-Necrodermis (optional Vehicle Framework folders); can start once Core-Necrodermis exists.
+- [ ] Aspectus Necrontyr: Necron construction and decor set on Framework only; can start at any time.
+- [ ] Destroyer Cult: Destroyer units and the Destroyer madness mechanic.
+- [ ] Canoptek Court: new Canoptek constructs under Cryptek command.
+- [ ] Tomb questline: optional endgame where an awakened tomb spawns a new dynasty that the colony must survive or, under a Necron noble, take over (module name open).
+
+Art production is deferred until artists are available. Vanilla placeholders are used only in test builds.
 
 ## Phase 06 - Advanced Genetics and Biological Overhauls
 
 **Status: Concept**
 
-Expand the Genetics Framework beyond its initial racial foundation and introduce deeper faction-specific biological gameplay.
+Expand the Genetics and Constructs Framework beyond its initial racial foundation and introduce deeper faction-specific biological gameplay.
 
-Genetic content will be maintained within the respective content modules and automatically activated when the Genetics Framework is detected.
+Genetic content will be maintained within the respective content modules and automatically activated when the Genetics and Constructs Framework is detected.
 
 ### Angels of Death
 
@@ -800,7 +824,7 @@ Existing frameworks such as Vanilla Psycasts Expanded may be utilized where tech
 - [ ] Establish a separate Psychic Framework repository.
 - [ ] Establish reusable psychic ability systems.
 - [ ] Establish conditional module content loading.
-- [ ] Establish optional Genetics Framework integration.
+- [ ] Establish optional Genetics and Constructs Framework integration.
 
 ### Potential Psychic Mechanics
 
@@ -823,7 +847,7 @@ Existing frameworks such as Vanilla Psycasts Expanded may be utilized where tech
 - [ ] Implement psychic ability restrictions within null fields.
 - [ ] Investigate social and psychological effects of Blanks.
 - [ ] Investigate equipment-based psychic suppression.
-- [ ] Integrate innate Blank traits with the Genetics Framework.
+- [ ] Integrate innate Blank traits with the Genetics and Constructs Framework.
 - [ ] Investigate Sisters of Silence integration.
 - [ ] Investigate Culexus Assassin mechanics.
 - [ ] Investigate future Necron Blackstone null fields.
@@ -923,7 +947,7 @@ Potential restoration objectives:
 
 ### Future Integration
 
-- [ ] Investigate integration with the Genetics Framework.
+- [ ] Investigate integration with the Genetics and Constructs Framework.
 - [ ] Investigate genetic lineage-based quest eligibility.
 - [ ] Investigate chapter-specific deployment opportunities.
 - [ ] Investigate additional faction-specific missions.
@@ -947,7 +971,7 @@ Following restoration of the existing collection and establishment of the additi
 - Expanded Death Korps of Krieg content.
 - Additional Custodes content.
 - Expanded Chaos content.
-- Expanded Necron content.
+- Further Necron content beyond the expansions planned in Phase 05 ([NECRONS.md](NECRONS.md)).
 - New Xenos factions.
 - Additional weapons and equipment.
 - New apparel and armor.
@@ -958,6 +982,8 @@ Following restoration of the existing collection and establishment of the additi
 ### Conditional future module: Adeptus Mechanicus
 
 Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+
+Servitors would use the shared construct control of the Genetics and Constructs Framework, including a research-gated prisoner option to turn a prisoner into a servitor (idea recorded 2026-12-19), the same shared conversion that Undying Legions uses for Vekh thralls.
 
 ### Potential Gameplay Expansions
 
@@ -990,15 +1016,21 @@ The existing GrimWorld Framework provides:
 
 The main Framework will remain the technical foundation for the GrimWorld collection.
 
-Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
+Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other Imperial GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
 
-### Genetics Framework
+### Faction Cores
+
+Core Imperialis is Imperium-only. Each non-Imperial race gets its own faction core instead of a shared xenos core (decided 2026-12-18), and its content modules require Framework and that faction core rather than Core Imperialis. The first is **Core-Necrodermis** for the Necrons (Phase 05), which holds Necron-wide code, base definitions, shared textures and Necron vehicle infrastructure. A future Core-Chaos is planned for Chaos modules; Sabbat's Blight and the future Chaos Space Marines module keep Core Imperialis as an exception because they build on Imperial definitions.
+
+### Genetics and Constructs Framework
 
 A separate framework providing:
 
 - Shared racial utilities.
-- HAR integration.
 - Biotech integration.
+- HAR integration where appropriate.
+- Shared construct control: controller and bandwidth, control groups, work modes and the command panel.
+- Prisoner-to-construct conversion.
 - Custom anatomy and physiology.
 - Genetic progression.
 - Organ implantation and maturation.
@@ -1007,9 +1039,9 @@ A separate framework providing:
 
 Individual content modules will provide their own race-specific and faction-specific definitions.
 
-Genetic content will be conditionally loaded when the Genetics Framework is active.
+Genetic content will be conditionally loaded when the Genetics and Constructs Framework is active.
 
-Certain modules, including the planned Undying Legions continuation, may require foundational Genetics Framework functionality from their initial release.
+Certain modules, including the planned Undying Legions continuation, may require foundational Genetics and Constructs Framework functionality from their initial release.
 
 ### Psychic Framework
 
@@ -1027,7 +1059,7 @@ Individual content modules will provide their own faction-specific psychic conte
 
 ### Planned Dependency Model
 
-| Module | Main Framework | Core Imperialis | Genetics Framework | Psychic Framework |
+| Module | Main Framework | Core Imperialis | Genetics and Constructs Framework | Psychic Framework |
 | --- | --- | --- | --- | --- |
 | Core Imperialis | Required | — | Optional integration | Optional integration |
 | Hammer of the Imperium | Required | Required | As applicable | Optional integration |
@@ -1038,10 +1070,13 @@ Individual content modules will provide their own faction-specific psychic conte
 | Scattered Sons | Required | Required | To be evaluated | To be evaluated |
 | Talons of the Emperor | Required | Required | Optional integration | As applicable |
 | Dead Men | Required | Required | As applicable | As applicable |
-| Undying Legions | Required | Required | Planned requirement | Optional integration |
+| Undying Legions | Required | — (Core-Necrodermis instead) | Required | Optional integration |
+| Core-Necrodermis (planned) | Required | — | Required | To be evaluated |
+| Necron expansions (planned) | Required | — (Core-Necrodermis instead) | Required | To be evaluated |
+| Aspectus Necrontyr (planned) | Required | — | — | — |
 | Adeptus Mechanicus (conditional) | Required | Required | To be evaluated | To be evaluated |
 
-Framework and Core are mandatory for all other content modules; the future Genetics and Psychic columns describe intended integration, not current implemented dependencies.
+Framework and Core Imperialis are mandatory for all other Imperial content modules; Necron modules use Core-Necrodermis instead (see [NECRONS.md](NECRONS.md#module-architecture)). The future Genetics and Psychic columns describe intended integration, not current implemented dependencies.
 
 Combat Extended will remain optional throughout the collection.
 

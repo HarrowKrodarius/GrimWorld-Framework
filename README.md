@@ -262,7 +262,7 @@ Maintaining this package ID allows dependent modules to recognize the continuati
 | Existing GrimWorld content modules | Individual migration and testing required |
 | Combat Extended | Optional; compatible with most modules through CE-maintained patches, with module-specific limitations |
 | Vanilla Expanded Framework | Optional; compatibility testing required |
-| Genetics Framework | Planned separate framework |
+| Genetics and Constructs Framework | Planned separate framework |
 | Psychic Framework | Planned separate framework |
 
 Existing saves and mod combinations cannot be guaranteed to work.
@@ -435,8 +435,8 @@ GW-048 Local Test Results Database and Reporting is deferred until after Phase 0
 1. Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions. Complete essential regression tests, preserve functioning legacy code, and resolve release-blocking defects.
 2. Initial Steam Workshop release of the restored collection, subject to permission and release checks.
 3. Modernize remaining legacy code and address technical debt.
-4. Develop the optional Genetics Framework and foundational racial systems.
-5. Restore Undying Legions, subject to redistribution permission.
+4. Develop the Genetics and Constructs Framework and foundational racial and construct-control systems.
+5. Restore Undying Legions on its own Core-Necrodermis faction core, then the Necron expansions, subject to redistribution permission (see the [Necron roadmap](NECRONS.md)).
 6. Introduce advanced genetic and biological updates to existing modules.
 7. Develop the optional Psychic Framework.
 8. Restore legacy quest and Deathwatch systems.
