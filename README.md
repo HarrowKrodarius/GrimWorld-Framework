@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis and Hammer of the Imperium have completed technical acceptance within their documented Phase 01 scopes. Five of ten primary modules are technically accepted and remotely staged, with five modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium and Regiments of Renown have completed technical acceptance within their documented Phase 01 scopes. Six of ten primary modules are technically accepted and remotely staged, with four modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -341,6 +341,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Angels of Death | `a56ff4f` | Technical acceptance and remote staging integration complete |
 | Aspectus Imperialis | `1a3ea29` | Phase 01 technically accepted; remote staging integration complete |
 | Hammer of the Imperium | `a96bf83` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
+| Regiments of Renown | `81c9df7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -380,6 +381,18 @@ Hammer of the Imperium is a content-only RimWorld 1.7 module requiring Vanilla E
 - Gameplay and save/reload: 24-item tester-reported checklist in a 365-mod list with Combat Extended, Vehicle Framework and Vanilla Expanded Security; 23 passed and one not applicable under Combat Extended. Two Hammer defects found during the test were corrected and retested.
 
 Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Hammer staging was published at `1b84f2a1219538725018965b3e102499d88e4774`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Regiments of Renown acceptance (GW-006)
+
+Regiments of Renown is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework, Core Imperialis and Hammer of the Imperium. Its metadata now declares the Vanilla Expanded Framework dependency its definitions already used and drops the stale CVN framework load-after entry. Its own heavy stubber round, which shared Core Imperialis' `GW_Bullet_HeavyStubber` name and silently overrode it, is now `GW_ROR_Bullet_HeavyStubber` with unchanged statistics, so Core's round keeps its own values. The per-regiment definition folders are kept; 368 textures were relocated byte-identically to Common/Textures, loaded through a new loadFolders.xml.
+
+- Technical migration: `81c9df72014d4a2287a537aaa71c8de97a8285af`.
+- Accepted technical tree: `93828a53328062119f3cb40080bb10c52993008f`.
+- Original baseline: run `9079a6070b614149981d838fc0bcf65a`, 30 passed and 0 failed, zero error markers (the heavy stubber override is silent).
+- Migrated startup: run `d07140f30a5442a4badc26285642a189`, 34/34 automated checks, zero error markers.
+- Gameplay and save/reload: 10-item tester-reported checklist in a 365-mod list with Combat Extended; 10 passed. The session's native Player.log contained no errors naming Regiments definitions.
+
+Framework, Core and Hammer accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Regiments staging was published at `48f3dac9b0244c4f7b1987ed53e9e8ce37603090`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -768,7 +781,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium follows the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; its repository now includes NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium and Regiments of Renown follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 

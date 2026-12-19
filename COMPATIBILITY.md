@@ -225,3 +225,21 @@ Combat Extended's own GrimWorld vehicle patches target turret names renamed upst
 Deferred coverage includes gameplay without Combat Extended and without Vanilla Expanded Security, the dormant Abhumans integration and trench map generator, the Even More Linkables patch, historical saves outside the tested colony and broader third-party compatibility.
 
 This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Regiments of Renown - Accepted Consumer Compatibility
+
+GW-006 acceptance recorded on December 19, 2026 for RimWorld 1.7, with the accepted Framework, Core and Hammer baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 30 passed, 0 failed; zero error markers |
+| Migrated startup with Vehicle Framework and Vanilla Expanded Security | 34/34 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended | 10/10 tester-reported checks passed |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Regiments loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; it contained no errors naming Regiments definitions.
+
+Combat Extended replaces the ammunition of the Zarona MKII and the Regiments heavy stubber, so the renamed `GW_ROR_Bullet_HeavyStubber` is used only without Combat Extended. Combat Extended ships no loadout patches for Regiments or Hammer pawn kinds, so under Combat Extended these pawns spawn with a loaded weapon but no spare ammunition; this predates the migrations and is deferred to a compatibility task after GW-053. The Tallarn TDR goggles are barely visible from the side and not visible from the front or back. Unused original textures, including the Lucifer Black cape set, are preserved but not loaded.
+
+Deferred coverage includes gameplay without Combat Extended, inspection of every regiment kit, apparel painting and palette compatibility, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.

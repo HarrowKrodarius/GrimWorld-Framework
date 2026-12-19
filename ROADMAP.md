@@ -287,7 +287,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis and Hammer of the Imperium technically accepted within Phase 01 scope (5/10); five remotely staged and five modules awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium and Regiments of Renown technically accepted within Phase 01 scope (6/10); six remotely staged and four modules awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -301,7 +301,7 @@ The exact migration order will be determined by the original dependencies and te
 | --- | --- |
 | Core Imperialis | Phase 01 accepted; deferred lifecycle tests documented |
 | Hammer of the Imperium | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Regiments of Renown | Pending migration |
+| Regiments of Renown | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Angels of Death | Phase 01 accepted; staging integrated and published |
 | Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
 | Masters of Mankind | Pending migration |
@@ -357,12 +357,19 @@ Accepted technical migration: `a96bf83`; accepted technical tree: `74c9b1f`; pub
 
 ### Regiments of Renown
 
-- [ ] Audit original source code and dependencies.
-- [ ] Restore existing regiment content.
-- [ ] Restore equipment and apparel functionality.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original content, dependencies and shared definitions.
+- [x] Restore existing regiment content, equipment and apparel functionality for RimWorld 1.7.
+- [x] Give Regiments its own heavy stubber round so Core Imperialis' round is no longer overridden.
+- [x] Standardize metadata (including the Vanilla Expanded Framework dependency), native module version, Common textures and text and ignore rules.
+- [x] Pass migrated startup (34/34 checks, zero error markers) and a 10-item gameplay and save/reload checklist in a full mod list with Combat Extended.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
 - [ ] Verify apparel painting and palette compatibility.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+- [ ] Add Combat Extended spare-ammunition loadouts for Regiments and Hammer pawn kinds (later compatibility task after GW-053).
+- [ ] Validate gameplay without Combat Extended and inspect every regiment kit in game.
+
+Accepted technical migration: `81c9df7`; accepted technical tree: `93828a5`; published staging: `48f3dac`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Angels of Death
 
