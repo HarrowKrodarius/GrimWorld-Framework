@@ -297,3 +297,22 @@ Angels of Death is optional and adds a research link. Combat Extended has no veh
 Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
 
 This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Masters of Mankind - Accepted Consumer Compatibility
+
+GW-010 acceptance recorded on December 20, 2026 for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 41 passed, 0 failed; zero error markers |
+| Migrated startup with Vehicle Framework and Vanilla Expanded Security, without the optional modules | 45/45 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended, Save Our Ship 2, Angels of Death and Talons of the Emperor | 11 of 11 tester-reported checks passed |
+| Combat Extended support in the same mod list | 9 of 9 tester-reported checks passed |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Masters of Mankind loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The last live session's native Player.log was collected and classified; it contained no errors naming Masters of Mankind content.
+
+Angels of Death is optional and adds a research link. Core Imperialis patches key on the unchanged package ID `grimworld.HighestRulers`. Combat Extended ships no Masters of Mankind patch, so the module carries its own Combat Extended patches in `1.7/Mods/CombatExtended`, loaded only with Combat Extended; they add values with `PatchOperationAdd` and must be reviewed if Combat Extended later ships its own Masters of Mankind patch. Rally the Legion, the Emperor's Legion of the Damned summon, is not granted to any pawn since the Original GrimWorld Team removed it while fixing a crash on equipping the full Emperor set; its restoration is a later bugfix, and the Legion of the Damned pawn kinds were tested by spawning them directly.
+
+Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.

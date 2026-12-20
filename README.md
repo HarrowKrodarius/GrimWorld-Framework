@@ -257,7 +257,7 @@ Maintaining this package ID allows dependent modules to recognize the continuati
 | WeaponSwitch | Reconstructed; targeted CE/no-CE tests passed |
 | ShieldApparelFix | Reconstructed; 22/22 gameplay regression tests passed |
 | Shield parry, equipped auras and settings persistence | Basic in-game tests passed |
-| Vulkan's Autoforge | Placement verified; crafting deferred to Masters of Mankind |
+| Vulkan's Autoforge | Placement verified; research and bills verified with Masters of Mankind; full crafting cycle not yet tested |
 | Legacy quest system | Migrated but intentionally inactive |
 | Existing GrimWorld content modules | Individual migration and testing required |
 | Combat Extended | Optional; compatible with most modules through CE-maintained patches, with module-specific limitations |
@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor have completed technical acceptance within their documented Phase 01 scopes. Nine of ten primary modules are technically accepted and remotely staged, with one module awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind have completed technical acceptance within their documented Phase 01 scopes. All ten primary modules are technically accepted and remotely staged. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -345,6 +345,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Dead Men | `b38017c` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Scattered Sons | `63be8f7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Talons of the Emperor | `dd48e92` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
+| Masters of Mankind | `6e1ce7a` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -432,6 +433,18 @@ Talons of the Emperor is a content-only RimWorld 1.7 module requiring Vanilla Ex
 - Gameplay and save/reload: tester-reported checklists in a 365-mod list with Combat Extended, Vehicle Framework, Save Our Ship 2 and Angels of Death, all passed, including the vehicles under Combat Extended. The last session's native Player.log contained no new errors from Talons of the Emperor definitions.
 
 Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Talons of the Emperor staging was published from `56d2404590c6fc108e63d67bc8271e7dff3d2f4b`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Masters of Mankind acceptance (GW-010)
+
+Masters of Mankind is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework and Core Imperialis, with an optional research link to Angels of Death and optional Combat Extended, Save Our Ship 2 and DLC content. Its metadata now declares the Vanilla Expanded Framework dependency it already relied on; the package ID `grimworld.HighestRulers`, which Core Imperialis patches rely on, is unchanged. The 1.7 definitions were sorted by definition type, shared textures moved byte-identically to Common/Textures, an inactive backup definition file was removed and the Legion of the Damned Starjack xenotype condition, which named a non-existent mod, was fixed. Combat Extended ships no Masters of Mankind patch, so the module now carries its own Combat Extended patches in `1.7/Mods/CombatExtended`, loaded only with Combat Extended: armour, relic weapons in both modes, Legion of the Damned weapons, spare magazines and armour carry capacity, with values from Combat Extended's own Angels of Death and Talons of the Emperor patches; following the lore, the Emperor's armour is the strongest armour in the collection.
+
+- Technical migration: `6e1ce7a0aa00191113dac6bc50222be9d97e6ecb`.
+- Accepted technical tree: `982193c34c9c22b00866cbe120da29b4d93e727a`.
+- Original baseline: run `9adca3959ee74a4bbe00830c4b8f13f2`, 41 passed and 0 failed, zero error markers.
+- Migrated startup: run `e3bd119ef44e4e458c81f3f0e1c8ccb7`, 45/45 automated checks, zero error markers.
+- Gameplay and save/reload: an 11-item gameplay checklist and a 9-item Combat Extended checklist, tester-reported in a 365-mod list with Combat Extended, Save Our Ship 2, Angels of Death and Talons of the Emperor, all passed. The last session's native Player.log contained no errors naming Masters of Mankind content.
+
+Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Masters of Mankind staging was published from `a7e64d76dc881d4295171e2cce73e81a80f82afd`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -820,7 +833,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 

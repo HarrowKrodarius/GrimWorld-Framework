@@ -288,7 +288,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor technically accepted within Phase 01 scope (9/10); nine remotely staged and one module awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind technically accepted within Phase 01 scope (10/10); all ten remotely staged.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -305,7 +305,7 @@ The exact migration order will be determined by the original dependencies and te
 | Regiments of Renown | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Angels of Death | Phase 01 accepted; staging integrated and published |
 | Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
-| Masters of Mankind | Pending migration |
+| Masters of Mankind | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Scattered Sons | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Talons of the Emperor | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Dead Men | Phase 01 technically accepted with documented limitations; remote staging integration complete |
@@ -433,14 +433,21 @@ Final startup: 91/91 automated checks and 66/66 in-game assertions in each Royal
 
 ### Masters of Mankind
 
-- [ ] Test Vulkan's Autoforge full crafting cycle (placement already verified).
-- [ ] Test Rally the Legion activation, effects and expiration.
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing content and gameplay systems.
-- [ ] Verify Framework compatibility.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original source code and dependencies (content-only; no C# source projects to migrate).
+- [x] Restore existing relic armour, set bonuses, relic weapons, research and Legion of the Damned content for RimWorld 1.7.
+- [x] Verify Framework compatibility (WeaponSwitch, aura and summon components).
+- [x] Add own Combat Extended compatibility patches (Combat Extended ships none) and test them with Combat Extended.
+- [x] Preserve the module's package ID and definition names; fix the Starjack xenotype condition.
+- [x] Standardize metadata (including the Vanilla Expanded Framework dependency), native module version, definition layout, Common textures and text and ignore rules.
+- [x] Pass migrated startup (45/45 checks, zero error markers) and gameplay, Combat Extended and save/reload checklists in a full mod list.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
+- [ ] Restore Rally the Legion (no pawn receives the ability since the original team's crash fix) and test its activation, effects and expiration.
+- [ ] Test Vulkan's Autoforge full crafting cycle (placement, research and bills verified).
+- [ ] Validate gameplay without Combat Extended.
+
+Accepted technical migration: `6e1ce7a`; accepted technical tree: `982193c`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 ### Scattered Sons
 
