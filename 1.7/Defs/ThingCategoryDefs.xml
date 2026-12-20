@@ -7,10 +7,21 @@
 		<parent>Weapons</parent>
 	</ThingCategoryDef>
 	<!---->
+	<!-- GrimWorld apparel root: every GrimWorld module files its apparel under this category
+	     (GrimWorld > faction > type). Faction categories live in each faction core (Core Imperialis
+	     for the Imperium, Undying Legions for the Necrons). -->
+	<ThingCategoryDef>
+		<defName>GW_Apparel</defName>
+		<label>GrimWorld</label>
+		<parent>Apparel</parent>
+	</ThingCategoryDef>
+	<!---->
+	<!-- Shared shield category. The shield code checks it directly (HasThingCategory), so every shield
+	     stays in it as well as in its faction category. -->
 	<ThingCategoryDef>
 		<defName>GW_Shield</defName>
-		<label>Shield</label>
-		<parent>Weapons</parent>
+		<label>all shields</label>
+		<parent>GW_Apparel</parent>
 	</ThingCategoryDef>
 	<!---->
 </Defs>
