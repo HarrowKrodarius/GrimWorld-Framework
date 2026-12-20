@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  [FSF] Complex Jobs (FrozenSnowFox.ComplexJobs) compatibility.
+  Complex Jobs moves the vanilla fabrication bench from Smithing to its own
+  FSFFabrication ("Fabricate") work type. The shared GrimWorld fabrication bench
+  work giver base follows it, so every module bench that inherits from it
+  (Angels, Hammer, Talons, Scattered Sons) sits beside the vanilla bench.
+  Applies only when Complex Jobs is active.
+-->
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>[FSF] Complex Jobs</li>
+		</mods>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/WorkGiverDef[@Name="GWFabricationWorkGiverBase"]/workType</xpath>
+			<value>
+				<workType>FSFFabrication</workType>
+			</value>
+		</match>
+	</Operation>
+</Patch>
