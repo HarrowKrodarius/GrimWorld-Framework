@@ -288,7 +288,7 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons technically accepted within Phase 01 scope (8/10); eight remotely staged and two modules awaiting migration.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor technically accepted within Phase 01 scope (9/10); nine remotely staged and one module awaiting migration.**
 
 The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
 
@@ -307,7 +307,7 @@ The exact migration order will be determined by the original dependencies and te
 | Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
 | Masters of Mankind | Pending migration |
 | Scattered Sons | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Talons of the Emperor | Pending migration; Shield Host mask fix completed |
+| Talons of the Emperor | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Dead Men | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Undying Legions | Separate post-release restoration project |
 
@@ -472,12 +472,22 @@ Accepted technical migration: `63be8f7`; accepted technical tree: `2c1d1a1`. See
 
 The Shield Host painting issue has been resolved and verified in-game.
 
-- [ ] Audit original source code and dependencies.
-- [ ] Migrate available C# source projects.
-- [ ] Restore existing Custodes and associated content.
-- [ ] Verify armor and equipment functionality.
-- [ ] Verify existing Combat Extended compatibility.
-- [ ] Complete regression testing.
+**Status: Phase 01 technically accepted with documented limitations; remote staging integrated.**
+
+- [x] Audit original content and dependencies (content-only; no C# source).
+- [x] Restore existing Custodes and Sisters of Silence content for RimWorld 1.7.
+- [x] Verify armor and equipment functionality (research, workbenches, armour rendering and recolouring, Venatari jump pack).
+- [x] Move the vehicles to the collection layout, loaded only with Vehicle Framework, with own sound definitions.
+- [x] Add own Combat Extended vehicle patches (ammunition, las turret aiming, twin-barrel fix).
+- [x] Make the Caladius armament lore-accurate and add its upgrades (placeholder art).
+- [x] Standardize metadata (including the Vanilla Expanded Framework dependency), native module version, definition layout, Common textures and text and ignore rules.
+- [x] Pass final migrated startup (42/42 checks, zero error markers) and gameplay and save/reload checklists in a full mod list with Combat Extended and Vehicle Framework.
+- [x] Commit technical migration and module documentation separately; integrate and publish staging.
+- [ ] Add Combat Extended melee values for the Executioner Greatblade.
+- [ ] Validate gameplay without Combat Extended.
+- [ ] Own art for the Caladius upgrade turrets.
+
+Accepted technical migration: `dd48e92`; accepted technical tree: `2ad0665`. See [COMPATIBILITY.md](COMPATIBILITY.md) for limitations.
 
 Advanced Custodes biological mechanics will be considered as part of the future Genetics and Constructs Framework.
 

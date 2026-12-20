@@ -220,7 +220,7 @@ GW-005 acceptance recorded on December 18, 2026 for RimWorld 1.7, with the accep
 
 The automated run exited successfully, collected a fresh native Player.log and verified Hammer loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; the live list's pre-existing saves remained unchanged.
 
-Combat Extended's own GrimWorld vehicle patches target turret names renamed upstream in August 2025, which produces non-CE ammunition reference errors for GrimWorld vehicles when Combat Extended and Vehicle Framework are both active (Hammer Chimera, Talons and Angels vehicles; tracked as GW-053). Under Combat Extended, the lascannon turret uses Combat Extended ammunition and the chainsword's Combat Extended melee tools omit its hit sound. Hammer and Core Imperialis both define `GW_LascanonShot` and the `Backpack` apparel layer; Hammer's definitions win by load order.
+Combat Extended's own GrimWorld vehicle patches target turret names renamed upstream in August 2025, which produces non-CE ammunition reference errors for GrimWorld vehicles when Combat Extended and Vehicle Framework are both active (Hammer Chimera and Angels vehicles; tracked as GW-053; Talons of the Emperor now ships its own Combat Extended vehicle patches). Under Combat Extended, the lascannon turret uses Combat Extended ammunition and the chainsword's Combat Extended melee tools omit its hit sound. Hammer and Core Imperialis both define `GW_LascanonShot` and the `Backpack` apparel layer; Hammer's definitions win by load order.
 
 Deferred coverage includes gameplay without Combat Extended and without Vanilla Expanded Security, the dormant Abhumans integration and trench map generator, the Even More Linkables patch, historical saves outside the tested colony and broader third-party compatibility.
 
@@ -275,6 +275,24 @@ GW-008 acceptance recorded on December 19, 2026 for RimWorld 1.7, with the accep
 The automated run exited successfully, collected a fresh native Player.log and verified Scattered Sons loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The live gameplay session's native Player.log was collected and classified; it contained no errors from Scattered Sons definitions.
 
 Angels of Death and Talons of the Emperor are optional: with them, Primarch fabrication follows the Codex Astartes and Custodes fabrication; without them these research links are skipped. Combat Extended loads its Scattered Sons patches by the unchanged package ID. The shield parry and sword combat were not exercised in play. The live log showed a Framework `ExplosiveJump.PawnFlyer_ExplosiveLanding` NullReferenceException (landing destination lookup) on a flyer generated at runtime for the Imperial Warden backpack; Scattered Sons defines no jump content, and the Framework fix is tracked separately. A few identical copies of Core Imperialis definitions (volkite sounds, shoulder and backpack layers, shoulder pad category) remain for a later cleanup. Primarch Assault is dormant and does not load.
+
+Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
+
+This acceptance is limited to the documented scope and does not establish redistribution permission or release readiness.
+
+## Talons of the Emperor - Accepted Consumer Compatibility
+
+GW-009 acceptance recorded on December 20, 2026 for RimWorld 1.7, with the accepted Framework and Core baselines unchanged.
+
+| Scope | Accepted result |
+| --- | --- |
+| Original startup | 38 passed, 0 failed; zero error markers |
+| Final migrated startup with Vehicle Framework and Vanilla Expanded Security, without the optional modules | 42/42 automated checks; zero error markers |
+| Gameplay and save/reload in a 365-mod list with Combat Extended, Vehicle Framework, Save Our Ship 2 and Angels of Death | All tester-reported checks passed, including the vehicles under Combat Extended |
+
+The automated run exited successfully, collected a fresh native Player.log and verified Talons of the Emperor loaded from its maintained checkout. Original configuration and saves, protected directories and the recovery snapshot remained unchanged. The last gameplay session's native Player.log was collected and classified; it contained no new errors from Talons of the Emperor definitions.
+
+Angels of Death is optional and adds a research link. Combat Extended has no vehicle patch for Talons of the Emperor and removes the GrimWorld non-CE vehicle ammunition when Vehicle Framework is active; the module therefore ships its own Combat Extended vehicle patches in `1.7/Mods/Vehicles/Patches/CE`, one per vehicle. They give the las turrets a projectile speed and shot height so they hit pawns and vehicles, and set the turret recoil to 0 because Vehicle Framework adds the recoil value times the barrel index to the Combat Extended shot angle (default -1), which sent every second shot of a twin-barrelled turret into the ground. Other modules' twin-barrelled Combat Extended turrets likely show the same behaviour (GW-053). Combat Extended has no melee values for the Executioner Greatblade. The Venatari jump pack is the flyer behind the Framework `ExplosiveJump` landing error; the Framework fix is tracked separately. The Caladius upgrade turrets use placeholder art.
 
 Deferred coverage includes gameplay without Combat Extended, historical saves outside the tested colony and broader third-party compatibility.
 

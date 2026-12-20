@@ -326,7 +326,7 @@ The project tracks development progress; its public availability does not indica
 
 ## Development Status and Roadmap
 
-Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons have completed technical acceptance within their documented Phase 01 scopes. Eight of ten primary modules are technically accepted and remotely staged, with two modules awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
+Framework staging incorporates the maintained equipment, parry, garage, chamber, WeaponSwitch and ShieldApparel corrections. Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor have completed technical acceptance within their documented Phase 01 scopes. Nine of ten primary modules are technically accepted and remotely staged, with one module awaiting migration. The December 15, 2026 accepted Framework baseline is `5b5aad5349ef36645f0400eeaaac29e8d051106d`. The unified build produces 14 maintained DLLs through 11 top-level projects and preserves nine legacy DLLs. All 50 distribution files reproduced exactly with SDK 10.0.400 on the current machine. Seven existing unused-member warnings remain; there were no build errors.
 
 The isolated legacy quest project compiles independently and is not distributed in the active assembly directory.
 
@@ -344,6 +344,7 @@ Targeted standalone and Framework + Core startup, rendering, equipment and gamep
 | Regiments of Renown | `81c9df7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Dead Men | `b38017c` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | Scattered Sons | `63be8f7` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
+| Talons of the Emperor | `dd48e92` | Phase 01 technically accepted with documented limitations; remote staging integration complete |
 | RuntimeTestRunner | `53b8b95` | Incremental recovery backups accepted; staging published |
 
 Angels of Death passed 119/119 automated runtime checks,
@@ -419,6 +420,18 @@ Scattered Sons is a content-only RimWorld 1.7 module requiring Vanilla Expanded 
 - Gameplay and save/reload: 13-item tester-reported checklist in a 365-mod list with Combat Extended, Save Our Ship 2, Angels of Death and Talons of the Emperor; 11 passed and 2 not exercised (shield parry and sword combat). The session's native Player.log contained no errors from Scattered Sons definitions.
 
 Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Scattered Sons staging was published from `b751bcbaaec7f4bf9403f8eb970be44608b664e5`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Talons of the Emperor acceptance (GW-009)
+
+Talons of the Emperor is a content-only RimWorld 1.7 module requiring Vanilla Expanded Framework, Framework and Core Imperialis, with an optional research link to Angels of Death and optional Vehicle Framework, Combat Extended and Save Our Ship 2 content. Its metadata now declares the Vanilla Expanded Framework dependency it already relied on; the package ID `grimworld.talonOfTheEmperor` is unchanged. The 1.7 definitions were sorted by definition type, shared textures moved byte-identically to Common/Textures and the Caladius, Dawn Eagle and Orion vehicles moved to 1.7/Mods/Vehicles with their textures in Common/Mods/Vehicles, loaded only with Vehicle Framework. The vehicles got their own sound definitions instead of Angels of Death and Hammer of the Imperium ones. Combat Extended has no Talons vehicle patch and removes the GrimWorld non-CE vehicle ammunition, so the module now ships its own Combat Extended vehicle patches, one per vehicle, which also fix las turrets missing and every second twin-barrel shot hitting the ground. The Caladius main gun is now the lore-accurate twin iliastus accelerator cannon, with arachnus heavy blaze cannon and neutronium cascade upgrades (placeholder art), and the vehicle descriptions list crew, armament, ammunition and fuel with ammunition links.
+
+- Technical migration: `dd48e9247c546e7842d0dfeeecde5844afac179b`.
+- Accepted technical tree: `2ad066548693ca1c04f4d1c6495e69ca213cfe93`.
+- Original baseline: run `97885fc90f2f4dfa8074f9a0a1b9a0ad`, 38 passed and 0 failed, zero error markers.
+- Final migrated startup: run `47319d894dac453e95f84e7976989f23`, 42/42 automated checks, zero error markers.
+- Gameplay and save/reload: tester-reported checklists in a 365-mod list with Combat Extended, Vehicle Framework, Save Our Ship 2 and Angels of Death, all passed, including the vehicles under Combat Extended. The last session's native Player.log contained no new errors from Talons of the Emperor definitions.
+
+Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Talons of the Emperor staging was published from `56d2404590c6fc108e63d67bc8271e7dff3d2f4b`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Development tooling acceptance
 
@@ -807,7 +820,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium, Regiments of Renown, Dead Men and Scattered Sons follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons and Talons of the Emperor follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
 
 These outstanding requirements are tracked in the central development project.
 
