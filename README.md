@@ -5,6 +5,7 @@ For the most up-to-date information regarding migration progress, planned featur
 ![GrimWorld Framework - Unofficial Continuation](About/Preview.png)
 
 ![RimWorld](https://img.shields.io/badge/RimWorld-1.7-orange)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Status](https://img.shields.io/badge/Status-Active_Development-green)
 ![Continuation](https://img.shields.io/badge/Continuation-Unofficial-yellow)
@@ -446,6 +447,14 @@ Masters of Mankind is a content-only RimWorld 1.7 module requiring Vanilla Expan
 
 Framework and Core accepted runtime distributions, original configuration and saves, protected directories and recovery evidence were preserved. Masters of Mankind staging was published from `a7e64d76dc881d4295171e2cce73e81a80f82afd`; stable main and Workshop release remain unchanged. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
+### Framework, Core and Angels folder organization (GW-052)
+
+GrimWorld Framework, Core Imperialis and Angels of Death were organized after the ten Phase 01 migrations, to the layout the migrated modules use. Only `1.7/`, `Common/` and the load folders changed; historical version folders keep their bytes. Definitions moved into folders by definition type and purpose, version-independent textures, sounds and languages into `Common`, vehicle textures and sounds into `Common/Mods/Vehicles` (loaded only with Vehicle Framework), and unloaded content into `Dormant` folders. Framework gained a `LoadFolders.xml` (`/`, `Common`, `1.7`). Every move was a byte-identical `git mv`; a load simulation of all modules with and without Combat Extended and Vehicle Framework gave identical definitions and patch results.
+
+- Decided changes: Angels of Death uses the newer turret emplacement art (the earlier art is kept unloaded in `Common/Dormant/OldEmplacementArt`) and the standard load order `/`, `Common`, `1.7`; the Core Layered Wall Destruction patch loads again when that mod is active; the Angels Save Our Ship 2 patch is kept in `1.7/Dormant/SaveOurShip` for a later review.
+- Standardization: native module version 1.0.0 in all three, the collection About.xml layout, `LICENSE` and `NOTICE.md` for Core and Angels, the shorter collection `.gitignore`. Aspectus Imperialis got the same About.xml layout and `.gitignore`, and its preview image the standard name `About/Preview.png`. Framework's `About/PublishedFileId.txt`, which still held the original team's Workshop ID, was removed, as in the other modules. Angels of Death now lists RimWorld 1.7 only; its 1.6 folder stays as history.
+- Gameplay: a 13-item checklist (startup, mod icons, settings, garage door, weapon switch, Indoctrination Chamber, Core buildings and vehicle parts, emplacements, Angels vehicles, drop pod, Astartes pawns) passed in a 365-mod list with Combat Extended and Vehicle Framework; Layered Wall Destruction was not installed.
+
 ### Development tooling acceptance
 
 GW-047 incremental recovery backups are technically accepted and published to RuntimeTestRunner staging. Validation includes 338 unique synthetic assertions (330 backup and eight retirement compatibility assertions), 12 legacy integrity checks, 40 production runtime assertions, 12 native isolated reconstruction requirements, and repeated native/historical CLI regressions of 8/8 and 10/10. All eleven historical backups were imported and independently reconstructed. The accepted store retains 13 runtime references (10 passed, three failed), two snapshots and 186 unique objects.
@@ -547,12 +556,13 @@ Do not copy this assembly into the active Framework distribution until the assoc
 | `ASSEMBLIES.md` | Assembly inventory and technical debt |
 | `Source/Quests/` | Preserved legacy quest source and historical resources |
 | `1.7/Assemblies/` | Active compiled assemblies for RimWorld 1.7 |
-| `1.7/Defs/` | Version-specific XML definitions |
+| `1.7/Defs/` | Version-specific XML definitions, in folders by definition type |
 | `1.7/Shaders/` | Native Waylith shader source |
 | `1.4/`, `1.5/`, `1.6/` | Historical version directories |
 | `About/` | Metadata and preview artwork |
-| `Textures/` | Shared textures |
-| `Languages/` | Localization resources |
+| `Common/Textures/` | Shared textures |
+| `Common/Languages/` | Localization resources |
+| `LoadFolders.xml` | RimWorld 1.7 load folders: `/`, `Common`, `1.7` |
 | `LICENSE` | Project licensing information |
 | `NOTICE.md` | Attribution and licensing notices |
 | `README.md` | Project overview and development information |
