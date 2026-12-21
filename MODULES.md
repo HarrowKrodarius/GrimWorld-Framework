@@ -26,7 +26,7 @@ Phase 01 restores and standardizes Framework and the nine existing content modul
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Phase 01 foundation accepted; collection release validation pending | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
+| GrimWorld Framework | Shared gameplay mechanics, equipment systems, rendering and apparel customization. | 🟢 Phase 01 foundation accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/GrimWorld-Framework) · [Original](https://github.com/GrimWorld-40-000/GrimWorld-Framework) |
 
 ## Existing Content Modules
 

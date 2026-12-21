@@ -29,7 +29,7 @@ The initial development priority is restoring the existing GrimWorld collection 
 
 | RimWorld Version | Status |
 | --- | --- |
-| 1.7 | Current development target; maintained build and targeted runtime regressions passed; release validation ongoing |
+| 1.7 | Current development target; released as version 1.0.0 |
 | 1.6 and earlier | Historical files retained; not actively maintained |
 | Future versions | Planned on a best-effort basis |
 
@@ -228,9 +228,9 @@ Future Genetics and Psychic Frameworks will be developed as separate components 
 
 ### Steam Workshop
 
-The first Workshop release of the collection is in preparation (Phase 02). Until it is announced here, there is no Workshop version of this continuation.
+Subscribe to [GrimWorld Framework on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860692860) and its required items, or get all modules from the [GrimWorld Unofficial collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3860700249). Questions and feedback are welcome on our [Discord server](https://discord.gg/us55kPb4YE).
 
-Framework is published first, then Core Imperialis, then the other modules. Undying Legions is not part of the first release. See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0 and [RELEASING.md](RELEASING.md) for how releases are made.
+Undying Legions is not part of the first release. See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0 and [RELEASING.md](RELEASING.md) for how releases are made.
 
 #### Known limitations of version 1.0.0
 
@@ -327,7 +327,7 @@ Community reports enter Needs Triage. Maintainer-approved work proceeds through 
 
 The project includes nine dedicated development, roadmap, compatibility, community reporting and release readiness views.
 
-The project tracks development progress; its public availability does not indicate that the continuation is ready for Steam Workshop distribution.
+The project tracks development progress. Released versions are listed in the `CHANGELOG.md` of each module.
 
 ## Development Status and Roadmap
 
@@ -472,7 +472,7 @@ GW-048 Local Test Results Database and Reporting is deferred until after Phase 0
 ### Development Order
 
 1. Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions. Complete essential regression tests, preserve functioning legacy code, and resolve release-blocking defects.
-2. Initial Steam Workshop release of the restored collection, subject to permission and release checks.
+2. Initial Steam Workshop release of the restored collection (version 1.0.0, 2026-12-22).
 3. Modernize remaining legacy code and address technical debt.
 4. Develop the Genetics and Constructs Framework and foundational racial and construct-control systems.
 5. Restore Undying Legions on its own Core-Necrodermis faction core, then the Necron expansions, subject to redistribution permission (see the [Necron roadmap](NECRONS.md)).
@@ -741,7 +741,7 @@ The centralized GitHub Actions workflow scans participating repositories hourly 
 
 Scheduled execution may be delayed or disabled by GitHub inactivity policies. Credential expiration and access permissions require maintainer oversight.
 
-A dedicated Discord community server must be established before the initial Workshop release. GitHub remains the authoritative development and issue tracker.
+The [GrimWorld Unofficial Discord server](https://discord.gg/us55kPb4YE) is the place for questions, support and contributors. GitHub remains the authoritative development and issue tracker.
 
 Bug reports, suggestions, compatibility testing, documentation, localization and code contributions are welcome.
 

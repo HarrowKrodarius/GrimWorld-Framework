@@ -23,7 +23,7 @@ The initial development priority is restoring the existing released collection b
 | Phase | Objective | Status |
 | --- | --- | --- |
 | 01 | Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions | Complete; one known defect (GW-056) deferred to after release |
-| 02 | Initial Steam Workshop release of the restored collection | In preparation |
+| 02 | Initial Steam Workshop release of the restored collection | Version 1.0.0 released 2026-12-22 |
 | 03 | Remaining legacy code modernization and technical debt | Post-release |
 | 04 | Genetics and Constructs Framework: foundational racial, biological and construct-control systems | Planned; first version built with Phase 05 |
 | 05 | Undying Legions restoration, Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)) | Planned after Phase 02 |
@@ -539,7 +539,9 @@ Existing features will be restored before introducing major expansions.
 
 ## Phase 02 - Steam Workshop Release
 
-**Status: In preparation (started 2026-12-21)**
+**Status: Version 1.0.0 released 2026-12-22**
+
+All ten modules are in the [GrimWorld Unofficial collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3860700249).
 
 Versions, tags, package contents and the release procedure follow [RELEASING.md](RELEASING.md).
 
@@ -549,8 +551,8 @@ Major genetics, psychic and quest expansions will not be required for this miles
 
 ### Release Preparation
 
-- [ ] Complete Framework acceptance testing.
-- [ ] Complete content module acceptance testing.
+- [x] Complete Framework acceptance testing.
+- [x] Complete content module acceptance testing.
 - [ ] Resolve critical compatibility issues.
 - [ ] Verify applicable redistribution permissions.
 - [ ] Confirm individual module license coverage using original published licensing evidence.
@@ -558,17 +560,17 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Add appropriate repository-level license documentation where coverage is established.
 - [ ] Complete individual contributor attribution.
 - [ ] Review third-party components, retained assemblies, assets and intellectual property requirements.
-- [ ] Establish the dedicated GrimWorld Discord community before Workshop publication.
+- [x] Establish the dedicated GrimWorld Discord community before Workshop publication.
 - [ ] Configure Discord rules, permissions, moderation, announcements, support and contributor/tester channels.
 - [ ] Verify the Discord invitation and link community documentation, GitHub and Workshop pages.
-- [ ] Finalize README files.
+- [x] Finalize README files.
 - [ ] Finalize NOTICE files.
 - [x] Prepare module-specific changelogs.
-- [ ] Prepare Workshop descriptions.
+- [x] Prepare Workshop descriptions.
 - [x] Prepare consistent Workshop preview artwork (all below the 1 MB Steam limit).
 - [x] Establish version numbers (1.0.0 for every module).
-- [ ] Prepare release packages.
-- [ ] Verify clean installation procedures.
+- [x] Prepare release packages.
+- [x] Verify clean installation procedures.
 - [x] Document known limitations.
 
 ### Optional Documentation and Wiki Generation
@@ -589,10 +591,10 @@ Existing repository Markdown remains the authoritative development documentation
 
 ### Public Release
 
-- [ ] Publish the GrimWorld Framework continuation.
-- [ ] Publish restored content modules where permissions allow.
-- [ ] Create a GrimWorld Unofficial Continuation Workshop collection.
-- [ ] Provide GitHub source and issue tracker links.
+- [x] Publish the GrimWorld Framework continuation.
+- [x] Publish restored content modules where permissions allow.
+- [x] Create a GrimWorld Unofficial Continuation Workshop collection.
+- [x] Provide GitHub source and issue tracker links.
 - [ ] Verify the dedicated Discord community support channels are operational before publication.
 - [ ] Establish bug reporting guidelines.
 - [ ] Collect community feedback.
