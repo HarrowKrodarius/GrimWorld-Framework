@@ -235,7 +235,6 @@ Framework is published first, then Core Imperialis, then the other modules. Undy
 #### Known limitations of version 1.0.0
 
 - Saves made with the original 1.6 versions should load. Keep a backup before you switch.
-- The explosive jump used by some jump packs can cause an error on landing.
 - With Hammer of the Imperium active, lascannons do less damage than intended (GW-056). Planned for an update after the release.
 - The original parent-faction and Deathwatch quests are not active.
 
