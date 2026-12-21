@@ -567,6 +567,7 @@ Do not copy this assembly into the active Framework distribution until the assoc
 | `NOTICE.md` | Attribution and licensing notices |
 | `README.md` | Project overview and development information |
 | `ROADMAP.md` | Collection-wide development plan |
+| `RELEASING.md` | Versioning, packaging and release standard |
 | `MODULES.md` | Collection-wide module directory and development status |
 | `COMPATIBILITY.md` | Collection-wide third-party mod compatibility list |
 

@@ -22,8 +22,8 @@ The initial development priority is restoring the existing released collection b
 
 | Phase | Objective | Status |
 | --- | --- | --- |
-| 01 | Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions | In progress |
-| 02 | Initial Steam Workshop release of the restored collection | Planned |
+| 01 | Restore and standardize Framework, Core Imperialis and all existing content modules except Undying Legions | Complete; one known defect (GW-056) deferred to after release |
+| 02 | Initial Steam Workshop release of the restored collection | In preparation |
 | 03 | Remaining legacy code modernization and technical debt | Post-release |
 | 04 | Genetics and Constructs Framework: foundational racial, biological and construct-control systems | Planned; first version built with Phase 05 |
 | 05 | Undying Legions restoration, Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)) | Planned after Phase 02 |
@@ -191,7 +191,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
 - [x] Establish the permanent staging branch.
-- [ ] Establish release versioning conventions.
+- [x] Establish release versioning conventions ([RELEASING.md](RELEASING.md)).
 - [ ] Prepare final release documentation.
 
 ### Build Infrastructure and Smoke Testing
@@ -539,7 +539,9 @@ Existing features will be restored before introducing major expansions.
 
 ## Phase 02 - Steam Workshop Release
 
-**Status: Planned**
+**Status: In preparation (started 2026-12-21)**
+
+Versions, tags, package contents and the release procedure follow [RELEASING.md](RELEASING.md).
 
 The first major public release follows Phase 01 restoration and standardization of Framework, Core Imperialis and all eight other existing content modules. Undying Legions is excluded. Publish Framework first, Core second, and dependent modules afterward, subject to individual permission and acceptance checks.
 
@@ -563,8 +565,8 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Finalize NOTICE files.
 - [ ] Prepare module-specific changelogs.
 - [ ] Prepare Workshop descriptions.
-- [ ] Prepare consistent Workshop preview artwork.
-- [ ] Establish version numbers.
+- [x] Prepare consistent Workshop preview artwork (all below the 1 MB Steam limit).
+- [x] Establish version numbers (1.0.0 for every module).
 - [ ] Prepare release packages.
 - [ ] Verify clean installation procedures.
 - [ ] Document known limitations.
@@ -1281,7 +1283,7 @@ Targeted validation does not waive applicable safety requirements, recovery guar
 ### Future Development Infrastructure
 
 - [ ] Establish consistent branching across repositories.
-- [ ] Establish release versioning conventions.
+- [x] Establish release versioning conventions ([RELEASING.md](RELEASING.md)).
 - [ ] Establish GitHub issue reporting templates.
 - [ ] Establish contributor documentation.
 - [x] Establish Framework build verification and isolated runtime diagnostics; extend as needed.
