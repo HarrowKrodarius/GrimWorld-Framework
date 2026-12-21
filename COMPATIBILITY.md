@@ -22,6 +22,7 @@ are considered untested, not necessarily incompatible.
 | --- | --- | --- | --- | --- |
 | [Combat Extended (CE)](https://github.com/CombatExtended-Continued/CombatExtended) | 🟢 Compatible | Most existing modules | Combat, weapons, armor and equipment | Compatibility is primarily maintained by the Combat Extended team. Some modules have outstanding compatibility issues. Native GrimWorld support may be introduced in the future. |
 | [Vault-Tec - Handy things for your vault!](https://steamcommunity.com/sharedfiles/filedetails/?id=1888778429) | 🟡 Semi-Compatible | Core Imperialis | Wall construction and research | Vault-Tec declares a duplicate `Name="Wall"` XML inheritance name, which can cause Imperial walls to inherit the Vault-Tec Blueprints research requirement. This is a pre-existing third-party conflict. |
+| [[FSF] Complex Jobs](https://steamcommunity.com/sharedfiles/filedetails/?id=2069684319) | 🟢 Compatible | Framework, Core Imperialis, Angels of Death, Hammer of the Imperium, Talons of the Emperor, Scattered Sons, Masters of Mankind | Work types and work tab | Native GrimWorld patches move the GrimWorld benches into the matching Complex Jobs work types. See below. |
 
 ## Combat Extended
 
@@ -133,6 +134,21 @@ Combat Extended resources:
 - [Combat Extended repository](https://github.com/CombatExtended-Continued/CombatExtended)
 - [Supported third-party mods](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/SupportedThirdPartyMods.md)
 - [Combat Extended issue tracker](https://github.com/CombatExtended-Continued/CombatExtended/issues)
+
+## [FSF] Complex Jobs
+
+[FSF] Complex Jobs (`FrozenSnowFox.ComplexJobs`) splits the vanilla work types into smaller ones and moves the vanilla work givers into them by name. GrimWorld ships its own patches for it (GW-059, December 2026), in `1.7/Patches/Compatibility/ComplexJobs_WorkGivers.xml` of the modules concerned. They only apply when Complex Jobs is active, so nothing changes without it. Load Complex Jobs at the end of the mod list, as its author asks.
+
+| GrimWorld work | Without Complex Jobs | With Complex Jobs | Why |
+| --- | --- | --- | --- |
+| Fabrication benches (Angels of Death, Hammer of the Imperium, Talons of the Emperor, Scattered Sons; shared Framework work giver base) | Smithing | Fabricate | Follows the vanilla fabrication bench |
+| Vulkan's autoforge (Masters of Mankind) | Crafting | Fabricate | Same kind of work as the other fabrication benches |
+| Furnace (Core Imperialis) | Crafting | Refine | Makes manufactured materials, like the vanilla refinery |
+| Repair table, vehicle bench, STC fragment study, garage doors | Basic, Smithing, Research, Basic | unchanged | Complex Jobs keeps the matching vanilla and Vanilla Expanded work there |
+
+Each fabrication bench also has its own Work tab label (for example "work at Astartes workbenches"), so the work type tooltip no longer lists "fabricate things" several times.
+
+Tested in a 365-mod list with Combat Extended and Vehicle Framework: every bench is worked by a pawn with only the new work type enabled, the unchanged work stays where it was, and save/reload keeps bills and priorities. Undying Legions (Canoptek construct work, stasis crypt) and Sabbat's Blight get their Complex Jobs support with their own 1.7 ports.
 
 ## Angels of Death - Accepted Consumer Compatibility
 
