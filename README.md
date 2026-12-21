@@ -210,7 +210,7 @@ The missing textures have been restored in Talons of the Emperor and successfull
 
 Combat Extended and Vanilla Expanded Framework are not mandatory Framework dependencies.
 
-Combat Extended supports RimWorld 1.7. For most existing GrimWorld modules, Combat Extended compatibility is provided by patches maintained by the Combat Extended team. Native GrimWorld compatibility may be introduced in the future but is not required for the initial Workshop release. See [COMPATIBILITY.md](COMPATIBILITY.md) for supported modules and current limitations.
+Combat Extended supports RimWorld 1.7. GrimWorld content is covered by the Combat Extended team's own patches and by GrimWorld patches inside each module. See [COMPATIBILITY.md](COMPATIBILITY.md) for supported modules and current limitations.
 
 Individual content modules may have their own requirements.
 
@@ -228,11 +228,16 @@ Future Genetics and Psychic Frameworks will be developed as separate components 
 
 ### Steam Workshop
 
-The initial collection-wide Steam Workshop release is Phase 02, after Phase 01 restores Framework, Core Imperialis and the eight other existing content modules (excluding Undying Legions). Framework is published first, followed by Core and dependent modules. Publication remains subject to testing and redistribution permissions.
+The first Workshop release of the collection is in preparation (Phase 02). Until it is announced here, there is no Workshop version of this continuation.
 
-The continuation is currently under development.
+Framework is published first, then Core Imperialis, then the other modules. Undying Legions is not part of the first release. See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0 and [RELEASING.md](RELEASING.md) for how releases are made.
 
-This README does not announce an available Steam Workshop release of the continuation.
+#### Known limitations of version 1.0.0
+
+- Saves made with the original 1.6 versions should load. Keep a backup before you switch.
+- The explosive jump used by some jump packs can cause an error on landing.
+- With Hammer of the Imperium active, lascannons do less damage than intended (GW-056). Planned for an update after the release.
+- The original parent-faction and Deathwatch quests are not active.
 
 ## Compatibility
 
@@ -567,6 +572,7 @@ Do not copy this assembly into the active Framework distribution until the assoc
 | `NOTICE.md` | Attribution and licensing notices |
 | `README.md` | Project overview and development information |
 | `ROADMAP.md` | Collection-wide development plan |
+| `CHANGELOG.md` | Player-facing changes per version |
 | `RELEASING.md` | Versioning, packaging and release standard |
 | `MODULES.md` | Collection-wide module directory and development status |
 | `COMPATIBILITY.md` | Collection-wide third-party mod compatibility list |

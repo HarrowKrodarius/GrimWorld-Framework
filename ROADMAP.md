@@ -563,13 +563,13 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Verify the Discord invitation and link community documentation, GitHub and Workshop pages.
 - [ ] Finalize README files.
 - [ ] Finalize NOTICE files.
-- [ ] Prepare module-specific changelogs.
+- [x] Prepare module-specific changelogs.
 - [ ] Prepare Workshop descriptions.
 - [x] Prepare consistent Workshop preview artwork (all below the 1 MB Steam limit).
 - [x] Establish version numbers (1.0.0 for every module).
 - [ ] Prepare release packages.
 - [ ] Verify clean installation procedures.
-- [ ] Document known limitations.
+- [x] Document known limitations.
 
 ### Optional Documentation and Wiki Generation
 
