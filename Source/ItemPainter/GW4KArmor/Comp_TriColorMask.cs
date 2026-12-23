@@ -133,6 +133,12 @@ namespace GW4KArmor
                 colorTwo = palette.colorB;
                 colorThree = palette.colorC;
             }
+            else if (Props.defaultPalette != null && colorOne == null && colorTwo == null && colorThree == null)
+            {
+                ColorOne = Props.defaultPalette.colorA;
+                colorTwo = Props.defaultPalette.colorB;
+                colorThree = Props.defaultPalette.colorC;
+            }
         }
 
         /// <inheritdoc/>
