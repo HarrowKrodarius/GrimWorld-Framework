@@ -29,7 +29,9 @@ This document is the official plan for the Necron part of the GrimWorld Unoffici
 5. **All art is new or used with permission.** The plan does not count on any art from the original module.
 6. **The source of every asset is written down** in the module's NOTICE.md: who made it and under which terms.
 
-Sharing code with other GrimWorld Unofficial modules is still fine. Framework and the released modules have their own published license and are not affected by these rules.
+7. **License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).** This covers Core-Necrodermis, Legions Awakened and the Necron expansions.
+
+Code and XML from Framework and the released modules may be copied and adapted, because they use the same license. The source, its makers and the changes are written down in the module's NOTICE.md. Parts that a NOTICE.md lists under other terms keep those terms.
 
 ## Module architecture
 
@@ -423,6 +425,7 @@ Decided by the maintainer:
 | Date | Decision |
 | --- | --- |
 | 2026-12-23 | The Necrons are built from scratch. The restoration of the original Undying Legions module is dropped and none of its content is used |
+| 2026-12-23 | The Necron modules are licensed under CC BY-NC-SA 4.0 |
 | 2026-12-23 | The Necron module is named **Legions Awakened** |
 | 2026-12-23 | Order: open bug fixes, then one smaller content release, then the Necrons |
 | 2026-12-20 | Tombs are generated from vanilla pieces first and from Aspectus Necrontyr pieces once it exists |

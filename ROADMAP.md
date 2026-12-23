@@ -1394,6 +1394,8 @@ The continuation aims to respect the original developers' work and all applicabl
 
 The original Framework's published license is CC BY-NC-SA 4.0.
 
+The new Necron modules (Phase 05) use the same license; see [NECRONS.md](NECRONS.md#from-scratch-the-rules).
+
 Individual components, modules, third-party libraries and assets may have separate licensing requirements.
 
 The original Framework's published license is not automatically assumed to cover unreleased modules or separately licensed third-party components.
