@@ -230,7 +230,7 @@ Future Genetics and Psychic Frameworks will be developed as separate components 
 
 Subscribe to [GrimWorld Framework on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860692860) and its required items, or get all modules from the [GrimWorld Unofficial collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3860700249). Questions and feedback are welcome on our [Discord server](https://discord.gg/us55kPb4YE).
 
-Undying Legions is not part of the first release. See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0 and [RELEASING.md](RELEASING.md) for how releases are made.
+The original Undying Legions module is not part of the collection; new Necrons are planned and built from scratch (see the [Necron roadmap](NECRONS.md)). See [CHANGELOG.md](CHANGELOG.md) for what is in version 1.0.0 and [RELEASING.md](RELEASING.md) for how releases are made.
 
 #### Known limitations of version 1.0.0
 
@@ -475,13 +475,13 @@ GW-048 Local Test Results Database and Reporting is deferred until after Phase 0
 2. Initial Steam Workshop release of the restored collection (version 1.0.0, 2026-12-22).
 3. Modernize remaining legacy code and address technical debt.
 4. Develop the Genetics and Constructs Framework and foundational racial and construct-control systems.
-5. Restore Undying Legions on its own Core-Necrodermis faction core, then the Necron expansions, subject to redistribution permission (see the [Necron roadmap](NECRONS.md)).
+5. Build the Necrons from scratch on their own Core-Necrodermis faction core, then their expansions (see the [Necron roadmap](NECRONS.md)).
 6. Introduce advanced genetic and biological updates to existing modules.
 7. Develop the optional Psychic Framework.
 8. Restore legacy quest and Deathwatch systems.
 9. Pursue further faction and gameplay expansions.
 
-Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+Adeptus Mechanicus is a conditional future faction module, to be considered after the Necrons. Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
 
 See the [collection roadmap](ROADMAP.md) for milestones and [module directory](MODULES.md) for status. Repository and file structure standardization belongs in Phase 01, not Phase 03.
 
@@ -849,7 +849,7 @@ The [original published GrimWorld collection](https://steamcommunity.com/sharedf
 
 Individual content repositories will undergo their own licensing and attribution review. Confirm applicable license coverage before adding repository-level LICENSE files, preserve original contributor credits and retain separately applicable third-party notices.
 
-Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions requires a separate release-history and licensing investigation.
+Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind follow the Original GrimWorld Team's CC BY-NC-SA 4.0 publication, as confirmed by the maintainer; their repositories now include NOTICE and LICENSE files. Undying Legions is not continued, and none of its content is used.
 
 These outstanding requirements are tracked in the central development project.
 

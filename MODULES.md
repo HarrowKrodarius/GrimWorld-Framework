@@ -20,7 +20,7 @@ through the appropriate GrimWorld frameworks.
 
 Framework remains independently loadable with Harmony. Core Imperialis requires Framework and Vanilla Expanded Framework. Every other Imperial GrimWorld content module must explicitly declare both Framework and Core Imperialis as dependencies; non-Imperial races get their own faction core instead (Core-Necrodermis for the Necrons); additional dependencies are declared only where required. Framework owns reusable technical infrastructure and generic gameplay systems; Core owns shared Imperial content and definitions; faction modules own faction-specific content. Optional integrations must be conditionally loaded. This is the target architecture; existing module metadata is standardized during its migration.
 
-Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes the Genetics and Constructs Framework, Phase 05 restores Undying Legions with its Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)), Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
+Phase 01 restores and standardizes Framework and the nine existing content modules. Phase 02 is the initial collection-wide Workshop release. Phase 03 modernizes remaining legacy code, Phase 04 establishes the Genetics and Constructs Framework, Phase 05 builds the Necrons from scratch, with their Core-Necrodermis faction core and expansions ([NECRONS.md](NECRONS.md)), Phase 06 expands existing module genetics and Phase 07 establishes Psychic Framework. See [ROADMAP.md](ROADMAP.md).
 
 ## Main Framework
 
@@ -30,26 +30,20 @@ Phase 01 restores and standardizes Framework and the nine existing content modul
 
 ## Existing Content Modules
 
-These modules are included in the initial restoration and
-Steam Workshop release plan.
+These modules were restored for RimWorld 1.7 and released on the
+Steam Workshop as version 1.0.0 on 2026-12-22.
 
 | Module | Description | Status | Repositories |
 | --- | --- | --- | --- |
-| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟢 Phase 01 migration and standardization accepted; deferred lifecycle tests documented | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
-| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
-| Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
-| Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
-| Dead Men | Death Korps of Krieg equipment and faction-specific content. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
-| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | 🟢 Phase 01 accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
-| Scattered Sons | Additional Space Marine chapter-specific equipment and content. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
-| Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
-| Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | 🟢 Phase 01 technically accepted; staging integrated and published | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
-
-## Post-Release Restoration
-
-| Module | Description | Status | Repositories |
-| --- | --- | --- | --- |
-| Undying Legions | Necron faction content, equipment, physiology and unique gameplay systems. RimWorld 1.7 only. Requires Framework, the Genetics and Constructs Framework and Core-Necrodermis; restoration also requires a redistribution permissions review. See [NECRONS.md](NECRONS.md). | 🔵 Planned; plan accepted 2026-12-19 | [Continuation](https://github.com/HarrowKrodarius/Undying-Legions) · [Original](https://github.com/GrimWorld-40-000/Undying-Legions) |
+| Core Imperialis | Shared Imperial infrastructure, resources, buildings, equipment and research. | 🟢 Phase 01 accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Core-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Core-Imperialis) |
+| Aspectus Imperialis | Imperial visual customization, decoration and aesthetics. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Aspectus-Imperialis) · [Original](https://github.com/GrimWorld-40-000/Aspectus-Imperialis) |
+| Hammer of the Imperium | Astra Militarum equipment, weapons, vehicles and military infrastructure. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium) · [Original](https://github.com/GrimWorld-40-000/Hammer-of-the-Imperium) |
+| Regiments of Renown | Additional Astra Militarum regiments and specialized equipment. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Regiments-of-Renown) · [Original](https://github.com/GrimWorld-40-000/Regiments-of-Renown) |
+| Dead Men | Death Korps of Krieg equipment and faction-specific content. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Dead-Men) · [Original](https://github.com/GrimWorld-40-000/Dead-Men) |
+| Angels of Death | Adeptus Astartes armor, weapons, equipment and gameplay systems. | 🟢 Phase 01 accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Angels-of-Death) · [Original](https://github.com/GrimWorld-40-000/Angels-of-Death) |
+| Scattered Sons | Additional Space Marine chapter-specific equipment and content. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Scattered-Sons) · [Original](https://github.com/GrimWorld-40-000/Scattered-Sons) |
+| Talons of the Emperor | Adeptus Custodes and Sisters of Silence equipment and gameplay content. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Talons-of-the-Emperor) · [Original](https://github.com/GrimWorld-40-000/Talons-of-the-Emperor) |
+| Masters of Mankind | Imperial legendary characters, equipment and unique gameplay mechanics. | 🟢 Phase 01 technically accepted; released as 1.0.0 | [Continuation](https://github.com/HarrowKrodarius/Masters-of-Mankind) · [Original](https://github.com/GrimWorld-40-000/Masters-of-Mankind) |
 
 ## Planned Additional Frameworks
 
@@ -58,7 +52,7 @@ installable mods.
 
 | Module | Description | Status | Repository |
 | --- | --- | --- | --- |
-| GrimWorld Genetics and Constructs Framework | Shared genetic, racial, anatomical and biological gameplay systems, plus shared construct control (Biotech-based). First version built during the Undying Legions restoration. | 🔵 Planned | Not yet established |
+| GrimWorld Genetics and Constructs Framework | Shared genetic, racial, anatomical and biological gameplay systems, plus shared construct control (Biotech-based). First version written new as part of the Necron project. | 🔵 Planned | Not yet established |
 | GrimWorld Psychic Framework | Shared psychic abilities, Warp mechanics, psychic suppression and null fields. | 🔵 Planned | Not yet established |
 
 Neither framework will be a mandatory dependency of the main
@@ -75,22 +69,23 @@ these frameworks depending on their functionality. The collection keeps at most 
 
 ## Planned Necron Modules
 
-Optional modules after the Undying Legions release, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md).
+The Necrons are built from scratch. The original team's Undying Legions module is not restored, and none of its content is used. The Necron module comes first; the others are optional and ship as their art becomes available. See [NECRONS.md](NECRONS.md).
 
 | Module | Description | Status | Repository |
 | --- | --- | --- | --- |
-| Destroyer Cult | Destroyer units and the Destroyer madness mechanic. Requires Core-Necrodermis; Undying Legions optional. | 🔵 Planned | Not yet established |
-| Canoptek Court | New Canoptek constructs under Cryptek command. Requires Core-Necrodermis; Undying Legions optional. | 🔵 Planned | Not yet established |
-| Tomb questline (name open) | Optional endgame: an awakened tomb spawns a new dynasty to survive or, under a Necron noble, take over. Requires Undying Legions. | 🔵 Planned | Not yet established |
+| Necron module (name open) | New Necron faction: units, weapons, buildings, research and raids. RimWorld 1.7 only. Requires Framework, the Genetics and Constructs Framework and Core-Necrodermis. | 🔵 Planned (Phase 05) | Not yet established |
+| Destroyer Cult | Destroyer units and the Destroyer madness mechanic. Requires Core-Necrodermis; Necron module optional. | 🔵 Planned | Not yet established |
+| Canoptek Court | New Canoptek constructs under Cryptek command. Requires Core-Necrodermis; Necron module optional. | 🔵 Planned | Not yet established |
+| Tomb questline (name open) | Optional endgame: an awakened tomb spawns a new dynasty to survive or, under a Necron noble, take over. Requires the Necron module. | 🔵 Planned | Not yet established |
 | Aspectus Necrontyr | Necron construction and decor set. Requires Framework only; necrodermis variants with Core-Necrodermis. | 🔵 Planned | Not yet established |
 
 ## Conditional Future Content Modules
 
 | Module | Description | Status | Repository |
 | --- | --- | --- | --- |
-| Adeptus Mechanicus | Potential faction expansion after Undying Legions (Necrons). | 🔵 Conditional; volunteer artists required | Not established |
+| Adeptus Mechanicus | Potential faction expansion after the Necrons. | 🔵 Conditional; volunteer artists required | Not established |
 
-Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+Adeptus Mechanicus is a conditional future faction module, to be considered after the Necrons. Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
 
 ## Collection Summary
 
@@ -98,11 +93,10 @@ Adeptus Mechanicus is a conditional future faction module, to be considered afte
 | --- | ---: |
 | Main Framework | 1 |
 | Existing content modules | 9 |
-| Post-release restoration modules | 1 |
-| Current collection repositories | 11 |
+| Current collection repositories | 10 |
 | Planned additional frameworks | 2 |
 | Planned faction cores | 1 |
-| Planned Necron modules | 4 |
+| Planned Necron modules | 5 |
 | **Planned total (excluding conditional modules)** | **18** |
 | Conditional future content modules | 1 |
 | Potential total if Adeptus Mechanicus proceeds | 19 |

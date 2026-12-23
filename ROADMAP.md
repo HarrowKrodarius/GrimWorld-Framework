@@ -14,7 +14,7 @@ The goal of this project is not simply to update GrimWorld to RimWorld 1.7, but 
 
 The project aims to preserve the original developers' work, restore existing functionality, improve maintainability, support future RimWorld versions and gradually introduce new gameplay opportunities.
 
-The initial development priority is restoring the existing released collection before introducing major new gameplay systems or faction expansions.
+The first priority was restoring the existing released collection. That is done: version 1.0.0 of all ten modules was released on 2026-12-22. New gameplay systems and faction expansions follow from here.
 
 **Restore. Release. Modernize. Expand.**
 
@@ -26,14 +26,30 @@ The initial development priority is restoring the existing released collection b
 | 02 | Initial Steam Workshop release of the restored collection | Version 1.0.0 released 2026-12-22 |
 | 03 | Remaining legacy code modernization and technical debt | Post-release |
 | 04 | Genetics and Constructs Framework: foundational racial, biological and construct-control systems | Planned; first version built with Phase 05 |
-| 05 | Undying Legions restoration, Core-Necrodermis faction core and Necron expansions ([NECRONS.md](NECRONS.md)) | Planned after Phase 02 |
+| 05 | Necrons, built from scratch: Core-Necrodermis faction core, Necron module and expansions ([NECRONS.md](NECRONS.md)) | Planned |
 | 06 | Advanced genetic and biological updates for existing modules | Planned |
 | 07 | Optional Psychic Framework | Planned after genetic updates |
 | 08 | Legacy quest system restoration | Future |
 | 09 | Further faction and gameplay expansions | Long-term |
 | Ongoing | Compatibility, palettes, maintenance and future versions | Continuous |
 
-Framework and Core are the current foundation milestone, not a separate public release phase. Phase 02 follows restoration of the entire initial collection. The exact order of the remaining module migrations is determined by dependencies and complexity. Critical defects may be fixed whenever encountered; general legacy modernization waits until Phase 03.
+Phase numbers group the work; they are not a strict order. Critical defects may be fixed whenever encountered.
+
+### Current Order of Work
+
+Phase 01 and the Phase 02 release are complete. The order from here (decided 2026-12-23):
+
+1. **Open bug fixes**, starting with the lascannon damage bug ([GW-056](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues/26)).
+2. **A smaller content release**, to be announced.
+3. **The Necrons, built from scratch** (Phase 05), together with the first version of the Genetics and Constructs Framework (Phase 04). See [NECRONS.md](NECRONS.md).
+4. **After the first Necron release:** the Primarch Assault port ([GW-063](https://github.com/HarrowKrodarius/Scattered-Sons/issues/2)) and further faction work such as Chaos, depending on how many people are contributing by then.
+
+Planned without a fixed place in this order:
+
+- Rebuild the nine legacy Framework DLLs on .NET 10 ([GW-039](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues/29), Phase 03).
+- Port Hammer's dormant trench generator ([GW-062](https://github.com/HarrowKrodarius/Hammer-of-the-Imperium/issues/2)).
+- Custodes starting scenario ([GW-060](https://github.com/HarrowKrodarius/Talons-of-the-Emperor/issues/2), Phase 09).
+- Architect menu and faction categories ([GW-054](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues/24)).
 
 ## Central Development Infrastructure
 
@@ -67,7 +83,7 @@ The centralized workflow passed controlled live intake testing. Its temporary pu
 
 - [x] GW-047: Implement and validate incremental recovery backups.
 - [x] Complete separately authorized historical backup storage reclamation.
-- [ ] GW-032: Implement safe artifact cleanup after remaining Phase 01 module migrations.
+- [ ] GW-032: Implement safe artifact cleanup (no longer waiting for Phase 01).
 - [ ] GW-048: Local Test Results Database and Reporting (post-Phase 02).
 - [ ] Investigate Git-aware integrity checks and reusable isolated gameplay sessions.
 - [ ] Improve XML validation and release packaging where justified.
@@ -103,7 +119,7 @@ Apply the [repository and file structure standard](#repository-and-file-structur
 
 ### Framework Restoration and Modernization
 
-**Status: Maintained Framework migration and targeted testing accepted; collection release validation pending.**
+**Status: Complete; released as version 1.0.0 on 2026-12-22. Unchecked items below are follow-ups.**
 
 The primary objective is to restore the original GrimWorld Framework and establish a maintainable technical foundation for the continuation.
 
@@ -186,7 +202,7 @@ The primary objective is to restore the original GrimWorld Framework and establi
 - [x] Establish a collection-wide development roadmap.
 - [x] Establish a centralized [mod compatibility list](COMPATIBILITY.md).
 - [x] Establish a centralized [module list](MODULES.md).
-- [x] Establish the [Necron roadmap](NECRONS.md) for Undying Legions, Core-Necrodermis and the Necron expansions.
+- [x] Establish the [Necron roadmap](NECRONS.md) for the Necrons; rewritten as a from-scratch project on 2026-12-23.
 - [x] Publish and verify updated previews for nine existing content modules and the Framework on their development or current branches.
 - [ ] Complete individual contributor attribution review.
 - [ ] Merge completed migration and painter branches into main.
@@ -288,28 +304,26 @@ Additional chapter color palettes and apparel patterns will be developed continu
 
 ### Existing Content Module Restoration (Phase 01)
 
-**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind technically accepted within Phase 01 scope (10/10); all ten remotely staged.**
+**Status: Framework, Core Imperialis, Angels of Death, Aspectus Imperialis, Hammer of the Imperium, Regiments of Renown, Dead Men, Scattered Sons, Talons of the Emperor and Masters of Mankind technically accepted within Phase 01 scope (10/10); all ten released as version 1.0.0 on 2026-12-22.**
 
-The Framework foundation is in place. Development now focuses on restoring and standardizing the existing content modules.
+All ten modules are restored. The unchecked items per module below are known follow-ups, not blockers of the 1.0.0 release.
 
 Each module will retain its independent identity wherever practical.
-
-The exact migration order will be determined by the original dependencies and technical requirements of each module.
 
 ### Module Overview
 
 | Module | Development Status |
 | --- | --- |
-| Core Imperialis | Phase 01 accepted; deferred lifecycle tests documented |
-| Hammer of the Imperium | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Regiments of Renown | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Angels of Death | Phase 01 accepted; staging integrated and published |
-| Aspectus Imperialis | Phase 01 technically accepted; remote staging integration complete |
-| Masters of Mankind | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Scattered Sons | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Talons of the Emperor | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Dead Men | Phase 01 technically accepted with documented limitations; remote staging integration complete |
-| Undying Legions | Separate post-release restoration project |
+| Core Imperialis | Phase 01 accepted, released as 1.0.0 |
+| Hammer of the Imperium | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Regiments of Renown | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Angels of Death | Phase 01 accepted, released as 1.0.0 |
+| Aspectus Imperialis | Phase 01 technically accepted, released as 1.0.0 |
+| Masters of Mankind | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Scattered Sons | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Talons of the Emperor | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Dead Men | Phase 01 technically accepted with documented limitations, released as 1.0.0 |
+| Undying Legions | Not restored; the Necrons are built from scratch (Phase 05) |
 
 ### Core Imperialis
 
@@ -523,8 +537,8 @@ Dead Men will remain an independent module rather than being merged into Regimen
 - [ ] Test WeaponSwitch with and without Combat Extended in consuming modules.
 - [ ] Identify active consumers of ChainProjectiles and CraftingLimit and test where applicable.
 - [ ] Review retained legacy binaries in the context of their consumers.
-- [ ] Verify module dependency relationships.
-- [ ] Verify module load order.
+- [x] Verify module dependency relationships.
+- [x] Verify module load order.
 - [ ] Verify shared Framework functionality.
 - [ ] Verify apparel painting across supported modules.
 - [ ] Verify existing faction generation.
@@ -532,7 +546,7 @@ Dead Men will remain an independent module rather than being merged into Regimen
 - [ ] Test supported module combinations without Combat Extended.
 - [ ] Test supported module combinations with Combat Extended.
 - [ ] Investigate missing textures and definitions.
-- [ ] Investigate save compatibility.
+- [x] Investigate save compatibility.
 - [ ] Resolve critical errors before public release.
 
 Existing features will be restored before introducing major expansions.
@@ -545,9 +559,14 @@ All ten modules are in the [GrimWorld Unofficial collection](https://steamcommun
 
 Versions, tags, package contents and the release procedure follow [RELEASING.md](RELEASING.md).
 
-The first major public release follows Phase 01 restoration and standardization of Framework, Core Imperialis and all eight other existing content modules. Undying Legions is excluded. Publish Framework first, Core second, and dependent modules afterward, subject to individual permission and acceptance checks.
+The release contains Framework, Core Imperialis and the eight other restored content modules. Undying Legions is not part of it.
 
-Major genetics, psychic and quest expansions will not be required for this milestone.
+### Completed Before the Release
+
+- [x] Folder organization of Framework, Core Imperialis, Angels of Death and Aspectus Imperialis (GW-052).
+- [x] Base game, DLC and Vehicle Framework compatibility audit (GW-053).
+- [x] Combat Extended compatibility pass, with documented limitations (GW-057).
+- [x] [FSF] Complex Jobs support, with documented limitations (GW-059).
 
 ### Release Preparation
 
@@ -561,7 +580,7 @@ Major genetics, psychic and quest expansions will not be required for this miles
 - [ ] Complete individual contributor attribution.
 - [ ] Review third-party components, retained assemblies, assets and intellectual property requirements.
 - [x] Establish the dedicated GrimWorld Discord community before Workshop publication.
-- [ ] Configure Discord rules, permissions, moderation, announcements, support and contributor/tester channels.
+- [x] Configure Discord rules, permissions, moderation, announcements, support and contributor/tester channels.
 - [ ] Verify the Discord invitation and link community documentation, GitHub and Workshop pages.
 - [x] Finalize README files.
 - [ ] Finalize NOTICE files.
@@ -606,7 +625,9 @@ Public distribution remains subject to applicable licensing and redistribution p
 
 **Status: Post-release**
 
-After the restored collection has been released, review remaining binary-only components, their actual consumers and overlapping maintained functionality. Reconstruct or consolidate where justified and permitted, preserve original identities and gameplay, and validate migration and save compatibility. The nine current Framework legacy assemblies (including GW_ApparelRestriction) are not automatic release blockers. Prioritize actual defects during Phase 01; defer nonessential refactoring, technical debt and broad modernization until this phase.
+After the restored collection has been released, review remaining binary-only components, their actual consumers and overlapping maintained functionality. Reconstruct or consolidate where justified and permitted, preserve original identities and gameplay, and validate migration and save compatibility. The nine current Framework legacy assemblies (including GW_ApparelRestriction) still work and were not release blockers.
+
+- [ ] Rebuild the nine legacy Framework DLLs on .NET 10 ([GW-039](https://github.com/HarrowKrodarius/GrimWorld-Framework/issues/29)).
 
 ## Phase 04 - Genetics and Constructs Framework
 
@@ -614,7 +635,7 @@ After the restored collection has been released, review remaining binary-only co
 
 Develop a separate GrimWorld Genetics and Constructs Framework providing reusable racial, biological, genetic and construct-control functionality. Genetics and construct control are one framework because both build on Biotech mechanics (decided 2026-12-19).
 
-The first version is built during the Undying Legions restoration (Phase 05, shared extraction), from the generic parts of the original Necron code. See [NECRONS.md](NECRONS.md#shared-extraction-and-genetics-and-constructs).
+The first version is written new, as step 2 of the Necron project (Phase 05). It contains no code from the original Undying Legions module. See [NECRONS.md](NECRONS.md#genetics-and-constructs-shared-framework).
 
 The framework will make use of established technologies such as Biotech and, where appropriate, Humanoid Alien Races.
 
@@ -647,23 +668,23 @@ The objective is to avoid unnecessarily reinventing existing modding frameworks 
 - [ ] Establish conditional module content loading.
 - [ ] Establish reusable genetic and racial APIs.
 - [ ] Establish optional Combat Extended integration.
-- [ ] Implement the minimum functionality required by Undying Legions.
-- [ ] Replace hard-wired immunity patches with 1.7 GeneDef fields where vanilla covers them.
+- [ ] Implement the minimum functionality required by the Necrons.
+- [ ] Use 1.7 GeneDef fields for physical immunities where vanilla covers them, and code only for the rest.
 - [ ] Provide a generic resource need configured in XML (Necron necrodermis becomes one configuration).
-- [ ] Merge the gene-driven apparel allowlist with Framework's `GW_ApparelRestriction`.
+- [ ] Use Framework's `GW_ApparelRestriction` for race equipment limits where it fits, instead of a second system.
 - [ ] Complete initial framework testing.
 
 The initial Genetics and Constructs Framework will focus on foundational functionality rather than a complete overhaul of every GrimWorld faction.
 
 ### Shared Construct Control
 
-The generic part of the original Necron "Nech" system (about 60% of it) becomes shared construct control, renamed from its Necron names. Necron-only parts (Canoptek policies, Scarab and Spyder, gauss recharge, Monolith summoning) stay in Core-Necrodermis.
+Construct control is written new, with Biotech's mechanitor system as the starting point. Necron-only behaviour (Canoptek repair and salvage, gauss energy) belongs in Core-Necrodermis.
 
 - [ ] Construct controller and command bandwidth.
 - [ ] Losing control of constructs.
 - [ ] Control groups and work modes.
 - [ ] Construct command panel.
-- [ ] Shared "turn a prisoner into a construct" conversion, for Necron Vekh thralls and future Adeptus Mechanicus servitors.
+- [ ] Shared "turn a prisoner into a construct" conversion, for Necrons and future Adeptus Mechanicus servitors.
 
 ### Advanced Biological Systems
 
@@ -682,86 +703,44 @@ These systems may be introduced in later development milestones:
 
 Actual faction-specific genes, xenotypes and biological mechanics will remain inside their respective content modules.
 
-## Phase 05 - Undying Legions
+## Phase 05 - Necrons (built from scratch)
 
-**Status: Post-release restoration project; plan accepted 2026-12-19**
+**Status: Planned; rewritten as a from-scratch project on 2026-12-23**
 
-Restore the original GrimWorld Necron module, establish its own Necron faction core and extend it through separate optional expansions. The detailed plan, diagrams and decisions are in [NECRONS.md](NECRONS.md).
+Build a new Necron faction core, a new Necron module and separate optional expansions. The detailed plan, diagrams and decisions are in [NECRONS.md](NECRONS.md).
 
-The first objective is to restore what already exists. New Necron content follows only after the restored module is complete.
+The Necrons are not a restoration. The earlier plan to restore the original team's Undying Legions module was dropped on 2026-12-23, and none of its code, definitions, texts, names or art is used.
 
-Necron content follows the faction-core rule: it requires Framework, the Genetics and Constructs Framework and the new **Core-Necrodermis** faction core, and never Core Imperialis. All Necron modules support RimWorld 1.7 only; Undying Legions was never released and gets no 1.6 version.
+Necron content follows the faction-core rule: it requires Framework, the Genetics and Constructs Framework and the new **Core-Necrodermis** faction core, and never Core Imperialis. All Necron modules support RimWorld 1.7 only. The name of the Necron module is still open.
 
-Original repository:
+### Build Order
 
-https://github.com/GrimWorld-40-000/Undying-Legions
-
-### Source and Development Audit
-
-- [x] Inventory original source projects.
-- [x] Inventory original compiled assemblies.
-- [x] Inventory existing textures and assets.
-- [x] Inventory existing XML definitions.
-- [x] Investigate original development history.
-- [x] Identify unfinished or disabled functionality.
-- [x] Identify original module dependencies.
-- [x] Trial-compile the original source for .NET 10 against RimWorld 1.7 (0 errors; all 128 Harmony targets exist).
-- [ ] Verify original contributor attribution.
-- [ ] Verify redistribution permissions.
-
-The audit was a read-only source inspection and trial build; nothing has been run in RimWorld 1.7 yet.
-
-### Restoration Phases
-
-- [ ] A: Port Undying Legions to RimWorld 1.7 and .NET 10 as-is, in the standard 1.7 layout, and record today's behaviour as a gameplay checklist.
-- [ ] B: Rebuild the nine binary-only Framework legacy assemblies on .NET 10 (alongside A).
-- [ ] C: Move generic code into Framework and the Genetics and Constructs Framework.
-- [ ] D: Establish Core-Necrodermis and split Undying Legions into a content module on top of it.
-- [ ] E: Complete content: research tree, Monolith recipes, missing icons, Cryptek Arcana specialisations, kidnap conversion, the mech-to-humanlike end state per unit, and removal of the cut Destroyer and Praetorian leftovers.
-- [ ] F: Freeze class and def names, add Combat Extended patches and prepare the Workshop release.
-
-### Existing Gameplay Systems
-
-The audit confirmed functionality related to:
-
-- Necrodermis.
-- Reanimation and reconstruction.
-- Alternative Necron physiology.
-- Environmental resistance and EMP interactions.
-- Stasis crypts.
-- Gauss weapon energy mechanics.
-- Deathmarks.
-- Flayed Ones.
-- Canoptek Scarabs.
-- Canoptek Spyders.
-- Necron command hierarchy (Nech construct control).
-- Custom faction and raid behavior.
-- Mindshackle artifacts.
-- Transdimensional mechanics.
-
-Their runtime behaviour must still be verified in RimWorld 1.7 during Phase A.
+- [ ] 1: Clean start: names, package IDs, definition prefix, empty repositories and the art list (GW-041).
+- [ ] 2: First version of the Genetics and Constructs Framework, written new (GW-040, Phase 04).
+- [ ] 3: First version of Core-Necrodermis: Necron body, necrodermis, reanimation, gauss weapons base and Canoptek Scarab (GW-067).
+- [ ] 4: First version of the Necron module: faction, Warrior, Immortal, Overlord, weapons, stasis crypt, Monolith, research and raids (GW-068).
+- [ ] 5: First release, with Combat Extended patches and frozen class and definition names (GW-069).
 
 ### Compatibility and Release
 
-- [ ] Verify Genetics and Constructs Framework and Core-Necrodermis integration.
+- [ ] Write an interactive gameplay checklist for each step's new content.
 - [ ] Verify save and load functionality.
-- [ ] Verify existing combat and equipment systems.
 - [ ] Add Combat Extended compatibility inside the module, behind a CE check.
-- [ ] Complete regression testing.
+- [ ] Record the maker and terms of every asset in NOTICE.md.
 - [ ] Document known limitations.
-- [ ] Prepare an initial public release where permissions allow.
 
 ### Necron Expansions
 
-After the Undying Legions release, Necron content grows through separate optional modules, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md) for units, waves and designs.
+After the first Necron release, Necron content grows through more units and separate optional modules, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md) for units, waves and designs.
 
-- [ ] Necron vehicles inside Undying Legions and Core-Necrodermis (optional Vehicle Framework folders); can start once Core-Necrodermis exists.
+- [ ] Roster waves 2 and 3 of the Necron module, including Crypteks with their Arcana.
+- [ ] Necron vehicles inside the Necron module and Core-Necrodermis (optional Vehicle Framework folders); can start once Core-Necrodermis exists.
 - [ ] Aspectus Necrontyr: Necron construction and decor set on Framework only; can start at any time.
 - [ ] Destroyer Cult: Destroyer units and the Destroyer madness mechanic.
 - [ ] Canoptek Court: new Canoptek constructs under Cryptek command.
 - [ ] Tomb questline: optional endgame where an awakened tomb spawns a new dynasty that the colony must survive or, under a Necron noble, take over (module name open).
 
-Art production is deferred until artists are available. Vanilla placeholders are used only in test builds.
+All Necron art is new or used with clear permission from its maker. Vanilla placeholders are used only in test builds.
 
 ## Phase 06 - Advanced Genetics and Biological Overhauls
 
@@ -990,8 +969,8 @@ Following restoration of the existing collection and establishment of the additi
 - Additional Space Marine chapters.
 - Additional Imperial Guard regiments.
 - Expanded Death Korps of Krieg content.
-- Additional Custodes content.
-- Expanded Chaos content.
+- Additional Custodes content, starting with a Custodes starting scenario ([GW-060](https://github.com/HarrowKrodarius/Talons-of-the-Emperor/issues/2)).
+- Expanded Chaos content, after the first Necron release.
 - Further Necron content beyond the expansions planned in Phase 05 ([NECRONS.md](NECRONS.md)).
 - New Xenos factions.
 - Additional weapons and equipment.
@@ -1002,9 +981,9 @@ Following restoration of the existing collection and establishment of the additi
 
 ### Conditional future module: Adeptus Mechanicus
 
-Adeptus Mechanicus is a conditional future faction module, to be considered after Undying Legions (Necrons). Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
+Adeptus Mechanicus is a conditional future faction module, to be considered after the Necrons. Development depends on recruiting volunteer artists and applicable permissions. No repository, implementation scope or release date is committed. Framework and Core Imperialis would be required; other dependencies remain to be evaluated. It is not part of Phase 01 restoration or Phase 02 release.
 
-Servitors would use the shared construct control of the Genetics and Constructs Framework, including a research-gated prisoner option to turn a prisoner into a servitor (idea recorded 2026-12-19), the same shared conversion that Undying Legions uses for Vekh thralls.
+Servitors would use the shared construct control of the Genetics and Constructs Framework, including a research-gated prisoner option to turn a prisoner into a servitor (idea recorded 2026-12-19), the same shared conversion the Necrons can use.
 
 ### Potential Gameplay Expansions
 
@@ -1041,7 +1020,7 @@ Framework remains independently loadable with Harmony. Core Imperialis requires 
 
 ### Faction Cores
 
-Core Imperialis is Imperium-only. Each non-Imperial race gets its own faction core instead of a shared xenos core (decided 2026-12-18), and its content modules require Framework and that faction core rather than Core Imperialis. The first is **Core-Necrodermis** for the Necrons (Phase 05), which holds Necron-wide code, base definitions, shared textures and Necron vehicle infrastructure. A future Core-Chaos is planned for Chaos modules; Sabbat's Blight and the future Chaos Space Marines module keep Core Imperialis as an exception because they build on Imperial definitions.
+Core Imperialis is Imperium-only. Each non-Imperial race gets its own faction core instead of a shared xenos core (decided 2026-12-18), and its content modules require Framework and that faction core rather than Core Imperialis. The first is **Core-Necrodermis** for the Necrons (Phase 05), which holds Necron-wide code, base definitions, shared textures and Necron vehicle infrastructure. A Core-Chaos may follow later as an optional addition. Chaos Space Marine content keeps requiring Core Imperialis as an exception, because it builds on Imperial definitions.
 
 ### Genetics and Constructs Framework
 
@@ -1062,7 +1041,7 @@ Individual content modules will provide their own race-specific and faction-spec
 
 Genetic content will be conditionally loaded when the Genetics and Constructs Framework is active.
 
-Certain modules, including the planned Undying Legions continuation, may require foundational Genetics and Constructs Framework functionality from their initial release.
+Certain modules, including the planned Necron modules, may require foundational Genetics and Constructs Framework functionality from their initial release.
 
 ### Psychic Framework
 
@@ -1091,7 +1070,7 @@ Individual content modules will provide their own faction-specific psychic conte
 | Scattered Sons | Required | Required | To be evaluated | To be evaluated |
 | Talons of the Emperor | Required | Required | Optional integration | As applicable |
 | Dead Men | Required | Required | As applicable | As applicable |
-| Undying Legions | Required | — (Core-Necrodermis instead) | Required | Optional integration |
+| Necron module (planned, name open) | Required | — (Core-Necrodermis instead) | Required | Optional integration |
 | Core-Necrodermis (planned) | Required | — | Required | To be evaluated |
 | Necron expansions (planned) | Required | — (Core-Necrodermis instead) | Required | To be evaluated |
 | Aspectus Necrontyr (planned) | Required | — | — | — |
@@ -1286,23 +1265,23 @@ Targeted validation does not waive applicable safety requirements, recovery guar
 
 - [ ] Establish consistent branching across repositories.
 - [x] Establish release versioning conventions ([RELEASING.md](RELEASING.md)).
-- [ ] Establish GitHub issue reporting templates.
-- [ ] Establish contributor documentation.
+- [x] Establish GitHub issue reporting templates.
+- [x] Establish contributor documentation.
 - [x] Establish Framework build verification and isolated runtime diagnostics; extend as needed.
 - [ ] Investigate automated XML validation.
 - [ ] Investigate automated release packaging.
-- [ ] Establish consistent module changelogs.
+- [x] Establish consistent module changelogs.
 - [ ] Establish development and release testing procedures.
 
 ### Development Tooling Backlog
 
-GW-004 is complete. GW-051 reconciles documentation and branch history before GW-005. Six Phase 01 modules remain awaiting technical migration; consult the Development Board for current task status.
+All Phase 01 module migrations are complete; consult the Development Board for current task status.
 
 - [x] RuntimeTestRunner - Feature: Incremental Recovery Backups (GW-047).
 - [x] RuntimeTestRunner - Maintenance: Historical Backup Storage Reclamation.
 - [ ] RuntimeTestRunner - Feature: Automatic Artifact Cleanup (GW-032; deferred).
 
-GW-032 automatic artifact cleanup remains deferred until the remaining Phase 01 module migrations are completed. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
+GW-032 automatic artifact cleanup was deferred until the Phase 01 module migrations were completed. They are, so it can now be scheduled. Its approved retention policy requires both expiration conditions: keep at least the latest three successful recovery references and a minimum age of seven days before expiration. Keep the latest three previous verified build recovery distributions. Cleanup of successful-run caches and verified temporary compilation outputs must follow successful operations and verified ownership. Failed/interrupted runs, explicit pins, acceptance evidence, protected distributions, historical versions and unknown artifacts remain protected. Require dependency-aware preview, explicit review for manual retirement, and safe retirement of obsolete synthetic fixtures without losing authoritative evidence. No automatic expiration or object garbage collection is implemented. The one-time historical reclamation is an explicit exception for the approved redundant payloads only, including failed-run payload copies; it does not change this policy.
 
 - [ ] RuntimeTestRunner - Feature: Local Test Results Database and Reporting (GW-048).
 
