@@ -3,6 +3,21 @@
 Player-facing changes to GrimWorld Framework (GrimWorld Unofficial). Versions follow the
 [release standard](https://github.com/HarrowKrodarius/GrimWorld-Framework/blob/staging/RELEASING.md).
 
+## 1.0.1 - tbd
+
+First release of the unofficial continuation, for RimWorld 1.7. It continues the
+original GrimWorld Team's last 1.6 version.
+
+
+### Fixes
+
+- Added a fallback in case there is no pallete assigned to pawns
+
+### Not active
+
+- The original parent-faction and Deathwatch quest system. Its source is kept for later.
+
+
 ## 1.0.0 - 2026-12-22
 
 First release of the unofficial continuation, for RimWorld 1.7. It continues the

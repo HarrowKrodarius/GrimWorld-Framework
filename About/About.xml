@@ -3,7 +3,7 @@
   <name>GrimWorld 40,000 - Framework [Unofficial Continuation]</name>
   <author>Harrow Krodarius &amp; Original GrimWorld Team</author>
   <packageId>Grimworld.Framework</packageId>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.0.1</modVersion>
   <url>https://github.com/HarrowKrodarius/GrimWorld-Framework</url>
   <modIconPath IgnoreIfNoMatchingField="True">UI/GrimWorldFrameworkModIcon</modIconPath>
 
