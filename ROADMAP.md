@@ -26,7 +26,7 @@ The first priority was restoring the existing released collection. That is done:
 | 02 | Initial Steam Workshop release of the restored collection | Version 1.0.0 released 2026-12-22 |
 | 03 | Remaining legacy code modernization and technical debt | Post-release |
 | 04 | Genetics and Constructs Framework: foundational racial, biological and construct-control systems | Planned; first version built with Phase 05 |
-| 05 | Necrons, built from scratch: Core-Necrodermis faction core, Necron module and expansions ([NECRONS.md](NECRONS.md)) | Planned |
+| 05 | Necrons, built from scratch: Core-Necrodermis faction core, Legions Awakened and expansions ([NECRONS.md](NECRONS.md)) | Planned |
 | 06 | Advanced genetic and biological updates for existing modules | Planned |
 | 07 | Optional Psychic Framework | Planned after genetic updates |
 | 08 | Legacy quest system restoration | Future |
@@ -707,18 +707,18 @@ Actual faction-specific genes, xenotypes and biological mechanics will remain in
 
 **Status: Planned; rewritten as a from-scratch project on 2026-12-23**
 
-Build a new Necron faction core, a new Necron module and separate optional expansions. The detailed plan, diagrams and decisions are in [NECRONS.md](NECRONS.md).
+Build a new Necron faction core, a new Necron module named **Legions Awakened** and separate optional expansions. The detailed plan, diagrams and decisions are in [NECRONS.md](NECRONS.md).
 
 The Necrons are not a restoration. The earlier plan to restore the original team's Undying Legions module was dropped on 2026-12-23, and none of its code, definitions, texts, names or art is used.
 
-Necron content follows the faction-core rule: it requires Framework, the Genetics and Constructs Framework and the new **Core-Necrodermis** faction core, and never Core Imperialis. All Necron modules support RimWorld 1.7 only. The name of the Necron module is still open.
+Necron content follows the faction-core rule: it requires Framework, the Genetics and Constructs Framework and the new **Core-Necrodermis** faction core, and never Core Imperialis. All Necron modules support RimWorld 1.7 only.
 
 ### Build Order
 
-- [ ] 1: Clean start: names, package IDs, definition prefix, empty repositories and the art list (GW-041).
+- [ ] 1: Clean start: package IDs, definition prefix, empty repositories and the art list (GW-041).
 - [ ] 2: First version of the Genetics and Constructs Framework, written new (GW-040, Phase 04).
 - [ ] 3: First version of Core-Necrodermis: Necron body, necrodermis, reanimation, gauss weapons base and Canoptek Scarab (GW-067).
-- [ ] 4: First version of the Necron module: faction, Warrior, Immortal, Overlord, weapons, stasis crypt, Monolith, research and raids (GW-068).
+- [ ] 4: First version of Legions Awakened: faction, Warrior, Immortal, Overlord, weapons, stasis crypt, Monolith, research and raids (GW-068).
 - [ ] 5: First release, with Combat Extended patches and frozen class and definition names (GW-069).
 
 ### Compatibility and Release
@@ -733,8 +733,8 @@ Necron content follows the faction-core rule: it requires Framework, the Genetic
 
 After the first Necron release, Necron content grows through more units and separate optional modules, each shipping as its art becomes available. See [NECRONS.md](NECRONS.md) for units, waves and designs.
 
-- [ ] Roster waves 2 and 3 of the Necron module, including Crypteks with their Arcana.
-- [ ] Necron vehicles inside the Necron module and Core-Necrodermis (optional Vehicle Framework folders); can start once Core-Necrodermis exists.
+- [ ] Roster waves 2 and 3 of Legions Awakened, including Crypteks with their Arcana.
+- [ ] Necron vehicles inside Legions Awakened and Core-Necrodermis (optional Vehicle Framework folders); can start once Core-Necrodermis exists.
 - [ ] Aspectus Necrontyr: Necron construction and decor set on Framework only; can start at any time.
 - [ ] Destroyer Cult: Destroyer units and the Destroyer madness mechanic.
 - [ ] Canoptek Court: new Canoptek constructs under Cryptek command.
@@ -1070,7 +1070,7 @@ Individual content modules will provide their own faction-specific psychic conte
 | Scattered Sons | Required | Required | To be evaluated | To be evaluated |
 | Talons of the Emperor | Required | Required | Optional integration | As applicable |
 | Dead Men | Required | Required | As applicable | As applicable |
-| Necron module (planned, name open) | Required | — (Core-Necrodermis instead) | Required | Optional integration |
+| Legions Awakened (planned) | Required | — (Core-Necrodermis instead) | Required | Optional integration |
 | Core-Necrodermis (planned) | Required | — | Required | To be evaluated |
 | Necron expansions (planned) | Required | — (Core-Necrodermis instead) | Required | To be evaluated |
 | Aspectus Necrontyr (planned) | Required | — | — | — |

@@ -69,14 +69,14 @@ these frameworks depending on their functionality. The collection keeps at most 
 
 ## Planned Necron Modules
 
-The Necrons are built from scratch. The original team's Undying Legions module is not restored, and none of its content is used. The Necron module comes first; the others are optional and ship as their art becomes available. See [NECRONS.md](NECRONS.md).
+The Necrons are built from scratch. The original team's Undying Legions module is not restored, and none of its content is used. Legions Awakened comes first; the others are optional and ship as their art becomes available. See [NECRONS.md](NECRONS.md).
 
 | Module | Description | Status | Repository |
 | --- | --- | --- | --- |
-| Necron module (name open) | New Necron faction: units, weapons, buildings, research and raids. RimWorld 1.7 only. Requires Framework, the Genetics and Constructs Framework and Core-Necrodermis. | 🔵 Planned (Phase 05) | Not yet established |
-| Destroyer Cult | Destroyer units and the Destroyer madness mechanic. Requires Core-Necrodermis; Necron module optional. | 🔵 Planned | Not yet established |
-| Canoptek Court | New Canoptek constructs under Cryptek command. Requires Core-Necrodermis; Necron module optional. | 🔵 Planned | Not yet established |
-| Tomb questline (name open) | Optional endgame: an awakened tomb spawns a new dynasty to survive or, under a Necron noble, take over. Requires the Necron module. | 🔵 Planned | Not yet established |
+| Legions Awakened | The Necron module, a new faction: units, weapons, buildings, research and raids. RimWorld 1.7 only. Requires Framework, the Genetics and Constructs Framework and Core-Necrodermis. | 🔵 Planned (Phase 05) | [Repository](https://github.com/HarrowKrodarius/Legions-Awakened) |
+| Destroyer Cult | Destroyer units and the Destroyer madness mechanic. Requires Core-Necrodermis; Legions Awakened optional. | 🔵 Planned | Not yet established |
+| Canoptek Court | New Canoptek constructs under Cryptek command. Requires Core-Necrodermis; Legions Awakened optional. | 🔵 Planned | Not yet established |
+| Tomb questline (name open) | Optional endgame: an awakened tomb spawns a new dynasty to survive or, under a Necron noble, take over. Requires Legions Awakened. | 🔵 Planned | Not yet established |
 | Aspectus Necrontyr | Necron construction and decor set. Requires Framework only; necrodermis variants with Core-Necrodermis. | 🔵 Planned | Not yet established |
 
 ## Conditional Future Content Modules

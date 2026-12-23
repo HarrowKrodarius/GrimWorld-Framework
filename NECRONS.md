@@ -40,7 +40,7 @@ flowchart BT
     FW["GrimWorld Framework<br/>(exists)"]
     GC["Genetics and Constructs<br/>(new framework, Biotech)"]
     CN["Core-Necrodermis<br/>(new Necron faction core)"]
-    NM["Necron module<br/>(new, name open)"]
+    NM["Legions Awakened<br/>(new Necron module)"]
     DC["Destroyer Cult<br/>(new)"]
     CC["Canoptek Court<br/>(new)"]
     TQ["Tomb questline<br/>(new, name open)"]
@@ -61,10 +61,10 @@ flowchart BT
 | --- | --- | --- | --- |
 | Genetics and Constructs | to be assigned | Framework, Biotech | - |
 | Core-Necrodermis | to be assigned | Framework, Genetics and Constructs | Vehicle Framework |
-| Necron module (name open) | to be assigned, not the original's | Core-Necrodermis and its requirements | Vehicle Framework, Combat Extended |
-| Destroyer Cult | to be assigned | Core-Necrodermis | Necron module |
-| Canoptek Court | to be assigned | Core-Necrodermis | Necron module |
-| Tomb questline (name open) | to be assigned | Necron module | Aspectus Necrontyr |
+| Legions Awakened | `Grimworld.LegionsAwakened` (proposed) | Core-Necrodermis and its requirements | Vehicle Framework, Combat Extended |
+| Destroyer Cult | to be assigned | Core-Necrodermis | Legions Awakened |
+| Canoptek Court | to be assigned | Core-Necrodermis | Legions Awakened |
+| Tomb questline (name open) | to be assigned | Legions Awakened | Aspectus Necrontyr |
 | Aspectus Necrontyr | `Grimworld.AspectusNecrontyr` | Framework | Core-Necrodermis, Royalty |
 
 All Necron modules are **RimWorld 1.7 only**. Vanilla Expanded Framework becomes a requirement only if a feature really needs it.
@@ -76,7 +76,7 @@ flowchart TD
     S1["1: Clean start"]
     S2["2: Genetics and Constructs<br/>first version"]
     S3["3: Core-Necrodermis<br/>first version"]
-    S4["4: Necron module<br/>first version"]
+    S4["4: Legions Awakened<br/>first version"]
     S5["5: First release"]
     V["Necron vehicles"]
     AN["Aspectus Necrontyr<br/>(can start any time)"]
@@ -98,8 +98,8 @@ flowchart TD
 | --- | --- | --- | --- |
 | 1: Clean start | GW-041 | Names, package IDs, definition prefix, empty repositories in the standard 1.7 layout, and the art list for the first version | Empty modules load in the right order and the art list is ready for artists |
 | 2: Genetics and Constructs | GW-040 | The shared framework, written new: a resource need, construct control and gene helpers, only as far as step 3 needs them | It loads with only Framework and Biotech, and a test pawn uses each part |
-| 3: Core-Necrodermis | GW-067 | The Necron body, necrodermis, reanimation, gauss weapons base and Canoptek Scarab | A spawned test Necron lives, falls and gets back up without the Necron module |
-| 4: Necron module | GW-068 | Faction, Warrior, Immortal, Overlord, their weapons, stasis crypt, Monolith, research and raids | A colony can fight Necrons and play as Necrons from start to late game |
+| 3: Core-Necrodermis | GW-067 | The Necron body, necrodermis, reanimation, gauss weapons base and Canoptek Scarab | A spawned test Necron lives, falls and gets back up without Legions Awakened |
+| 4: Legions Awakened | GW-068 | Faction, Warrior, Immortal, Overlord, their weapons, stasis crypt, Monolith, research and raids | A colony can fight Necrons and play as Necrons from start to late game |
 | 5: First release | GW-069 | Combat Extended patches, frozen names, Workshop pages | The three modules are public |
 
 Every step ends with a clean startup run and an interactive gameplay checklist written for the new content. Class and definition names are frozen in step 5, because renaming them after release breaks saves.
@@ -112,7 +112,7 @@ The nine legacy Framework DLLs (GW-039) are a separate maintenance task. The Nec
 - [ ] 1: Write the art list for the first version.
 - [ ] 2: Build the first version of Genetics and Constructs.
 - [ ] 3: Build the first version of Core-Necrodermis.
-- [ ] 4: Build the first version of the Necron module.
+- [ ] 4: Build the first version of Legions Awakened.
 - [ ] 5: Freeze names, add Combat Extended patches and release.
 
 ## Systems to build
@@ -138,7 +138,7 @@ Each row says what the system has to do. How it is written is decided when it is
 | Gauss weapons | Weapons that strip armour and flesh, with their own energy instead of ammunition | Vanilla projectiles, damage and hediff definitions |
 | Canoptek Scarab | A small construct that repairs Necrons and buildings and breaks down scrap | The shared construct control |
 
-### Necron module
+### Legions Awakened (the Necron module)
 
 | System | What it has to do | RimWorld starting point |
 | --- | --- | --- |
@@ -154,16 +154,16 @@ Every unit is new: its own definitions, stats, abilities and art. The first vers
 
 | Unit | Module | Role | Wave |
 | --- | --- | --- | --- |
-| Necron Warrior | Necron module | Slow line infantry with a gauss flayer | First version |
-| Immortal | Necron module | Tougher infantry with a gauss blaster or tesla carbine | First version |
-| Overlord | Necron module | Noble leader and construct controller with a warscythe | First version |
+| Necron Warrior | Legions Awakened | Slow line infantry with a gauss flayer | First version |
+| Immortal | Legions Awakened | Tougher infantry with a gauss blaster or tesla carbine | First version |
+| Overlord | Legions Awakened | Noble leader and construct controller with a warscythe | First version |
 | Canoptek Scarab | Core-Necrodermis | Repair and salvage construct | First version |
-| Cryptek | Necron module | Specialist with one [Arcana](#cryptek-arcana) | 2 |
-| Lychguard | Necron module | Bodyguard with a warscythe, or a sword and shield | 2 |
-| Deathmark | Necron module | Sniper that marks one target and arrives by surprise | 2 |
-| Flayed One | Necron module | Melee stalker, also as a hostile faction of its own | 3 |
-| Cryptothrall | Necron module | Bodyguard of a Cryptek | 3 |
-| Canoptek Spyder | Necron module | Large construct that makes and repairs Scarabs | 3 |
+| Cryptek | Legions Awakened | Specialist with one [Arcana](#cryptek-arcana) | 2 |
+| Lychguard | Legions Awakened | Bodyguard with a warscythe, or a sword and shield | 2 |
+| Deathmark | Legions Awakened | Sniper that marks one target and arrives by surprise | 2 |
+| Flayed One | Legions Awakened | Melee stalker, also as a hostile faction of its own | 3 |
+| Cryptothrall | Legions Awakened | Bodyguard of a Cryptek | 3 |
+| Canoptek Spyder | Legions Awakened | Large construct that makes and repairs Scarabs | 3 |
 | Skorpekh Destroyer | Destroyer Cult | Fast melee shock trooper that leaps in | MVP |
 | Lokhust Destroyer | Destroyer Cult | Hovering, fast ranged gun platform | MVP |
 | Lokhust Heavy Destroyer | Destroyer Cult | Slow anti-armour and anti-building | 2 |
@@ -195,7 +195,7 @@ flowchart TD
 
 ## Destroyer Cult
 
-A separate content module on Framework, Genetics and Constructs, and Core-Necrodermis. The Necron module is optional: when loaded, a patch adds Destroyers to the Necron raid groups. It comes after the first release, because it builds on the final Genetics and Constructs and Core-Necrodermis class names.
+A separate content module on Framework, Genetics and Constructs, and Core-Necrodermis. Legions Awakened is optional: when loaded, a patch adds Destroyers to the Necron raid groups. It comes after the first release, because it builds on the final Genetics and Constructs and Core-Necrodermis class names.
 
 Gauss weapons and reanimation come from Core-Necrodermis. Leaps, burrowing, auras and multi-shot attacks start from vanilla or GrimWorld Framework parts where those fit. The one big new system is Destroyer madness:
 
@@ -218,7 +218,7 @@ flowchart LR
 
 ## Canoptek Court
 
-A separate content module on Framework, Genetics and Constructs, and Core-Necrodermis, with the Necron module optional. Every new construct is under a Cryptek's or Overlord's command and uses the shared construct control. With the right research, a Cryptek colonist calls in constructs at the Monolith. Enemy Courts arrive as a raid group of a Cryptek with constructs. It needs the Cryptek from roster wave 2.
+A separate content module on Framework, Genetics and Constructs, and Core-Necrodermis, with Legions Awakened optional. Every new construct is under a Cryptek's or Overlord's command and uses the shared construct control. With the right research, a Cryptek colonist calls in constructs at the Monolith. Enemy Courts arrive as a raid group of a Cryptek with constructs. It needs the Cryptek from roster wave 2.
 
 - [ ] MVP: Canoptek Wraith and Canoptek Reanimator.
 - [ ] Wave 2: Canoptek Doomstalker.
@@ -226,7 +226,7 @@ A separate content module on Framework, Genetics and Constructs, and Core-Necrod
 
 ## Necron vehicles
 
-Vehicles follow the suite pattern rather than becoming an expansion: shared infrastructure in Core-Necrodermis, vehicles in the Necron module, each in an optional `1.7/Mods/Vehicles` folder (Vehicle Framework) with textures in `Common/Mods/Vehicles`. Core Imperialis vehicle infrastructure is not reused, because Necron content must not need Core Imperialis.
+Vehicles follow the suite pattern rather than becoming an expansion: shared infrastructure in Core-Necrodermis, vehicles in Legions Awakened, each in an optional `1.7/Mods/Vehicles` folder (Vehicle Framework) with textures in `Common/Mods/Vehicles`. Core Imperialis vehicle infrastructure is not reused, because Necron content must not need Core Imperialis.
 
 ```mermaid
 flowchart LR
@@ -236,7 +236,7 @@ flowchart LR
         I3["Living-metal self-repair comp"]
         I4["Vehicle research and NonCE ammo"]
     end
-    subgraph NM["Necron module: 1.7/Mods/Vehicles"]
+    subgraph NM["Legions Awakened: 1.7/Mods/Vehicles"]
         V1["Ghost Ark, Annihilation Barge"]
         V2["Command Barge, Doomsday Ark"]
         V3["Night Scythe, Doom Scythe"]
@@ -275,7 +275,7 @@ The module can start at any time; only its necrodermis variants wait for Core-Ne
 
 ## Endgame questline: the awakening tomb
 
-An optional endgame that starts only if the player explores a Necron tomb and wakes it. A colony no Necron noble leads has to survive the dynasty; a colony a Necron noble leads can take it over. It ships as its own module that requires the Necron module (name still open), after roster waves 2 and 3, and it can be switched off in the mod settings. The design follows Necron lore as closely as possible.
+An optional endgame that starts only if the player explores a Necron tomb and wakes it. A colony no Necron noble leads has to survive the dynasty; a colony a Necron noble leads can take it over. It ships as its own module that requires Legions Awakened (its own name is still open), after roster waves 2 and 3, and it can be switched off in the mod settings. The design follows Necron lore as closely as possible.
 
 ```mermaid
 flowchart TD
@@ -423,6 +423,7 @@ Decided by the maintainer:
 | Date | Decision |
 | --- | --- |
 | 2026-12-23 | The Necrons are built from scratch. The restoration of the original Undying Legions module is dropped and none of its content is used |
+| 2026-12-23 | The Necron module is named **Legions Awakened** |
 | 2026-12-23 | Order: open bug fixes, then one smaller content release, then the Necrons |
 | 2026-12-20 | Tombs are generated from vanilla pieces first and from Aspectus Necrontyr pieces once it exists |
 | 2026-12-19 | Genetics and Constructs is one separate mod on Framework (Biotech-based): gene, need and biology toolkit plus shared construct control |
@@ -436,12 +437,12 @@ Decided by the maintainer:
 | 2026-12-19 | Vehicles follow the suite pattern with gauss-core fuel and self-repair; MVP Ghost Ark and Annihilation Barge |
 | 2026-12-19 | The construction set is a separate decor module named Aspectus Necrontyr, on Framework only |
 | 2026-12-19 | Placeholder art: vanilla stand-ins only in test builds; releases may reuse finished Necron art as a flagged placeholder |
-| 2026-12-19 | Tomb questline: player chooses ending screen or keep playing; Necron route needs a Necron noble leader; ruling gives a vassal dynasty and top summon tier; the awakening creates a new dynasty faction; own module requiring the Necron module; tomb alert meter; fixed rising raid waves then the assault; Lords won by duel or tribute; final duel with the Phaeron; lore-accurate reclamation that can reach the colony slowly, with a setting; evacuation quests (hold the evacuation, refugees at your gate) |
+| 2026-12-19 | Tomb questline: player chooses ending screen or keep playing; Necron route needs a Necron noble leader; ruling gives a vassal dynasty and top summon tier; the awakening creates a new dynasty faction; own module requiring Legions Awakened; tomb alert meter; fixed rising raid waves then the assault; Lords won by duel or tribute; final duel with the Phaeron; lore-accurate reclamation that can reach the colony slowly, with a setting; evacuation quests (hold the evacuation, refugees at your gate) |
 | 2026-12-18 | One faction core per xenos race: Necron content gets Core-Necrodermis and never needs Core Imperialis |
 
 Still open:
 
-- The name and package ID of the Necron module, and the package IDs of the other new modules.
+- The package IDs of the new modules; `Grimworld.LegionsAwakened` is a proposal.
 - The roster waves above are a proposal.
 - The tomb questline module's name.
 - **Flayer curse** (possible option only): Flayed One melee hits on Necrons could slowly turn them into Flayed Ones. It risks removing the fun for Necron colonies, so it would only ship as a mod setting, off by default or with a low chance.
